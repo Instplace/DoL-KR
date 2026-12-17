@@ -276,12 +276,12 @@ statDisplay.create("gattention", loc => statDisplay.statChange("주목도", 1, "
 statDisplay.create("ggattention", loc => statDisplay.statChange("주목도", 2, "lewd", () => !loc || (loc === "prison" && !V.daily.prison.attentionDay)));
 statDisplay.create("gggattention", loc => statDisplay.statChange("주목도", 3, "lewd", () => !loc || (loc === "prison" && !V.daily.prison.attentionDay)));
 
-statDisplay.create("laggro", () => statDisplay.statChange("레미의 침범", -1, "green", () => V.farm));
-statDisplay.create("llaggro", () => statDisplay.statChange("레미의 침범", -2, "green", () => V.farm));
-statDisplay.create("lllaggro", () => statDisplay.statChange("레미의 침범", -3, "green", () => V.farm));
-statDisplay.create("gaggro", () => statDisplay.statChange("레미의 침범", 1, "red", () => V.farm));
-statDisplay.create("ggaggro", () => statDisplay.statChange("레미의 침범", 2, "red", () => V.farm));
-statDisplay.create("gggaggro", () => statDisplay.statChange("레미의 침범", 3, "red", () => V.farm));
+statDisplay.create("laggro", () => statDisplay.statChange("레미의 침범", -1, "green", () => V.alexFarm.stage >= 2));
+statDisplay.create("llaggro", () => statDisplay.statChange("레미의 침범", -2, "green", () => V.alexFarm.stage >= 2));
+statDisplay.create("lllaggro", () => statDisplay.statChange("레미의 침범", -3, "green", () => V.alexFarm.stage >= 2));
+statDisplay.create("gaggro", () => statDisplay.statChange("레미의 침범", 1, "red", () => V.alexFarm.stage >= 2));
+statDisplay.create("ggaggro", () => statDisplay.statChange("레미의 침범", 2, "red", () => V.alexFarm.stage >= 2));
+statDisplay.create("gggaggro", () => statDisplay.statChange("레미의 침범", 3, "red", () => V.alexFarm.stage >= 2));
 
 statDisplay.create("lksuspicion", () => statDisplay.statChange("질투심", -1, "green"));
 statDisplay.create("llksuspicion", () => statDisplay.statChange("질투심", -2, "green"));
@@ -440,19 +440,19 @@ statDisplay.create("gtanned", () => statDisplay.statChange("태닝", 1, "green")
 statDisplay.create("ggtanned", () => statDisplay.statChange("태닝", 2, "green"));
 statDisplay.create("gggtanned", () => statDisplay.statChange("태닝", 3, "green"));
 
-statDisplay.create("lresearch", () => statDisplay.statChange("Research", -1, "red"));
-statDisplay.create("llresearch", () => statDisplay.statChange("Research", -2, "red"));
-statDisplay.create("lllresearch", () => statDisplay.statChange("Research", -3, "red"));
-statDisplay.create("gresearch", () => statDisplay.statChange("Research", 1, "green"));
-statDisplay.create("ggresearch", () => statDisplay.statChange("Research", 2, "green"));
-statDisplay.create("gggresearch", () => statDisplay.statChange("Research", 3, "green"));
+statDisplay.create("lresearch", () => statDisplay.statChange("연구", -1, "red"));
+statDisplay.create("llresearch", () => statDisplay.statChange("연구", -2, "red"));
+statDisplay.create("lllresearch", () => statDisplay.statChange("연구", -3, "red"));
+statDisplay.create("gresearch", () => statDisplay.statChange("연구", 1, "green"));
+statDisplay.create("ggresearch", () => statDisplay.statChange("연구", 2, "green"));
+statDisplay.create("gggresearch", () => statDisplay.statChange("연구", 3, "green"));
 
-statDisplay.create("lcalligraphy", () => statDisplay.statChange("Calligraphy", -1, "red"));
-statDisplay.create("llcalligraphy", () => statDisplay.statChange("Calligraphy", -2, "red"));
-statDisplay.create("lllcalligraphy", () => statDisplay.statChange("Calligraphy", -3, "red"));
-statDisplay.create("gcalligraphy", () => statDisplay.statChange("Calligraphy", 1, "green"));
-statDisplay.create("ggcalligraphy", () => statDisplay.statChange("Calligraphy", 2, "green"));
-statDisplay.create("gggcalligraphy", () => statDisplay.statChange("Calligraphy", 3, "green"));
+statDisplay.create("lcalligraphy", () => statDisplay.statChange("서예", -1, "red"));
+statDisplay.create("llcalligraphy", () => statDisplay.statChange("서예", -2, "red"));
+statDisplay.create("lllcalligraphy", () => statDisplay.statChange("서예", -3, "red"));
+statDisplay.create("gcalligraphy", () => statDisplay.statChange("서예", 1, "green"));
+statDisplay.create("ggcalligraphy", () => statDisplay.statChange("서예", 2, "green"));
+statDisplay.create("gggcalligraphy", () => statDisplay.statChange("서예", 3, "green"));
 
 // Conditions that modify variables like this should preferably not be in the same widget as text output
 statDisplay.create("lcorruption", threat => {
@@ -518,7 +518,7 @@ statDisplay.create("lspurity", () => {
 	if (C.npc.Sydney.purity <= 50 && T.lustincrdisplay !== 1) {
 		result.append(statDisplay.statChange("욕정", 1, "lewd"));
 	}
-	T.warnstate = -1;
+	T.warnState = -1;
 	return result;
 });
 statDisplay.create("llspurity", () => {
@@ -531,7 +531,7 @@ statDisplay.create("llspurity", () => {
 	if (C.npc.Sydney.purity <= 50 && T.lustincrdisplay !== 1) {
 		result.append(statDisplay.statChange("욕정", 1, "lewd"));
 	}
-	T.warnstate = -2;
+	T.warnState = -2;
 	return result;
 });
 statDisplay.create("lllspurity", () => {
@@ -544,25 +544,25 @@ statDisplay.create("lllspurity", () => {
 	if (C.npc.Sydney.purity <= 50 && T.lustincrdisplay !== 1) {
 		result.append(statDisplay.statChange("욕정", 1, "lewd"));
 	}
-	T.warnstate = -3;
+	T.warnState = -3;
 	return result;
 });
 statDisplay.create("gspurity", () => {
-	T.warnstate = 1;
+	T.warnState = 1;
 	if (C.npc.Sydney.purity >= 1) {
 		return statDisplay.statChange("시드니의 순결함", 1, "teal");
 	}
 	return statDisplay.statChange("시드니의 타락도", -1, "teal");
 });
 statDisplay.create("ggspurity", () => {
-	T.warnstate = 2;
+	T.warnState = 2;
 	if (C.npc.Sydney.purity >= 1) {
 		return statDisplay.statChange("시드니의 순결함", 2, "teal");
 	}
 	return statDisplay.statChange("시드니의 타락도", -2, "teal");
 });
 statDisplay.create("gggspurity", () => {
-	T.warnstate = 3;
+	T.warnState = 3;
 	if (C.npc.Sydney.purity >= 1) {
 		return statDisplay.statChange("시드니의 순결함", 3, "teal");
 	}
@@ -804,74 +804,74 @@ statDisplay.create("ggadeviancy", () => statDisplay.statChange("알렉스의 이
 statDisplay.create("gggadeviancy", () => statDisplay.statChange("알렉스의 이상성욕", 3, "red"));
 
 statDisplay.create("lyearning", () => {
-	if (V.gwylanSeen?.includes("yearning")) return statDisplay.statChange("갈망", -1, "witchbloom");
+	if (Memories.Gwylan.has("yearning")) return statDisplay.statChange("갈망", -1, "witchbloom");
 	return statDisplay.statChange("???", -1, "witchbloom");
 });
 statDisplay.create("llyearning", () => {
-	if (V.gwylanSeen?.includes("yearning")) return statDisplay.statChange("갈망", -2, "witchbloom");
+	if (Memories.Gwylan.has("yearning")) return statDisplay.statChange("갈망", -2, "witchbloom");
 	return statDisplay.statChange("???", -2, "witchbloom");
 });
 statDisplay.create("lllyearning", () => {
-	if (V.gwylanSeen?.includes("yearning")) return statDisplay.statChange("갈망", -3, "witchbloom");
+	if (Memories.Gwylan.has("yearning")) return statDisplay.statChange("갈망", -3, "witchbloom");
 	return statDisplay.statChange("???", -3, "witchbloom");
 });
 statDisplay.create("gyearning", (overrideStage = false) => {
 	const stage = Math.floor(C.npc.Gwylan.dom / 25);
 	if (
-		(stage >= 1 && !V.gwylanSeen?.includes("yearning") && !overrideStage) ||
-		(stage >= 3 && !V.gwylanSeen?.includes("partners") && !overrideStage) ||
+		(stage >= 1 && !Memories.Gwylan.has("yearning") && !overrideStage) ||
+		(stage >= 3 && !Memories.Gwylan.has("loveInterest") && !overrideStage) ||
 		V.gwylan?.wary > 1
 	)
 		return "";
-	if (V.gwylanSeen?.includes("yearning")) return statDisplay.statChange("갈망", 1, "forest-green");
+	if (Memories.Gwylan.has("yearning")) return statDisplay.statChange("갈망", 1, "forest-green");
 	return statDisplay.statChange("???", 1, "forest-green");
 });
 statDisplay.create("ggyearning", (overrideStage = false) => {
 	const stage = Math.floor(C.npc.Gwylan.dom / 25);
 	if (
-		(stage >= 1 && !V.gwylanSeen?.includes("yearning") && !overrideStage) ||
-		(stage >= 3 && !V.gwylanSeen?.includes("partners") && !overrideStage) ||
+		(stage >= 1 && !Memories.Gwylan.has("yearning") && !overrideStage) ||
+		(stage >= 3 && !Memories.Gwylan.has("loveInterest") && !overrideStage) ||
 		V.gwylan?.wary > 1
 	)
 		return "";
-	if (V.gwylanSeen?.includes("yearning")) return statDisplay.statChange("갈망", 2, "forest-green");
+	if (Memories.Gwylan.has("yearning")) return statDisplay.statChange("갈망", 2, "forest-green");
 	return statDisplay.statChange("???", 2, "forest-green");
 });
 statDisplay.create("gggyearning", (overrideStage = false) => {
 	const stage = Math.floor(C.npc.Gwylan.dom / 25);
 	if (
-		(stage >= 1 && !V.gwylanSeen?.includes("yearning") && !overrideStage) ||
-		(stage >= 3 && !V.gwylanSeen?.includes("partners") && !overrideStage) ||
+		(stage >= 1 && !Memories.Gwylan.has("yearning") && !overrideStage) ||
+		(stage >= 3 && !Memories.Gwylan.has("loveInterest") && !overrideStage) ||
 		V.gwylan?.wary > 1
 	)
 		return "";
-	if (V.gwylanSeen?.includes("yearning")) return statDisplay.statChange("갈망", 3, "forest-green");
+	if (Memories.Gwylan.has("yearning")) return statDisplay.statChange("갈망", 3, "forest-green");
 	return statDisplay.statChange("???", 3, "forest-green");
 });
 
 statDisplay.create("lworldcorruption", () =>
-	statDisplay.statChange("세계 타락도", -1, "gold", () => V.temple_confessor_intro || V.gwylanSeen?.includes("ritual_beast"))
+	statDisplay.statChange("세계 타락도", -1, "gold", () => V.temple_confessor_intro || Memories.Gwylan.has("ritualBeast"))
 );
 statDisplay.create("llworldcorruption", () =>
-	statDisplay.statChange("세계 타락도", -2, "gold", () => V.temple_confessor_intro || V.gwylanSeen?.includes("ritual_beast"))
+	statDisplay.statChange("세계 타락도", -2, "gold", () => V.temple_confessor_intro || Memories.Gwylan.has("ritualBeast"))
 );
 statDisplay.create("lllworldcorruption", () =>
-	statDisplay.statChange("세계 타락도", -3, "gold", () => V.temple_confessor_intro || V.gwylanSeen?.includes("ritual_beast"))
+	statDisplay.statChange("세계 타락도", -3, "gold", () => V.temple_confessor_intro || Memories.Gwylan.has("ritualBeast"))
 );
 statDisplay.create("gworldcorruption", () =>
-	statDisplay.statChange("세계 타락도", 1, "tentacle", () => V.temple_confessor_intro || V.gwylanSeen?.includes("ritual_beast"))
+	statDisplay.statChange("세계 타락도", 1, "tentacle", () => V.temple_confessor_intro || Memories.Gwylan.has("ritualBeast"))
 );
 statDisplay.create("ggworldcorruption", () =>
-	statDisplay.statChange("세계 타락도", 2, "tentacle", () => V.temple_confessor_intro || V.gwylanSeen?.includes("ritual_beast"))
+	statDisplay.statChange("세계 타락도", 2, "tentacle", () => V.temple_confessor_intro || Memories.Gwylan.has("ritualBeast"))
 );
 statDisplay.create("gggworldcorruption", () =>
-	statDisplay.statChange("세계 타락도", 3, "tentacle", () => V.temple_confessor_intro || V.gwylanSeen?.includes("ritual_beast"))
+	statDisplay.statChange("세계 타락도", 3, "tentacle", () => V.temple_confessor_intro || Memories.Gwylan.has("ritualBeast"))
 );
 statDisplay.create("lworldcorruptionhard", () =>
-	statDisplay.statChange("세계의 구멍이 봉인된다...", 0, "gold", () => V.temple_confessor_intro || V.gwylanSeen?.includes("ritual_beast"))
+	statDisplay.statChange("세계의 구멍이 봉인된다...", 0, "gold", () => V.temple_confessor_intro || Memories.Gwylan.has("ritualBeast"))
 );
 statDisplay.create("gworldcorruptionhard", () =>
-	statDisplay.statChange("세계에 새 구멍이 생긴다...", 0, "tentacle", () => V.temple_confessor_intro || V.gwylanSeen?.includes("ritual_beast"))
+	statDisplay.statChange("세계에 새 구멍이 생긴다...", 0, "tentacle", () => V.temple_confessor_intro || Memories.Gwylan.has("ritualBeast"))
 );
 
 statDisplay.create("lheat", () => statDisplay.statChange("더위", -1, "green"));
@@ -898,7 +898,7 @@ statDisplay.create("gggwarmth", () => statDisplay.statChange("보온성", 3, "or
 statDisplay.create("lwarmth", () => statDisplay.statChange("보온성", -1, "teal"));
 statDisplay.create("llwarmth", () => statDisplay.statChange("보온성", -2, "teal"));
 statDisplay.create("lllwarmth", () => statDisplay.statChange("보온성", -3, "teal"));
-statDisplay.create("gthuganger", () => statDisplay.statChange("깡패 분노", 1, "red", () => V.rentThug));
-statDisplay.create("lthuganger", () => statDisplay.statChange("깡패 분노", -1, "green", () => V.rentThug));
-statDisplay.create("llthuganger", () => statDisplay.statChange("깡패 분노", -2, "green", () => V.rentThug));
-statDisplay.create("lllthuganger", () => statDisplay.statChange("깡패 분노", -3, "green", () => V.rentThug));
+statDisplay.create("gthuganger", () => statDisplay.statChange("깡패 분노", 1, "red", () => V.bailey.thugs));
+statDisplay.create("lthuganger", () => statDisplay.statChange("깡패 분노", -1, "green", () => V.bailey.thugs));
+statDisplay.create("llthuganger", () => statDisplay.statChange("깡패 분노", -2, "green", () => V.bailey.thugs));
+statDisplay.create("lllthuganger", () => statDisplay.statChange("깡패 분노", -3, "green", () => V.bailey.thugs));

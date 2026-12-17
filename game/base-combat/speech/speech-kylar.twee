@@ -1,13 +1,13 @@
+
 :: Widgets speech-Kylar [widget]
 <<widget "speech-kylar">>
 	<<set _npc_speech to true>>
-	<<set _kylar to statusCheck("Kylar")>>
 	<<speechPool "Kylar">>
 	<<if $player.virginity.anal is "Kylar" and $speechAnusVirgin>>
 		<<addSpeechLine "virginity">>
 			<<if $player.vaginaExist and $settings.pregnancySpeechEnabled>>
 				<<He>>【이가】 헐떡인다. "이러면 애는 못 만들겠지만, 널 참을 수 없었어."
-			<<elseif !$player.vaginaExist and _kylar.gender is "m" and knowsAboutAnyPregnancy("pc","Kylar") and $settings.pregnancySpeechEnabled>>
+			<<elseif !$player.vaginaExist and C.npc.Kylar.gender is "m" and knowsAboutAnyPregnancy("pc","Kylar") and $settings.pregnancySpeechEnabled>>
 				<<He>>【이가】 헐떡인다. "그래서 전에 임신했던 거야? 그래도 처음이었는데!"
 			<<else>>
 				<<He>>【이가】 헐떡인다. "네 모든 부분, 가장 깊은 곳까지 다 느끼고 싶어!"
@@ -22,12 +22,12 @@
 	<<if $player.virginity.kiss is "Kylar" and $speechKissVirgin>>
 		<<addSpeechLine "virginity">>
 			<<He>>【이가】 숨을 거칠게 쉰다. "사랑해사랑해사랑해!!!"
-			<<set $kylarSeen.pushUnique("saidLove")>>
+			<<run Memories.Kylar.add("saidLoveToPc")>>
 		<</addSpeechLine>>
 	<</if>>
 	<<if $settings.pregnancySpeechEnabled and $speechCrossdressAroused is 1>>
 		<<addSpeechLine "reveal">>
-			<<if _kylar.gender is "h">>
+			<<if C.npc.Kylar.gender is "h">>
 				<<He>>【이가】 숨을 헐떡인다. "아. 난 네가... 그런 줄 알았어." <<He>>【이가】 씨익 웃으며 머리를 가로젓는다. "뭐 어때! 우린 여전히 가족을 만들 수 있어...!"
 			<<elseif $player.penisExist and (C.npc.Kylar.vagina isnot "none" or $settings.npcAnalPregnancyEnabled)>>
 				<<He>>【이가】 헐떡인다. "네가 날 임신시켜 줄 수 있어. 가족을 만드는 건 포기했었는데..." <<He>>【이가】 울기 시작한다. "네가 날 임신시킬 수 있어...!"
@@ -47,7 +47,7 @@
 	<</if>>
 	<<if $speechHermAroused is 1>>
 		<<addSpeechLine "reveal">>
-			<<if _kylar.gender is "h" and $settings.pregnancySpeechEnabled>>
+			<<if C.npc.Kylar.gender is "h" and $settings.pregnancySpeechEnabled>>
 				<<He>>【이가】 헐떡인다. "너한테 둘 다 있어...? 나처럼...? 우리는 엄청 많은 아이들을 만들 수 있을 거야... 완벽해..."
 			<<else>>
 				<<He>>【이가】 헐떡인다. "둘 다 있어...? 네가 이것보다 더 완벽할 수 있을 줄 몰랐는데..."
@@ -75,7 +75,7 @@
 				<<case "Sydney">>
 					<<addSpeechLine "namedrop">>
 						<<He>>【이가】 으르렁거린다. "시드니는 나만큼 널 잘 몰라!"
-						<<set $kylarSeen.pushUnique("sydneyWriting")>>
+						<<run Memories.Kylar.add("jealousOfSydney")>>
 						<<npcincr Kylar rage 10>><<ggksuspicion>>
 					<</addSpeechLine>>
 				<<default>>
@@ -123,8 +123,8 @@
 	<<if hasSpeechLines()>>
 		<<speechSay>>
 	<<elseif _silent isnot 1 and $rng gt 40>>
-		<<set $kylarsexcycle to $kylarsexcycle or 0>>
-		<<switch $kylarsexcycle>>
+		<<set $kylar.sex.combatLineCycle to $kylar.sex.combatLineCycle or 0>>
+		<<switch $kylar.sex.combatLineCycle>>
 			<<case 0>>
 				<<if $settings.pregnancySpeechEnabled and (playerCanBreedWith("Kylar") or (!$genderknown.includes("Kylar") and $player.gender_appearance is "f"))>>
 					<<He>>【이가】 당신의 귓가에 속삭인다. "우리 아기를 아주 많이 가질 거야."
@@ -147,11 +147,11 @@
 				"이러니까 안심돼." <<he>>【이가】 말한다. "영원히 끝나지 않았으면 좋겠어."
 			<<case 8>>
 				"사-사랑해." <<he>>【이가】 말한다.
-				<<set $kylarSeen.pushUnique("saidLove")>>
+				<<run Memories.Kylar.add("saidLoveToPc")>>
 			<<default>>
 				"넌 정말 음탕하고 야해. 전부 내 거야." <<he>>【이가】 말한다.
 		<</switch>>
-		<<set $kylarsexcycle to ($kylarsexcycle + 1) % 10>> <!-- increase by one, and reset to 0 if it hits 10 -->
+		<<set $kylar.sex.combatLineCycle to ($kylar.sex.combatLineCycle + 1) % 10>> <!-- increase by one, and reset to 0 if it hits 10 -->
 	<<else>>
 		<<set _noNameComment to true>>
 	<</if>>

@@ -1,3 +1,4 @@
+
 :: Harvest Street
 <<set $outside to 1>><<set $location to "town">><<effects>><<set $bus to "harvest">><<getTarget true>>
 당신은 하베스트 가에 있다. 이 거리는 부두와 해운 산업이 주를 이룬다. 마을 밖으로 이어지는 길이 있고, 이곳의 많은 건물은 인근 농장에서 온 농산물을 취급한다. 이 지역은 범죄 활동으로 악명이 높다.
@@ -37,7 +38,7 @@
 <<streeteffects>>
 <br><br>
 <<if $exposed gte 1>>
-	<<exhibitionism "street">>
+	<<exhibitionismLocation "street">>
 <</if>>
 <<if $arousal gte $arousalmax>>
 	<<orgasmstreet>>
@@ -91,7 +92,7 @@
 			<<brothelicon>><<link [[수상한 건물에 들어간다 (0:03)|Brothel Intro]]>><<set $brothelintro to 1>><<set $phase to 1>><<pass 3>><</link>>
 			<br>
 		<</if>>
-		<<if $pubintro is 1 and $exposed lte 0>>
+		<<if Memories.Landry.has("metPcAtPub") and $exposed lte 0>>
 			<<pubicon>><<link [[술집 (0:02)|Pub]]>><<pass 2>><</link>>
 			<br>
 		<<elseif $exposed lte 0>>

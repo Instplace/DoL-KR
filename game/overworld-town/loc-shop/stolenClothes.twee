@@ -1,3 +1,4 @@
+
 :: Stolen Clothing Shop Result
 <<effects>>
 <<ShowUnderEquip "over">>
@@ -31,7 +32,7 @@
 	<<crimeUp _crime "thievery">>
 <</if>>
 <br><br>
-<<link [[다음|Shopping Centre Top]]>><<set $tryOn.autoReset to true>><<endevent>><</link>>
+<<link [[다음|Shopping Centre Top]]>><<set $tryOn.autoReset to true>><<endevent>><<tryOnReset>><</link>>
 
 :: Clothing Shop Guard
 <<effects>>

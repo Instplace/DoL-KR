@@ -1,3 +1,4 @@
+
 :: Widgets Actions Text [widget]
 <<widget "actionsmouththighrub">>
 	<<if $enemytype is "beast">>
@@ -616,11 +617,11 @@
 	<<else>>
 		당신은
 		<<if _args.length is 2 and _args[0] isnot _args[1]>>
-			<<personselect _args[0]>><<person>>【와과】 <<personselect _args[1]>><<persons>>
+			<<personSelect _args[0]>><<person>>【와과】 <<personSelect _args[1]>><<persons>>
 		<<elseif $enemyno lte 1>>
-			<<personselect _args[0]>><<his>>
+			<<personSelect _args[0]>><<his>>
 		<<else>>
-			<<personselect _args[0]>><<persons>>
+			<<personSelect _args[0]>><<persons>>
 		<</if>>
 		피부를 ?stroke.
 	<</if>>
@@ -861,7 +862,7 @@
 
 <<widget "actionsplead">>
 	<<checkforloveinterests>>
-	<<if $robinRentEvent is 1 and ["Robin","pay","still"].includes($combatPhase)>>
+	<<if $robin.rent.inFightWithBaileyOverRobin and ["Robin","pay","still"].includes($combatPhase)>>
 		당신은 <<voice "plead">>.
 		<<switch random(1,5)>>
 			<<case 1>>
@@ -1628,7 +1629,7 @@
 		<<else>>
 			당신은 <<voice "plead">>.
 			<<if $npc.includes("Robin")>>
-				<<if $robinmist>>
+				<<if $robin.punishment.inLandfillMistFight>>
 					"로빈, 제발! 이겨낼 수 있잖아!"
 				<<else>>
 					"너-너마저..."
@@ -2202,7 +2203,7 @@
 	<<elseif $awarelevel gte 2 or $choketrait is 1>>
 		<<set _daddy to $enemyno is 1 and $submissive gte 1150 and random(1, 4) is 1>>
 		<<set _npcPronoun to $NPCList[0].pronoun>>
-		<<set _daddy_text  to (_npcPronoun is "m" ? "아빠" : "엄마")>>
+		<<set _daddy_text to (_npcPronoun is "m" ? "아빠" : "엄마")>>
 		<<switch $speechcycle>>
 			<<case 0>> "내 목을 졸라 줘<<if _daddy>>, _daddy_text<</if>>."
 			<<case 1>> "내 목에 손을 올려 줘, 제발."
@@ -2228,7 +2229,7 @@
 <<widget "actionsdemand">>
 	<<checkforloveinterests>>
 
-	<<if $robinRentEvent is 1 and ["Robin","pay","still"].includes($combatPhase)>>
+	<<if $robin.rent.inFightWithBaileyOverRobin and ["Robin","pay","still"].includes($combatPhase)>>
 		당신은 <<voice "demand">>.
 		<<switch random(1,5)>>
 			<<case 1>>
@@ -2449,11 +2450,11 @@
 					"나한테 뭘 원하는 거야?!"
 				<</if>>
 			<<elseif $rng lte 30>>
-				<<if $robinmissing isnot 0>>
+				<<if $robin.punishment.current isnot "none">>
 					"로빈한테 무슨 짓을 한 거야?"
 				<<elseif C.npc.Robin.trauma gte 60>>
 					"로빈이 다친 건 네 탓이야!"
-				<<elseif $robindebtknown is 1>>
+				<<elseif Memories.Robin.has("pcKnowsRobinPaysBailey")>>
 					"더 이상 갈취는 없어!"
 				<<else>>
 					"넌 괴물이야!"
@@ -3047,7 +3048,7 @@
 		<<else>>
 			당신은 <<voice "demand">>.
 			<<if $npc.includes("Robin")>>
-				<<if $robinmist>>
+				<<if $robin.punishment.inLandfillMistFight>>
 					"로빈, 그만해! 너답지 않아!"
 				<<else>>
 					"로빈, 정신 차려!"
@@ -3512,7 +3513,7 @@
 		<</if>>
 		당신은 <<if $consensual is 1>>장난스러운<<else>>조롱하는<</if>> 말투로 말한다.
 	<</if>>
-	<<personselect $mouthtarget>>
+	<<personSelect $mouthtarget>>
 	<<if $role is "islander" and (!$islander_language or $islander_language lt 100)>>
 		<span class="red"><<if $enemyno gte 2>>그들은<<else>><<He>>【은는】 <</if>> 당신의 말을 이해하지 못하고,</span> 당신을 <<if $enemyno gte 2>>무시한다<<else>>무시한다<</if>>.
 	<<elseif $mockaction is $NPCList[$mouthtarget].insecurity>>
@@ -3573,9 +3574,9 @@
 	<<else>>
 		<<set _penis to npcHasStrapon($mouthtarget) ? "페니스 밴드" : "자지">>
 		<<if $enemyarousal gte ($enemyarousalmax / 5) * 4>>
-			<<theowner>>【이가】 당신을 향해 허리를 쳐올리는 동안, 당신은 입을 침범한 _penis【을를】 <<oraltext>> 빤다.
+			<<theOwner>>【이가】 당신을 향해 허리를 쳐올리는 동안, 당신은 입을 침범한 _penis【을를】 <<oraltext>> 빤다.
 		<<elseif $enemyarousal gte ($enemyarousalmax / 5) * 2>>
-			<<theowner>>【이가】 당신에게 몸을 비비는 동안, 당신은 입을 침범한 _penis【을를】 <<oraltext>> 빤다.
+			<<theOwner>>【이가】 당신에게 몸을 비비는 동안, 당신은 입을 침범한 _penis【을를】 <<oraltext>> 빤다.
 		<<else>>
 			당신은 당신의 입을 꿰뚫는 _penis【을를】 <<oraltext>> 빤다.
 		<</if>>
@@ -3588,9 +3589,9 @@
 
 <<widget "actionspussylick">>
 	<<if $enemyarousal gte ($enemyarousalmax / 5) * 4>>
-		<<theowner>>【이가】 당신에게 몸을 비비는 동안, 당신은 입을 누르는 보지를 <<oraltext>> 핥는다.
+		<<theOwner>>【이가】 당신에게 몸을 비비는 동안, 당신은 입을 누르는 보지를 <<oraltext>> 핥는다.
 	<<elseif $enemyarousal gte ($enemyarousalmax / 5) * 2>>
-		<<theowner>>【이가】 당신에게 몸을 문지르는 동안, 당신은 입을 누르는 보지를 <<oraltext>> 핥는다.
+		<<theOwner>>【이가】 당신에게 몸을 문지르는 동안, 당신은 입을 누르는 보지를 <<oraltext>> 핥는다.
 	<<else>>
 		당신은 입을 누르는 보지를 <<oraltext>> 핥는다.
 	<</if>>
@@ -3661,7 +3662,7 @@
 		"당신은 얼굴에 눌린 엉덩이 골을 가로질러 혀를 <<oraltext>> 움직인다"
 	)>>
 	<<if $enemyarousal gte ($enemyarousalmax / 5) * 4>>
-		그러자 <<theowner>>【은는】 반응하듯 천천히 당신의 얼굴에 엉덩이를 비빈다.
+		그러자 <<theOwner>>【은는】 반응하듯 천천히 당신의 얼굴에 엉덩이를 비빈다.
 	<</if>>
 <</widget>>
 
@@ -3676,7 +3677,7 @@
 <</widget>>
 
 <<widget "actionskissback">>
-	<<personselect $mouthtarget>>
+	<<personSelect $mouthtarget>>
 	<<if $mouthstate is "kissentrance">>
 		당신은 <<hers>> 입술에 부드럽게 입술을 스친다.
 		<<if $player.virginity.kiss is true>>
@@ -3714,7 +3715,7 @@
 <</widget>>
 
 <<widget "actionshandbite">>
-	<<personselect $mouthtarget>>
+	<<personSelect $mouthtarget>>
 	<<if $transformationParts.traits.fangs isnot "disabled">>
 		<<print either(
 			"당신의 송곳니가 상대의 손을 찢고 파고든다.",
@@ -3746,9 +3747,9 @@
 	<<else>>
 		<<set _penis to npcHasStrapon($anustarget) ? "페니스 밴드" : "자지">>
 		<<if $enemyarousal gte ($enemyarousalmax / 5) * 4>>
-			<<theowner>>【이가】 당신에게 허리를 박아대는 동안, 당신은 엉덩이 사이에 _penis【을를】 끼고 <<bottomtext>> 비빈다.
+			<<theOwner>>【이가】 당신에게 허리를 박아대는 동안, 당신은 엉덩이 사이에 _penis【을를】 끼고 <<bottomtext>> 비빈다.
 		<<elseif $enemyarousal gte ($enemyarousalmax / 5) * 2>>
-			<<theowner>>【이가】 당신에게 허리를 박아대는 동안, 당신은 엉덩이 사이에 _penis【을를】 끼고 <<bottomtext>> 비빈다.
+			<<theOwner>>【이가】 당신에게 허리를 박아대는 동안, 당신은 엉덩이 사이에 _penis【을를】 끼고 <<bottomtext>> 비빈다.
 		<<else>>
 			당신은 엉덩이 사이에 _penis【을를】 끼고 <<bottomtext>> 비빈다.
 		<</if>>
@@ -3767,9 +3768,9 @@
 	<<else>>
 		<<set _penis to npcHasStrapon($thightarget) ? "페니스 밴드" : "자지">>
 		<<if $enemyarousal gte ($enemyarousalmax / 5) * 4>>
-			<<theowner>>【이가】 당신을 향해 허리를 쳐올리는 동안, 당신은 양 허벅지 사이에 끼운 _penis【을를】 <<thightext>> 문지른다. 그것이 우연히 당신의 <<genitals>>【을를】 스칠 때마다 당신은 화들짝 놀라 몸을 떤다.
+			<<theOwner>>【이가】 당신을 향해 허리를 쳐올리는 동안, 당신은 양 허벅지 사이에 끼운 _penis【을를】 <<thightext>> 문지른다. 그것이 우연히 당신의 <<genitals>>【을를】 스칠 때마다 당신은 화들짝 놀라 몸을 떤다.
 		<<elseif $enemyarousal gte ($enemyarousalmax / 5) * 2>>
-			<<theowner>>【이가】 당신을 향해 허리를 쳐올리는 동안, 당신은 양 허벅지 사이에 끼운 _penis【을를】 <<thightext>> 문지른다. 그것이 우연히 당신의 <<genitals>>【을를】 스칠 때마다 당신은 화들짝 놀라 몸을 떤다.
+			<<theOwner>>【이가】 당신을 향해 허리를 쳐올리는 동안, 당신은 양 허벅지 사이에 끼운 _penis【을를】 <<thightext>> 문지른다. 그것이 우연히 당신의 <<genitals>>【을를】 스칠 때마다 당신은 화들짝 놀라 몸을 떤다.
 		<<else>>
 			당신은 양 허벅지 사이에 끼운 _penis【을를】 <<thightext>> 문지른다. 그것이 우연히 당신의 <<genitals>>【을를】 스칠 때마다 당신은 화들짝 놀라 몸을 떤다.
 		<</if>>
@@ -4379,8 +4380,8 @@
 <</widget>>
 
 <<widget "actionspussythrust">><<silently>>
-	<<personselect _args[0]>>
-	<<hisselect _args[0]>><<set _their to _hisselect_output>>
+	<<personSelect _args[0]>>
+	<<hisSelect _args[0]>><<set _their to _hisSelectOutput>>
 	<<his>><<set _her to _text_output>>
 	<<penis>><<set _penis to _text_output>>
 	<<set _otheraction to "">>
@@ -4440,8 +4441,8 @@
 			<<set _youraction to "당신은 불편함을 줄이고 그들의 흥분을 통제하기 위해 그들의 보지에 <<penis>>【을를】 <<peniletext>> 문지른다.">>
 		<</if>>
 	<<else>>
-		<<personselect _args[0]>>
-		<<hisselect _args[0]>><<set _their to _hisselect_output>>
+		<<personSelect _args[0]>>
+		<<hisSelect _args[0]>><<set _their to _hisSelectOutput>>
 		<<his>><<set _her to _text_output>>
 		<<penis>><<set _penis to _text_output>>
 		<<set _otheraction to "">>
@@ -5358,8 +5359,8 @@
 <</widget>>
 
 <<widget "actionsconfrontNNPC">>
-	<<if $wraith?.mimic>>
-		<<set $_npc to $wraith.mimic>>
+	<<if $ivoryWraith.mimic.npc>>
+		<<set $_npc to $ivoryWraith.mimic.npc>>
 	<<else>>
 		<<set $_npc to $NPCList[0].fullDescription>>
 	<</if>>
@@ -5458,7 +5459,7 @@
 					<</if>>
 				<</if>>
 			<<case "Ivory Wraith">>
-				<<if $wraith.state is "haunt" and $wraithPrison?.vision>>
+				<<if $ivoryWraith.state is "haunt" and Memories.IvoryWraith.has("pcFinishedSchismVision")>>
 					<<if $speech_attitude is "meek">>
 						<<switch random(1, 3)>>
 							<<case 3>> 당신은 운다. "미안해! 그냥 날 내버려 둬!"
@@ -5535,8 +5536,8 @@
 	<</if>>
 <</widget>>
 <<widget "actionstauntNNPC">>
-	<<if $wraith?.mimic>>
-		<<set $_npc to $wraith.mimic>>
+	<<if $ivoryWraith.mimic.npc>>
+		<<set $_npc to $ivoryWraith.mimic.npc>>
 	<<else>>
 		<<set $_npc to $NPCList[0].fullDescription>>
 	<</if>>
@@ -5569,7 +5570,7 @@
 				<<actionstaunt>>
 			<</if>>
 		<<case "Ivory Wraith">>
-			<<if $wraith.state is "haunt" and $wraithPrison?.vision>>
+			<<if $ivoryWraith.state is "haunt" and Memories.IvoryWraith.has("pcFinishedSchismVision")>>
 				"네 멍청한 목걸이 여기 있어." 당신이 말한다. "와서 가져가 봐."
 			<<else>>
 				<<if $speech_attitude is "meek">>

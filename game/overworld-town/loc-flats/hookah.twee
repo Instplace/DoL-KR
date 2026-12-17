@@ -1,3 +1,4 @@
+
 :: Flats Hookah
 <<effects>>
 
@@ -270,7 +271,7 @@
 :: Flats Hookah Clean End
 <<effects>>
 
-베일리는 <<person1>><<his>> 부하가 지나가기를 기다렸다가, 방을 마지막으로 훑어본 뒤 떠난다.
+베일리는 <<person1>><<his>> 부하가 지나가기를 기다렸다가, 방을 마지막으로 훑어본 뒤 떠난다.<<glove>><<npcincr Bailey love 1>>
 <br><br>
 
 <<link [[다음|Flats Hookah]]>><<endevent>><</link>>
@@ -332,32 +333,32 @@
 
 <<clothesruined>>
 <<switch $rng>>
-<<case 1>>
-	<<set $bus to "nightingale">>
-<<case 2>>
-	<<set $bus to "domus">>
-<<case 3>>
-	<<set $bus to "elk">>
-<<case 4>>
-	<<set $bus to "high">>
-<<case 5>>
-	<<set $bus to "starfish">>
-<<case 6>>
-	<<set $bus to "barb">>
-<<case 7>>
-	<<set $bus to "connudatus">>
-<<case 8>>
-	<<set $bus to "wolf">>
-<<case 9>>
-	<<set $bus to "harvest">>
-<<case 10>>
-	<<set $bus to "oxford">>
-<<case 11>>
-	<<set $bus to "danube">>
-<<case 12>>
-	<<set $bus to "mer">>
-<<case 13>>
-	<<set $bus to "cliff">>
+	<<case 1>>
+		<<set $bus to "nightingale">>
+	<<case 2>>
+		<<set $bus to "domus">>
+	<<case 3>>
+		<<set $bus to "elk">>
+	<<case 4>>
+		<<set $bus to "high">>
+	<<case 5>>
+		<<set $bus to "starfish">>
+	<<case 6>>
+		<<set $bus to "barb">>
+	<<case 7>>
+		<<set $bus to "connudatus">>
+	<<case 8>>
+		<<set $bus to "wolf">>
+	<<case 9>>
+		<<set $bus to "harvest">>
+	<<case 10>>
+		<<set $bus to "oxford">>
+	<<case 11>>
+		<<set $bus to "danube">>
+	<<case 12>>
+		<<set $bus to "mer">>
+	<<case 13>>
+		<<set $bus to "cliff">>
 <</switch>>
 <<destination>>
 
@@ -1028,7 +1029,7 @@
 <<He>>【은는】 당신을 더 가까이 끌어당기고, <<his>> 의도는 노골적이다. <<His>> 친구들이 <<him>>【을를】 부추긴다.
 <br><br>
 <<if hasSexStat("promiscuity", 2)>>
-	<<link [[기대어 몸을 맡긴다|Flats Hookah Whitney Sex]]>><<set $sexstart to 1>><</link>><<promiscuous2>>
+	<<link [[기대어 몸을 맡긴다|Flats Hookah Whitney Sex]]>><<set $sexstart to 1>><</link>><<promiscuityLabel 2>>
 <<else>>
 	<<insufficientStat "promiscuity" "기대어 몸을 맡기기에는">>
 <</if>>
@@ -1046,7 +1047,7 @@
 	<<consensual>><<set $consensual to 1>>
 	<<neutral 1>><<maninit>>
 	<<set $enemytrust += 100>>
-	<<promiscuity2>>
+	<<promiscuityMessage 2>>
 	<<set $audiencepresent to 1>>
 
 	당신은 <<him>> 쪽으로 몸을 돌린다. <<He>>【은는】 순식간에 당신 위로 올라타고, 손은 이미 당신의 옷 속을 파고들고 있다. <<He>>【은는】 오므린 입술 틈으로 당신의 얼굴에 연기를 천천히 내뿜는다. <<His>> 시선이 굶주린 듯 당신의 몸을 훑어내린다.

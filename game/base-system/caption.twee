@@ -1,3 +1,4 @@
+
 :: StoryCaption
 <div @class="(Errors.log.length==0?'hidden':'') + ' error-reporter-btn'" onclick="Errors.Reporter.toggle()"></div>
 <<run T.buttons = new window.Tab("overlayButtons", "macro-button-selected")>>
@@ -269,9 +270,11 @@
 			<<button "캐릭터">>
 				<<overlayReplace "characteristics">>
 			<</button>>
-			<<button "소셜">>
-				<<overlayReplace "social">>
-			<</button>>
+			<<if !$alternateCharacter>>
+				<<button "소셜">>
+					<<overlayReplace "social">>
+				<</button>>
+			<</if>>
 			<div class="sidebarButtonSplit">
 				<<button "특성">>
 					<<overlayReplace "traits">>
@@ -372,8 +375,9 @@
 
 :: Widgets Clothing Caption [widget]
 <<widget "startCaption">>
+	
 	<<versioninfo>>
-
+	
 	<div class="my-4">
 		<<linkinformation>>
 	</div>

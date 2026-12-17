@@ -1,3 +1,4 @@
+
 :: Widgets Skulduggery Shops [widget]
 <<widget "skulshopevents">>
 	<<generateSecurity 1>><<person1>>
@@ -8,7 +9,7 @@
 	<<link [[도망친다|Skulduggery Shop Run]]>><</link>><<athleticsdifficulty 1 1000>><<crime "resisting">>
 	<br>
 	<<if hasSexStat("promiscuity", 4)>>
-		<<link [[유혹한다|Skulduggery Shop Seduce]]>><</link>><<promiscuous4>><<crime "coercion">>
+		<<link [[유혹한다|Skulduggery Shop Seduce]]>><</link>><<promiscuityLabel 4>><<crime "coercion">>
 		<br>
 	<</if>>
 <</widget>>

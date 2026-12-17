@@ -1,3 +1,4 @@
+
 :: Widgets speech-Bailey [widget]
 <<widget "speech-bailey">>
 	<<set _npc_speech to true>>
@@ -26,7 +27,7 @@
 	<<if $speechLINameDrop>>
 		<<switch _loveInterest>>
 			<<case "Robin">>
-				<<if $robinpaid is 1>>
+				<<if $robin.rent.pcPaysForRobin>>
 					<<addSpeechLine "namedrop">>
 						<<print $_stringsPre>>"네가 빚을 대신 갚아줬는데도 <<nnpc_he 'Robin'>>【은는】 구경조차 못 하는 꼴이라니."
 					<</addSpeechLine>>
@@ -68,7 +69,7 @@
 					<</addSpeechLine>>
 				<</if>>
 			<<case "Kylar">>
-				<<if $kylar_abduction_bailey is 1>>
+				<<if Memories.Bailey.has("rescuedPcFromKylar")>>
 					<<addSpeechLine "namedrop">>
 					<<speechLine>>
 						<<print $_stringsPre>>"어디 <<nnpc_him 'Kylar'>>【을를】 더 크게 불러보든가. 창문 밖에 <<nnpc_he 'Kylar'>>【이가】 있을지도 모르잖아."
@@ -81,7 +82,7 @@
 					<</addSpeechLine>>
 				<</if>>
 			<<case "Sydney">>
-				<<if $temple_bailey>>
+				<<if Memories.Bailey.has("firstTempleVisit")>>
 					<<addSpeechLine "namedrop">>
 					<<speechLine>>
 						<<print $_stringsPre>>"고해성사할 때나 지껄여."
@@ -98,11 +99,11 @@
 					<<addSpeechLine "namedrop">>
 						<<print $_stringsPre>>"<<nnpc_He 'Avery'>>【은는】 네가 나락으로 떨어지게 내버려뒀을 거다."
 					<</addSpeechLine>>
-				<<elseif isAveryPayingBailey() is 1 and $rentTime lte 0>>
+				<<elseif isAveryPayingBailey() is 1 and $bailey.rent.daysUntilDue lte 0>>
 					<<addSpeechLine "namedrop">>
 						<<print $_stringsPre>>"난 <<nnpc_him 'Avery'>>【와과】 거래를 했지만, <<nnpc_he 'Avery'>>【은는】 돈줄이 말랐더군. 따지려거든 <<nnpc_him 'Avery'>>한테 가서 따져."
 					<</addSpeechLine>>
-				<<elseif $bailey_avery_met>>
+				<<elseif Memories.Bailey.has("metAvery")>>
 					<<addSpeechLine "namedrop">>
 						<<print $_stringsPre>>"그 멍청이를 계속 불러봐. <<nnpc_his 'Avery'>> 돈이 여기까지 닿을 수 있나 보자고."
 					<</addSpeechLine>>
@@ -404,10 +405,6 @@
 		<<speechLine>>
 			<<print $_stringsPre>>"이제 내 말 들을 마음이 생겼나?"
 		<<speechLine>>
-			<<print $_stringsPre>>"널 비싼 값에 사겠다는 호구 새끼가 있거든."
-		<<speechLine>>
-			<<print $_stringsPre>>"넌 나랑 같이 가는 거다, 잔말 마."
-		<<speechLine>>
 			<<print $_stringsPre>>"이 성가신 상황을 만든 값도 청구하마."
 		<<speechLine>>
 			<<print $_stringsPre>>"계속 발악해봐. 그 끝이 어딘지 똑똑히 보여줄 테니."
@@ -420,6 +417,15 @@
 		<<speechLine>>
 			<<print $_stringsPre>>"네가 반항하는 매 초마다 네 빚이 늘어날 거다."
 		<</addSpeechLine>>
+
+		<<if isRentDue() or isBaileyLookingForPlayer()>>
+			<<addSpeechLine "idle">>
+				<<speechLine>>
+					<<print $_stringsPre>>"넌 나랑 같이 간다, 더 말할 것 없다."
+				<<speechLine>>
+					<<print $_stringsPre>>"널 위해 큰돈을 낼 사람이 있다."
+			<</addSpeechLine>>
+		<</if>>
 	<</if>>
 	<<speechSay>>
 <</widget>>

@@ -1,3 +1,4 @@
+
 :: Widgets Actions Man [widget]
 <<widget "actionsman">>
 	<<exposure>>
@@ -47,7 +48,7 @@
 	<<oxygen 50>>
 
 	<<willpowerpain>>
-	<<willpowerorgasm>>
+	<<willpowerOrgasm>>
 	<<actioncarry>>
 	<<actioncarrydrop>>
 

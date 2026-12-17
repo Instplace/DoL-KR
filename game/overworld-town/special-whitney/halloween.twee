@@ -1,3 +1,4 @@
+
 :: Widgets Halloween Whitney [widget]
 <<widget "halloweenwhitney">>
 	<<npc Whitney>><<generatey2>>
@@ -17,7 +18,7 @@
 :: Whitney Trick 1
 <<set $outside to 0>><<set $location to "home">><<effects>>
 
-당신이 돌아서자 무서운 가면을 쓴 <<person1>><<personsimple>>【와과】 마주친다. <<He>>【은는】 다른 이들처럼 피 묻은 넝마를 입고 있지만, <<his>> 뿔은 더 크다. <<his>> 피부는 더 많이 노출되어 있고, 온통 붉은색으로 칠해져 있다. <<His>> 복근은 더 어두운 색으로 강조되어 있다.
+당신이 돌아서자 무서운 가면을 쓴 <<person1>><<personSimple>>【와과】 마주친다. <<He>>【은는】 다른 이들처럼 피 묻은 넝마를 입고 있지만, <<his>> 뿔은 더 크다. <<his>> 피부는 더 많이 노출되어 있고, 온통 붉은색으로 칠해져 있다. <<His>> 복근은 더 어두운 색으로 강조되어 있다.
 <br><br>
 
 <<if $exposed gte 1>>
@@ -196,7 +197,7 @@
 <<He>>【은는】 당신 주위를 어슬렁거린다. "우리 사탕 받으러 갈 거야." <<he>>【은는】 마침내 말한다. "너도 같이 와."
 <br><br>
 
-<<link [[고개를 끄덕인다 (2:00)|Whitney Trick 2]]>><<pass 15>><<npcincr Whitney love 1>><</link>><<glove>><<handholdingvirginitywarning>>
+<<link [[고개를 끄덕인다 (2:00)|Whitney Trick 2]]>><<pass 15>><<npcincr Whitney love 1>><</link>><<glove>>
 <br>
 <<link [[거절한다 (0:05)|Whitney Trick Refuse]]>><<pass 5>><<npcincr Whitney love -1>><<npcincr Whitney dom -1>><</link>><<llove>><<ldom>>
 <br>
@@ -212,7 +213,7 @@
 "단 게 정말 먹고 싶었어." 휘트니가 사탕 하나를 까며 말한다. "물론, 우리가 사탕 받으러 다니면 내 것도 얻을 수 있겠지. 하지만 넌 그러고 싶지 않잖아. 마음이 바뀌지 않았다면 말이야?"
 <br><br>
 
-<<link [[고개를 끄덕인다 (1:55)|Whitney Trick 2]]>><<pass 10>><<npcincr Whitney love 1>><</link>><<glove>><<handholdingvirginitywarning>>
+<<link [[고개를 끄덕인다 (1:55)|Whitney Trick 2]]>><<pass 10>><<npcincr Whitney love 1>><</link>><<glove>>
 <br>
 <<link [[거절한다 (0:05)|Whitney Trick Refuse 2]]>><<pass 5>><<hope -3>><<npcincr Whitney love -1>><<npcincr Whitney dom -1>><</link>><<llhope>><<llove>><<ldom>>
 <br>
@@ -257,7 +258,7 @@
 <br><br>
 "가진 게 아무것도 없어요." 그 <<person2>><<person>>【이가】 대답한다. "제발 가주세요."
 <br><br>
-"알았어. 좋은 저녁 보내." 휘트니가 당신의 손을 잡고, 둘은 함께 정원 앞으로 걸어간다.<<takeHandholdingVirginity "Whitney" "romantic">>
+"알았어. 좋은 저녁 보내." 휘트니가 당신의 손을 잡고, 둘은 함께 정원 앞으로 걸어간다.<<holdHands "Whitney" "romantic">>
 <br><br>
 
 <<link [[다음|Whitney Trick 4]]>><</link>>
@@ -459,7 +460,7 @@
 <br><br>
 
 <<if hasSexStat("promiscuity", 4)>>
-	<<link [[무릎 꿇는다|Whitney Trick Sex]]>><<pass 30>><<npcincr Whitney love 1>><<set $sexstart to 1>><</link>><<glove>><<promiscuous4>>
+	<<link [[무릎 꿇는다|Whitney Trick Sex]]>><<pass 30>><<npcincr Whitney love 1>><<set $sexstart to 1>><</link>><<glove>><<promiscuityLabel 4>>
 	<br>
 <</if>>
 <<link [[거절한다|Whitney Trick Sex Refuse]]>><<npcincr Whitney love -1>><<npcincr Whitney dom -1>><</link>><<llove>><<ldom>>
@@ -520,7 +521,7 @@
 :: Whitney Trick Sex Finish
 <<set $outside to 0>><<effects>>
 <<if $enemyarousal gte $enemyarousalmax>>
-	<<ejaculation>><<promiscuity4>>
+	<<ejaculation>><<promiscuityMessage 4>>
 	휘트니가 몸을 떨자 <<his>> 뿔이 비뚤어진다. <<He>>【은는】 알아채지도, 신경 쓰지도 않는다.
 	<br><br>
 	<<tearful>> 당신은 <<his>> 배에 머리를 기대고 쉰다. <<He>>【은는】 한 팔로 당신의 머리를 감싼다.

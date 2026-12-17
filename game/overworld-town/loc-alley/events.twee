@@ -1,3 +1,4 @@
+
 :: Passout alley
 스스로를 너무 몰아붙였다.
 <br><br>
@@ -13,7 +14,7 @@
 			<<link [[일어난다|Molestation alley]]>><<set $molestationstart to 1>><</link>>
 	<</switch>>
 <<else>>
-		<<ambulance>>
+	<<ambulance>>
 <</if>>
 
 <<pass 1 hour>>
@@ -442,6 +443,7 @@
 상업 지구 건물 옥상에 있다. 여기서 쇼핑센터로 들어갈 수 있다. 건물들이 빽빽하게 들어서 있어, 건물 사이를 건너가는 데는 문제가 없을 것이다.
 <br><br>
 <<if $stress gte $stressmax>>
+	<<set $bus to "commercial">>
 	<<passoutalley>>
 <<else>>
 	<<if $exposed gte 1>>
@@ -561,7 +563,7 @@
 			정신을 차려보니, <<beasttype>>【이가】 당신의 뒤에서 올라탈 준비를 하고 있는 것이 보인다.
 			<br><br>
 			<<if hasSexStat("deviancy", 3)>>
-				<<link [[<<beasttype>>【을를】 부추긴다|Residential Dog]]>><<set $sexstart to 1>><</link>><<deviant3>>
+				<<link [[<<beasttype>>【을를】 부추긴다|Residential Dog]]>><<set $sexstart to 1>><</link>><<deviancyLabel 3>>
 				<br>
 			<</if>>
 			<<link [[견딘다|Residential Dog]]>><<set $molestationstart to 1>><<set $noHand to 1>><</link>>
@@ -571,7 +573,7 @@
 				<<consensual>>
 				<<set $consensual to 1>>
 				<<neutral 1>>
-				<<deviancy3>>
+				<<deviancyMessage 3>>
 				<<beastCombatInit>>
 				<<npc_attempt_sex>>
 			<<elseif $molestationstart is 1>>
@@ -848,8 +850,8 @@
 	<br>
 	<<link [[도망친다|Residential Fence Garden Escape]]>><</link>>
 	<br>
-	<<if $submissive gte 1500>>
-		<<link [[애원한다|Residential Fence Garden Beg]]>><<sub 1>><</link>><<submissivetext>>
+	<<if displaySubmissiveOption(1500)>>
+		<<link [[애원한다|Residential Fence Garden Beg]]>><<wolfSubmissive 1500>><<sub 1>><</link>><<submissiveText 1500>>
 		<br>
 	<</if>>
 <<else>>
@@ -949,13 +951,13 @@
 	<</if>>
 	<br>
 	<<if hasSexStat("promiscuity", 3)>>
-		<<link [[유혹한다|Industrial Ladder Seduce]]>><</link>><<promiscuous2>>
+		<<link [[유혹한다|Industrial Ladder Seduce]]>><</link>><<promiscuityLabel 2>>
 	<<else>>
 		<<insufficientStat "promiscuity" "그들을 유혹하기엔">>
 	<</if>>
 	<br>
-	<<if $submissive gte 1500>>
-		<<link [[애원한다|Industrial Ladder Beg]]>><</link>>
+	<<if displaySubmissiveOption(1500)>>
+		<<link [[애원한다|Industrial Ladder Beg]]>><<wolfSubmissive 1500>><<sub 1>><</link>><<submissiveText 1500>>
 		<br>
 	<</if>>
 	<<link [[떠난다|Industrial Alleyways]]>><<endevent>><</link>>
@@ -993,7 +995,7 @@
 <<seductionskilluse>>
 
 두 사람을 번갈아 보며 입술을 핥는다. "사다리를 갖게 해 주면... 나를 갖게 해 줄게."
-<<promiscuity2>>
+<<promiscuityMessage 2>>
 
 <<if $seductionrating gte $seductionrequired>>
 	<<person1>><<person>>【은는】 <<person2>><<person>>【을를】 쳐다보고, 그가 고개를 끄덕인다. 그들은 함께 일어나 당신 쪽으로 걸어온다.
@@ -1015,8 +1017,8 @@
 		<span class="blue">그들을 만족시킬 만큼 돈이 충분하지 않은 것 같다.</span>
 	<</if>>
 	<br>
-	<<if $submissive gte 1500>>
-		<<link [[애원한다|Industrial Ladder Beg]]>><</link>>
+	<<if displaySubmissiveOption(1500)>>
+		<<link [[애원한다|Industrial Ladder Beg]]>><<wolfSubmissive 1500>><<sub 1>><</link>><<submissiveText 1500>>
 		<br>
 	<</if>>
 	<<link [[떠난다|Industrial Alleyways]]>><<endevent>><</link>>
@@ -1086,8 +1088,8 @@
 		<span class="blue">그들을 만족시킬 만큼 돈이 충분하지 않은 것 같다.</span>
 	<</if>>
 	<br>
-	<<if $submissive gte 1500>>
-		<<link [[애원한다|Industrial Ladder Beg]]>><</link>>
+	<<if displaySubmissiveOption(1500)>>
+		<<link [[애원한다|Industrial Ladder Beg]]>><<wolfSubmissive 1500>><<sub 1>><</link>><<submissiveText 1500>>
 		<br>
 	<</if>>
 	<<link [[떠난다|Industrial Alleyways]]>><<endcombat>><</link>>
@@ -1139,9 +1141,9 @@
 날카로운 손찌검 소리가 들리고, 이어서 비명, 그리고 즐거운 웃음소리가 들려온다.
 <br><br>
 
-"<<person4>><<hes>> 아직도 정신이 있다니 놀라운데." <<person1>><<personsimple>>【이가】 말한다.
+"<<person4>><<hes>> 아직도 정신이 있다니 놀라운데." <<person1>><<personSimple>>【이가】 말한다.
 <br>
-"그걸 정신이라고 부를 수 있다면 말이지," <<person2>><<personsimple>>【이가】 대꾸한다. "<<person4>><<his>> 눈에서 빛이 사라진 지가 몇 시간째인데."
+"그걸 정신이라고 부를 수 있다면 말이지," <<person2>><<personSimple>>【이가】 대꾸한다. "<<person4>><<his>> 눈에서 빛이 사라진 지가 몇 시간째인데."
 <br><br>
 
 <<link [[다음|Alleyways Rescue 2]]>><</link>>
@@ -1213,12 +1215,16 @@
 		"베일리가 보냈어." 당신이 말한다. "베일리가 자기 물건 돌려달래. 안 그러면 추가 요금을 청구하겠대. 아니면 너희 머리통 하나를 가져가든가."
 		<br><br>
 
-		<span class="green">셋 다 기겁한 표정을 짓는다.</span> "베일리는 모가지까지 따진 않아." <<person1>><<person>>【이가】 말한다. "따던가...?" 아무도 대답하지 않는다. "알았어. 그 <<person4>><<personsimple>> 데려가. 어차피 다 데리고 놀았으니까."
+		<span class="green">셋 다 기겁한 표정을 짓는다.</span> "베일리는 모가지까지 따진 않아." <<person1>><<person>>【이가】 말한다. "따던가...?" 아무도 대답하지 않는다. "알았어. 그 <<person4>><<personSimple>> 데려가. 어차피 다 데리고 놀았으니까."
 	<<else>>
 		"베일리가 보냈어." 당신이 말한다. "베일리 물건을 너무 오래 붙잡고 있었다면서, 돌려받길 원하더군."
 		<br><br>
 
 		<span class="green">셋 다 기겁한 표정을 짓는다.</span> "시간제한이 있었어?" <<person1>><<person>>【이가】 묻는다. "베일리한테 몰랐다고, 죄송하다고 전해줘. 어차피 <<person4>><<him>>【은는】 다 데리고 놀았으니까."
+	<</if>>
+	<<if !Memories.Bailey.has("pcUsedNameToRescueOrphan")>>
+		<<glove "Bailey">><<npcincr Bailey love 1>>
+		<<run Memories.Bailey.add("pcUsedNameToRescueOrphan")>>
 	<</if>>
 	<br><br>
 
@@ -1258,11 +1264,11 @@
 <<effects>>
 
 <<if $speech_attitude is "meek">>
-	"제가 실례했네요." 라고 말한다. "제 소개를 할게요. <<underworld_nickname>>【이】라는 이름, 들어보셨을지도 모르겠네요. 제발, <<person4>><<personsimple>>【을를】 데리고 나가게 해주세요. 그게 모두에게 최선일 것 같아요."
+	"제가 실례했네요." 라고 말한다. "제 소개를 할게요. <<underworld_nickname>>【이】라는 이름, 들어보셨을지도 모르겠네요. 제발, <<person4>><<personSimple>>【을를】 데리고 나가게 해주세요. 그게 모두에게 최선일 것 같아요."
 <<elseif $speech_attitude is "bratty">>
-	"서론은 생략하자." 라고 말한다. "나 <<underworld_nickname>>【이】야. <<person4>><<personsimple>>【을를】 넘겨, 아니면 내가 그 이름을 어떻게 얻었는지 직접 보여줄 테니까."
+	"서론은 생략하자." 라고 말한다. "나 <<underworld_nickname>>【이】야. <<person4>><<personSimple>>【을를】 넘겨, 아니면 내가 그 이름을 어떻게 얻었는지 직접 보여줄 테니까."
 <<else>>
-	"<<underworld_nickname>>【이】라는 이름, 들어봤을지도 모르겠네." 라고 말한다. "<<person4>><<personsimple>>【을를】 데려갈 거야. 이의 없겠지?"
+	"<<underworld_nickname>>【이】라는 이름, 들어봤을지도 모르겠네." 라고 말한다. "<<person4>><<personSimple>>【을를】 데려갈 거야. 이의 없겠지?"
 <</if>>
 <br><br>
 
@@ -1270,10 +1276,10 @@
 <br>
 "그럴 줄 알았어." <<person2>><<person>>【이가】 말한다. "아니, 좀 더 위압적으로 생겼을 줄 알았다는 뜻이야."
 <br>
-"어차피 <<person4>><<personsimple>>한테는 볼일 다 봤어." <<person3>><<person>>【이가】 말한다.
+"어차피 <<person4>><<personSimple>>한테는 볼일 다 봤어." <<person3>><<person>>【이가】 말한다.
 <br><br>
 
-<<person1>><<person>>【이가】 동료들을 향해 짜증 섞인 눈길을 던지지만, 그들의 눈빛 속에 담긴 뭔가를 보고는 뜻을 꺾는다. "좋아." <<he>>【이가】 말한다. "<<person4>><<personsimple>> 데리고 꺼져."
+<<person1>><<person>>【이가】 동료들을 향해 짜증 섞인 눈길을 던지지만, 그들의 눈빛 속에 담긴 뭔가를 보고는 뜻을 꺾는다. "좋아." <<he>>【이가】 말한다. "<<person4>><<personSimple>> 데리고 꺼져."
 <br><br>
 
 <<link [[다음|Alleyways Rescue Escape]]>><</link>>
@@ -1298,7 +1304,7 @@
 <<endevent>>
 <<loadNPC 0 "alleyways_rescue_victim">><<person1>>
 
-<<person>>【은는】 곧 균형을 되찾지만, 고아원으로 돌아가는 내내 아무 말도 하지 않는다. <<He>>【은는】 수건을 몸에 바짝 두른 채 팔로 자신을 꼭 끌어안고 있다.
+<<persons>> 균형이 곧 돌아오지만, <<he>>【은는】 고아원으로 돌아가는 내내 아무 말도 하지 않는다. <<He>>【은는】 수건을 몸에 바짝 두른 채 팔로 자신을 꼭 끌어안고 있다.
 <br><br>
 
 고아원 문을 지나갈 때 <<He>>【이가】 당신을 바라보며, 딱 두 마디를 한다. "고마워."<<ghope>><<hope 1>>
@@ -1364,7 +1370,7 @@
 	<<loadNPC 1 "alleyways_rescue_2">>
 	<<loadNPC 2 "alleyways_rescue_3">>
 	<<loadNPC 3 "alleyways_rescue_victim">><<person4>>
-	<<tearful>> 그 기회를 놓치지 않는다. <<person>>의 결박을 풀어주고, <<his>> 몸을 부축하며 출구로 이끈다. 다만 잠시 멈춰서
+	<<tearful>> 그 기회를 놓치지 않는다. <<persons>> 결박을 풀어주고, <<his>> 몸을 부축하며 출구로 이끈다. 다만 잠시 멈춰서
 
 	<<exposure>>
 	<<if $exposed gte 1>>
@@ -1386,7 +1392,7 @@
 	<<loadNPC 1 "alleyways_rescue_2">>
 	<<loadNPC 2 "alleyways_rescue_3">>
 	<<loadNPC 3 "alleyways_rescue_victim">><<person4>>
-	<<tearful>> 그 기회를 놓치지 않는다. <<person>>의 결박을 풀어주고, <<his>> 몸을 부축하며 출구로 이끈다. 다만 잠시 멈춰서
+	<<tearful>> 그 기회를 놓치지 않는다. <<persons>> 결박을 풀어주고, <<his>> 몸을 부축하며 출구로 이끈다. 다만 잠시 멈춰서
 
 	<<exposure>>
 	<<if $exposed gte 1>>
@@ -1418,7 +1424,7 @@
 <<loadNPC 3 "alleyways_rescue_victim">>
 <<bindtemp>>
 
-<<person2>><<person>>【이가】 <<person4>><<person>>의 결박을 풀어준다. <<He>>【은는】 다리에 체중을 싣자마자 풀썩 주저앉아, 셋을 웃게 만든다. <<He>>【은는】 억지로 몸을 일으켜, 텅 빈 표정 그대로 출구를 향해 비틀비틀 걸어간다.
+<<person2>><<person>>【이가】 <<person4>><<persons>> 결박을 풀어준다. <<He>>【은는】 다리에 체중을 싣자마자 풀썩 주저앉아, 셋을 웃게 만든다. <<He>>【은는】 억지로 몸을 일으켜, 텅 빈 표정 그대로 출구를 향해 비틀비틀 걸어간다.
 <br><br>
 
 그사이 <<person3>><<person>>【이가】 방 한가운데, 빙글빙글 도는 조명 아래 놓인 탁자 쪽으로 당신을 밀친다. <<He>>【은는】 억지로 그 위에 엎드리게 하고, <<person1>><<person>>【이가】 결박해, 끈이 살을 파고든다. 그들은 그동안 내내 히죽거린다.<<gtrauma>><<gstress>><<trauma 6>><<stress 6>>
@@ -1436,7 +1442,7 @@
 
 <<alleyways_capture_text>>
 
-<<person3>><<he>>【이가】 몸을 떼는 순간, <<person3>><<person>>의 목에 걸린 신전의 성표가 눈에 들어온다.
+<<person3>><<persons>> 목에 걸린 신전의 성표가 <<he>>【이가】 몸을 떼는 순간 눈에 들어온다.
 <br><br>
 
 <<person1>><<person>>【이가】 발로 차서 수납장을 열어젖히니, 온갖 고문 도구들이 드러난다. 구석에는 분홍빛으로 은은하게 빛나는 듯한 갈색 종이봉투가 놓여 있다. <<person1>><<person>>【이가】 채찍을 집어 든다. "실컷 비명 질러." <<person1>><<he>>【이가】 말한다. "벽이 두꺼워서 이웃한테 들릴 걱정은 안 해도 돼."
@@ -2064,7 +2070,7 @@
 눈이 햇빛에 적응하며, 당신을 구해준 이들의 모습이 눈에 들어온다. <<person>> 한 명과 <<person2>><<person>>. 낯이 익다. 베일리 밑에서 일하는 이들이다.
 <br><br>
 
-"꼴이 말이 아니네." <<person1>><<person>>【이가】 말한다. "네가 구해줬다는 그 <<person3>><<personsimple>>도 완전 엉망인 상태로 나타났다더라."
+"꼴이 말이 아니네." <<person1>><<person>>【이가】 말한다. "네가 구해줬다는 그 <<person3>><<personSimple>>도 완전 엉망인 상태로 나타났다더라."
 <br>
 "차 한 잔이면 다 낫는다니까," <<person2>><<person>>【이가】 말을 잇는다. "<<person3>><<he>>【이가】 말할 수 있게 되자마자 네 얘기부터 하더라고."
 <br><br>

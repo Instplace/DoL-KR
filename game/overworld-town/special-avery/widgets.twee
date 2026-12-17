@@ -1,3 +1,4 @@
+
 :: Avery Widgets [widget]
 <<widget "avery_cards_init">>
 	<<set $avery_cards to {}>>
@@ -141,7 +142,7 @@
 	<<He>>【이가】 콘누다투스 가로 차를 몰아 한 레스토랑 밖에 주차한다. <<He>>【이가】 건물 안으로 당신을 이끌며 <<his>> 손을 내민다.
 	<br><br>
 
-	<<link [[손을 잡는다|Avery Date 2]]>><<set $phase to 1>><</link>><<handholdingvirginitywarning>>
+	<<link [[손을 잡는다|Avery Date 2]]>><<set $phase to 1>><</link>>
 	<br>
 	<<link [[거절한다|Avery Date 2]]>><<set $phase to 2>><<npcincr Avery love -1>><<set $endear -= 10>><</link>><<lendear>><<llove>>
 	<br>
@@ -214,6 +215,6 @@
 	<br>
 	<<link [[세련되게|Avery Spa]]>><<set $spa.behaviour to "sophisticated">><</link>><<note "+ 호감?" "teal">>
 	<br>
-	<<link [[매혹적으로|Avery Spa]]>><<set $spa.behaviour to "alluring">><</link>><<promiscuous1>><<note "+ 호감?" "teal">>
+	<<link [[매혹적으로|Avery Spa]]>><<set $spa.behaviour to "alluring">><</link>><<promiscuityLabel 1>><<note "+ 호감?" "teal">>
 	<br>
 <</widget>>

@@ -1,3 +1,4 @@
+
 :: Prison Scarred
 <<effects>>
 <<endevent>><!-- Fully make sure no event failures prior can cause a failure here with NPC gen, because saveNPC of scarred_inmate occurs later. -->
@@ -614,7 +615,7 @@
 <br><br>
 <<endevent>>
 <<generate_scarred_inmate 0>>
-<<link [[따라간다|Prison Scarred Sex]]>><<set $sexstart to 1>><</link>><<promiscuous1>>
+<<link [[따라간다|Prison Scarred Sex]]>><<set $sexstart to 1>><</link>><<promiscuityLabel 1>>
 <br>
 <<link [[거절한다|Prison Scarred Sex Refuse]]>><<prison_rep scarred -1>><</link>><<lperlove>>
 <br>
@@ -766,7 +767,7 @@
 	<<set $consensual to 1>>
 	<<neutral 1>>
 	<<maninit>>
-	<<set $enemytrust += 50>><<promiscuity1>>
+	<<set $enemytrust += 50>><<promiscuityMessage 1>>
 <</if>>
 
 <<effects>>

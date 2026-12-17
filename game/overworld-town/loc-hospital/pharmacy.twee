@@ -1,3 +1,4 @@
+
 :: Pharmacy
 <<unset $pharmacyItem>>
 <<if $daily.pharm.closed>>
@@ -359,7 +360,7 @@
 <</if>>
 <br>
 <<if $pharmacyItem.type.includes("penis") and hasSexStat("promiscuity", 2) and !$daily.pharm.seductionResult>>
-	<<link [[유혹한다|Pharmacy Seduction]]>><</link>><<seductiondifficulty>><<promiscuous2>>
+	<<link [[유혹한다|Pharmacy Seduction]]>><</link>><<seductiondifficulty>><<promiscuityLabel 2>>
 	<br>
 <</if>>
 <<link [[사지 않는다|Pharmacy]]>><</link>>
@@ -526,115 +527,115 @@
 <<set $daily.pharm.sexFinished to true>>
 
 <<capture $pharmacyItem>>
-<<if $enemyarousal gte $enemyarousalmax>>
-	<<ejaculation>>
+	<<if $enemyarousal gte $enemyarousalmax>>
+		<<ejaculation>>
 
-	"와!" <<he>>【이가】 카운터에 기댄 채 간신히 일어서며 숨을 헐떡인다. <<tearful>> 당신은 몸을 추스른다.
-	<br><br>
-
-	<<clotheson>>
-
-	<<He>>【은는】 숨을 고르고 <<his>> 옷매무새를 다듬은 뒤 계산대로 돌아간다.
-	<br>
-	<<if !$pharmacyItem.type.includes("reduction") or $player.penissize lt 5>>
-		<<set $pharmacyItem.price /= 2>>
-		"이 정도면 할인받을 자격이 충분하다고 생각해, 아가. 이 약은 <<printmoney $pharmacyItem.price true>>에 줄게."
-		<br>
-		"다음에 또 와줘." <<He>>【이가】 윙크한다.
+		"와!" <<he>>【이가】 카운터에 기댄 채 간신히 일어서며 숨을 헐떡인다. <<tearful>> 당신은 몸을 추스른다.
 		<br><br>
 
-		<<endcombat>>
-		<<if $money gte $pharmacyItem.price>>
-			<<pillicon>><<link [["가격 " + _printmoney + "에 " + $pharmacyItem.name + " 구매하기"|Pharmacy]]>>
-				<<set $eventskip to 1>><<set $daily.pharm.sexResult to "buy">>
-				<<money `-$pharmacyItem.price` "pharmacy">><<set $sexStats.pills.pills[$pharmacyItem.type].owned += 14>><<boughtOnce>>
-			<</link>>
-		<<else>>
-			<span class="purple">돈이 부족해서 살 수 없습니다.</span>
-		<</if>>
-	<<else>>
-		<<set $pharmacyItem to clone(setup.pharmacyItems["penis_blocker"])>>
-		<<set $pharmacyItem.price /= 2>>
-		"미안하지만, 아가. 네 그 육즙 가득한 자지로 나한테 이런 짓을 한 이상, 이 축소 약은 못 팔겠어. 도저히 안 되겠어. 지금처럼 계속 커다랗게 남아 있었으면 좋겠거든."
+		<<clotheson>>
+
+		<<He>>【은는】 숨을 고르고 <<his>> 옷매무새를 다듬은 뒤 계산대로 돌아간다.
 		<br>
-		"대신 성장 억제제는 할인해서 팔 수 있어." <<He>>【이가】 미소 짓는다.
-		<br><br>
-
-		<<endcombat>>
-		<<if $money gte $pharmacyItem.price>>
-			<<formatmoney $pharmacyItem.price>>
-			<<pillicon>><<link [["가격 " + _printmoney + "에 성장 억제제 구매하기"|Pharmacy]]>>
-				<<set $eventskip to 1>><<set $daily.pharm.sexResult to "buy">>
-				<<money `-$pharmacyItem.price` "pharmacy">><<set $sexStats.pills.pills["penis blocker"].owned += 14>><<boughtOnce>>
-			<</link>>
-		<<else>>
-			<span class="purple">돈이 부족해서 살 수 없습니다.</span>
-		<</if>>
-	<</if>>
-	<br>
-	<<getouticon>><<link [[사지 않는다|Pharmacy]]>><<set $eventskip to 1>><<set $daily.pharm.sexResult to "dontBuy">><</link>>
-
-<<elseif $enemyhealth lte 0>>
-	<<personsimple>>【은는】 바닥에 쓰러져 <<his>> 상처를 돌본다. <<tearful>> 당신은 몸을 추스른다.
-	<br><br>
-
-	<<clotheson>>
-
-	카운터를 보니 당신이 사려 했던 <<print $pharmacyItem.name>> 상자가 보인다.
-	<br><br>
-
-	<<set $daily.pharm.closed to true>>
-	<<ind>><<link [[간호사가 일어나기 전에 약을 훔친다|Hospital Foyer]]>>
-		<<set $eventskip to 1>>
-		<<crimeUp $pharmacyItem.price "thievery">><<set $sexStats.pills.pills[$pharmacyItem.type].owned += 14>><<boughtOnce>>
-	<</link>><<crime "thievery">>
-	<br>
-	<<getouticon>><<link [[그냥 떠난다|Hospital Foyer]]>><<set $eventskip to 1>><</link>>
-	<<endcombat>>
-	<<clearNPC "pharmNurse">>
-
-<<elseif $finish is 1>>
-	<<set $daily.pharm.sexResult to "embarrassed">>
-	<<switch $phase>>
-		<<case "chastity">>
-			당황한 당신은 아무 말 없이 일어선다.
-			<<clotheson>><<endcombat>>
-
-		<<case "tiny">>
-			극심한 당혹감에 얼굴이 붉어진 채, 당신은 일어선다. <<clotheson>>
-			간호사는 당신 쪽을 쳐다보지도 않는다.
+		<<if !$pharmacyItem.type.includes("reduction") or $player.penissize lt 5>>
+			<<set $pharmacyItem.price /= 2>>
+			"이 정도면 할인받을 자격이 충분하다고 생각해, 아가. 이 약은 <<printmoney $pharmacyItem.price true>>에 줄게."
+			<br>
+			"다음에 또 와줘." <<He>>【이가】 윙크한다.
 			<br><br>
-			<<endcombat>>
 
-		<<case "small">>
-			당황한 당신은 일어선다. <<clotheson>>
-			"약 잊지 마세요." 간호사가 말한다. <<if $pharmacyItem.type.includes("growth")>>"당신한테는 필요하니까요."<</if>>
-			<br><br>
 			<<endcombat>>
-
 			<<if $money gte $pharmacyItem.price>>
-				<<formatmoney $pharmacyItem.price>>
-				<<pillicon>><<link [["가격 " + _printmoney + "에 " + $pharmacyItem.name + " 지불하기"|Pharmacy]]>>
-					<<set $eventskip to 1>>
+				<<pillicon>><<link [["가격 " + _printmoney + "에 " + $pharmacyItem.name + " 구매하기"|Pharmacy]]>>
+					<<set $eventskip to 1>><<set $daily.pharm.sexResult to "buy">>
 					<<money `-$pharmacyItem.price` "pharmacy">><<set $sexStats.pills.pills[$pharmacyItem.type].owned += 14>><<boughtOnce>>
 				<</link>>
-				<br>
 			<<else>>
 				<span class="purple">돈이 부족해서 살 수 없습니다.</span>
 			<</if>>
-
-		<<default>>
-			<!-- Is this for error catching? I don't think it should be able to happen. -->
-			<<personsimple>>【은는】 낙담한 표정으로 일어나 <<his>> 옷매무새를 바로잡는다. <<He>>【은는】 계산대로 돌아가 <<his>> 책을 집어 든다.
+		<<else>>
+			<<set $pharmacyItem to clone(setup.pharmacyItems["penis_blocker"])>>
+			<<set $pharmacyItem.price /= 2>>
+			"미안하지만, 아가. 네 그 육즙 가득한 자지로 나한테 이런 짓을 한 이상, 이 축소 약은 못 팔겠어. 도저히 안 되겠어. 지금처럼 계속 커다랗게 남아 있었으면 좋겠거든."
 			<br>
-			<<clotheson>><<endcombat>>
-	<</switch>>
+			"대신 성장 억제제는 할인해서 팔 수 있어." <<He>>【이가】 미소 짓는다.
+			<br><br>
 
-	<<getouticon>><<link [[떠난다|Hospital Foyer]]>><<set $eventskip to 1>><</link>>
-<<else>>
-	<br><br>
-	<<link [[다음|Hospital Foyer]]>><<endevent>><<set $eventskip to 1>><</link>>
-<</if>>
+			<<endcombat>>
+			<<if $money gte $pharmacyItem.price>>
+				<<formatmoney $pharmacyItem.price>>
+				<<pillicon>><<link [["가격 " + _printmoney + "에 성장 억제제 구매하기"|Pharmacy]]>>
+					<<set $eventskip to 1>><<set $daily.pharm.sexResult to "buy">>
+					<<money `-$pharmacyItem.price` "pharmacy">><<set $sexStats.pills.pills["penis blocker"].owned += 14>><<boughtOnce>>
+				<</link>>
+			<<else>>
+				<span class="purple">돈이 부족해서 살 수 없습니다.</span>
+			<</if>>
+		<</if>>
+		<br>
+		<<getouticon>><<link [[사지 않는다|Pharmacy]]>><<set $eventskip to 1>><<set $daily.pharm.sexResult to "dontBuy">><</link>>
+
+	<<elseif $enemyhealth lte 0>>
+		<<personSimple>>【은는】 바닥에 주저앉아 부상을 달랜다. <<tearful>> 당신은 몸을 추스른다.
+		<br><br>
+
+		<<clotheson>>
+
+		카운터를 보니 당신이 사려던 약 <<print $pharmacyItem.name>> 상자가 놓여 있다.
+		<br><br>
+
+		<<set $daily.pharm.closed to true>>
+		<<ind>><<link [[간호사가 일어나기 전에 약을 훔친다|Hospital Foyer]]>>
+			<<set $eventskip to 1>>
+			<<crimeUp $pharmacyItem.price "thievery">><<set $sexStats.pills.pills[$pharmacyItem.type].owned += 14>><<boughtOnce>>
+		<</link>><<crime "thievery">>
+		<br>
+		<<getouticon>><<link [[그냥 떠난다|Hospital Foyer]]>><<set $eventskip to 1>><</link>>
+		<<endcombat>>
+		<<clearNPC "pharmNurse">>
+
+	<<elseif $finish is 1>>
+		<<set $daily.pharm.sexResult to "embarrassed">>
+		<<switch $phase>>
+			<<case "chastity">>
+				당황한 당신은 아무 말 없이 몸을 일으킨다.
+				<<clotheson>><<endcombat>>
+
+			<<case "tiny">>
+				극심한 수치심에 얼굴이 붉어진 채 당신은 몸을 일으킨다. <<clotheson>>
+				간호사는 당신 쪽을 쳐다보지도 않는다.
+				<br><br>
+				<<endcombat>>
+
+			<<case "small">>
+				당황한 채 당신은 몸을 일으킨다. <<clotheson>>
+				"약 잊지 마세요." 간호사가 말한다. <<if $pharmacyItem.type.includes("growth")>>"필요하잖아요."<</if>>
+				<br><br>
+				<<endcombat>>
+
+				<<if $money gte $pharmacyItem.price>>
+					<<formatmoney $pharmacyItem.price>>
+					<<pillicon>><<link [["가격 " + _printmoney + "에 " + $pharmacyItem.name + " 지불하기"|Pharmacy]]>>
+						<<set $eventskip to 1>>
+						<<money `-$pharmacyItem.price` "pharmacy">><<set $sexStats.pills.pills[$pharmacyItem.type].owned += 14>><<boughtOnce>>
+					<</link>>
+					<br>
+				<<else>>
+					<span class="purple">돈이 부족해서 살 수 없습니다.</span>
+				<</if>>
+
+			<<default>>
+				<!-- Is this for error catching? I don't think it should be able to happen. -->
+				<<personSimple>>【은는】 낙담한 표정으로 일어나 <<his>> 옷매무새를 바로잡는다. <<He>>【은는】 계산대로 돌아가 <<his>> 책을 집어 든다.
+				<br>
+				<<clotheson>><<endcombat>>
+		<</switch>>
+
+		<<getouticon>><<link [[떠난다|Hospital Foyer]]>><<set $eventskip to 1>><</link>>
+	<<else>>
+		<br><br>
+		<<link [[다음|Hospital Foyer]]>><<endevent>><<set $eventskip to 1>><</link>>
+	<</if>>
 <</capture>>
 
 <<unset $pharmacyItem>>
@@ -727,7 +728,7 @@
 
 :: Pharmacy Morning After pill passout
 몸이 들어 올려져 옮겨지는 느낌과 함께, 주변에서 목소리가 들린다. 잠깐 눈을 뜨자 걱정스러운 얼굴의 간호사가 보인다. 흰 코트를 입은 또 다른 사람이 다가온다.
-<<if $harperSeen isnot undefined>>
+<<if C.npc.Harper.init is 1>>
 	그리고 당신은 하퍼 의사를 알아본다.
 <<else>>
 	그리고 당신은 <<nnpc_his "Harper">> 이름표에 "하퍼 의사"라고 쓰여 있는 것을 본다.

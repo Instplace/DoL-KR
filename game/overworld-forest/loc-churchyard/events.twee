@@ -1,3 +1,4 @@
+
 :: Catacombs Squeeze
 <<effects>><<wearProp "torch">>
 
@@ -82,11 +83,11 @@
 <<elseif $rng gte 61>>
 	별 소득이 없다가, 자물쇠가 온전한 튼튼한 상자를 발견한다. 조잡한 구조의 자물쇠는 금방 따버린다. 안에는 변색된 은 칼날이 들어 있다. 손잡이나 자루는 오래전에 삭아 없어진 듯하다. 값어치가 좀 나갈지도 모른다.
 	<<wearProp "antique silver blade">>
-	<<set $antiquemoney += 60>><<museumAntiqueStatus "antiquesilverblade" "found">><<crimeUp 60 "thievery">>
+	<<set $antiqueMoney += 60>><<museumAntiqueStatus "antiquesilverblade" "found">><<crimeUp 60 "thievery">>
 <<else>>
 	<<wearProp "antique copper coin">>
 	구리 동전을 발견한다. 금속은 부식되었고 글자는 오래전에 바래버렸다. 그래도 수집가에게는 가치가 있을지도 모른다.
-	<<set $antiquemoney += 10>><<museumAntiqueStatus "antiquecoppercoin" "found">><<crimeUp 10 "thievery">>
+	<<set $antiqueMoney += 10>><<museumAntiqueStatus "antiquecoppercoin" "found">><<crimeUp 10 "thievery">>
 <</if>>
 <br><br>
 
@@ -110,11 +111,11 @@
 <<elseif $rng gte 61>>
 	<<wearProp "antique silver goblet">>
 	손가락에 차갑고 단단한 것이 닿는다. 흙 속에서 그것을 잡아당겨 꺼낸다. 부식된 은으로 만든 술잔이다. 표면에는 정교한 세공의 흔적인 선들이 남아 있다. 수집가에게는 값어치가 있을지도 모른다.
-	<<set $antiquemoney += 60>><<museumAntiqueStatus "antiquesilvergoblet" "found">><<crimeUp 60 "thievery">>
+	<<set $antiqueMoney += 60>><<museumAntiqueStatus "antiquesilvergoblet" "found">><<crimeUp 60 "thievery">>
 <<else>>
 	<<wearProp "antique fetish">>
 	고무 같은 질감이 느껴져 진흙 속에서 이상한 주물을 꺼낸다. 낡은 틀에서 인간이 아닌 팔이 매달려 있다. 그래도 수집가에게는 값어치가 있을지도 모른다.
-	<<set $antiquemoney += 15>><<museumAntiqueStatus "antiquestrangefetish" "found">><<crimeUp 15 "thievery">>
+	<<set $antiqueMoney += 15>><<museumAntiqueStatus "antiquestrangefetish" "found">><<crimeUp 15 "thievery">>
 <</if>>
 <br><br>
 
@@ -138,11 +139,11 @@
 <<elseif $rng gte 61>>
 	<<wearProp "antique gold coin">>
 	금고를 연달아 열어도 아무것도 나오지 않다가, 노란 금속이 반짝이는 것을 본다. 시간에 부식되었지만 의심할 여지 없이 여전히 가치 있는 금화다. 오래전에 죽은 군주의 얼굴이 표면에 새겨져 있다.
-	<<set $antiquemoney += 150>><<museumAntiqueStatus "antiquegoldcoin" "found">><<crimeUp 200 "thievery">>
+	<<set $antiqueMoney += 150>><<museumAntiqueStatus "antiquegoldcoin" "found">><<crimeUp 200 "thievery">>
 <<else>>
 	<<wearProp "antique silver coin">>
 	망가진 고철 더미 아래에 묻혀 있던 은화를 발견한다.
-	<<set $antiquemoney += 20>><<museumAntiqueStatus "antiquesilvercoin" "found">><<crimeUp 20 "thievery">>
+	<<set $antiqueMoney += 20>><<museumAntiqueStatus "antiquesilvercoin" "found">><<crimeUp 20 "thievery">>
 <</if>>
 <br><br>
 

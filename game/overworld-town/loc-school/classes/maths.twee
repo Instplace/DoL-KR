@@ -1,3 +1,4 @@
+
 :: Maths Classroom
 <<set $outside to 0>><<set $location to "school">><<schooleffects>><<effects>>
 
@@ -155,8 +156,8 @@
 		<<orgasmLocation "classroom">>
 	<</if>>
 	<<exam_cheat maths>>
-	<<if !$daily.earSlimeCheatExam and numberOfEarSlime() and earSlimeMakingMundaneRequests() and random(0,200) gte 150 - $earSlime.corruption>>
-		<<set $daily.earSlimeCheatExam to true>>
+	<<if !$daily.earSlime.cheatExam and numberOfEarSlime() and earSlimeMakingMundaneRequests() and random(0,200) gte 150 - $earSlime.corruption>>
+		<<set $daily.earSlime.cheatExam to true>>
 		<span @class="$earSlime.startedThreats ? 'lewd' : 'lblue'">머릿속의 슬라임이 시험에서 부정행위를 하라고 명령한다.</span> 따르면 보상을 주겠다고 약속하고<<if $earSlime.startedThreats>>, 따르지 않으면 대가가 있을 거라고 위협한다<</if>>.
 		<br><br>
 		<<link [[복종한다|Maths Exam]]>><<set $phase to 6>><<corruption 1>><<pain -4>><<stress -6>><<trauma -12>><<sub 2>><</link>><<gcorruption>><<lpain>><<lltrauma>><<lstress>>
@@ -222,10 +223,10 @@
 		<br>
 	<</if>>
 	<<if $whitneymaths is "seat" and hasSexStat("exhibitionism", 5)>>
-		<<skinicon "masturbate">><<link [[자위한다|Maths Lesson Masturbate]]>><<set $masturbationstart to 1>><<npcincr Whitney lust 1>><</link>><<exhibitionist5>><<glust "Whitney">>
+		<<skinicon "masturbate">><<link [[자위한다|Maths Lesson Masturbate]]>><<set $masturbationstart to 1>><<npcincr Whitney lust 1>><</link>><<exhibitionismLabel 5>><<glust "Whitney">>
 		<br>
 	<<elseif hasSexStat("exhibitionism", 4)>>
-		<<skinicon "masturbate">><<link [[자위한다|Maths Lesson Masturbate]]>><<set $masturbationstart to 1>><</link>><<exhibitionist4>>
+		<<skinicon "masturbate">><<link [[자위한다|Maths Lesson Masturbate]]>><<set $masturbationstart to 1>><</link>><<exhibitionismLabel 4>>
 		<br>
 	<</if>>
 <</if>>

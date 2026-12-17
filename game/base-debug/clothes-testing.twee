@@ -1,3 +1,4 @@
+
 :: Clothes Testing [exitCheckBypass]
 <h3>캐릭터 뷰어</h3>
 /*Old Variables*/
@@ -689,11 +690,11 @@
 	"Pink":"pink", "Bright Pink":"brightpink", "Hotpink":"hotpink", "Softpink":"softpink", "Rosegold":"rosegold","Purple":"purple","Medium Purple":"mediumpurple", "Bright Purple":"brightpurple"}>>
 	<<set _hairTypeByName to {}>>
 	<<run setup.hairstyles.sides.forEach(style => {
-		if (!V.shopClothingFilter || !V.shopClothingFilter.active || !V.shopClothingFilter.traits.length || style.type.find(type => V.shopClothingFilter.traits.includes(type))) T.hairTypeByName[style.name_cap] = style.variable;
+		T.hairTypeByName[style.name_cap] = style.variable;
 	})>>
 	<<set _fringeTypeByName to {}>>
 	<<run setup.hairstyles.fringe.forEach(style => {
-		if (!V.shopClothingFilter || !V.shopClothingFilter.active || !V.shopClothingFilter.traits.length || style.type.find(type => V.shopClothingFilter.traits.includes(type))) T.fringeTypeByName[style.name_cap] = style.variable;
+		T.fringeTypeByName[style.name_cap] = style.variable;
 	})>>
 	<<link "초기화">>
 		<<set $characterViewer.bodyState.hairStage to "none">>
@@ -956,22 +957,22 @@
 	<<link "무작위">>
 		<<set $characterViewer.bodyState to {
 			...V.characterViewer.bodyState,
-			angelHalo:["hidden", "default", "traditional"].random(),
-			angelWings:["hidden", "default", "classic"].random(),
+			angelHalo:["hidden", "default", "traditional", "gold"].random(),
+			angelWings:["hidden", "default", "classic", "celestial-archangel", "celestial-cherub", "celestial-seraph"].random(),
 			angelWingsLeftType:["idle", "cover"].random(),
 			angelWingsRightType:["idle", "cover"].random(),
 			angelWingsLayer:["front", "back"].random(),
-			fallenAngelHalo:["hidden", "default", "traditional", "celestial-gold", "celestial-black", "celestial-fallenplus"].random(),
-			fallenAngelWings:["hidden", "default", "classic", "fallenplus", "classic-fallenplus"].random(),
+			fallenAngelHalo:["hidden", "default", "traditional", "celestial-gold", "celestial-black", "celestial-fallenplus", "gold"].random(),
+			fallenAngelWings:["hidden", "default", "classic", "fallenplus", "classic-fallenplus", "celestial-archangel", "celestial-cherub", "celestial-seraph", "celestial-archangel-fallenplus", "celestial-cherub-fallenplus", "celestial-seraph-fallenplus"].random(),
 			fallenAngelWingsLeftType:["idle", "cover"].random(),
 			fallenAngelWingsRightType:["idle", "cover"].random(),
 			fallenAngelWingsLayer:["front", "back"].random(),
-			demonHorns:["hidden", "default", "classic", "succubus"].random(),
+			demonHorns:["hidden", "default", "classic", "succubus", "archdemon"].random(),
 			demonHornsLayer:["front", "back"].random(),
-			demonTail:["hidden", "default", "classic", "succubus"].random(),
+			demonTail:["hidden", "default", "classic", "succubus", "archdemon"].random(),
 			demonTailType:["idle", "cover"].random(),
 			demonTailLayer:["front", "back"].random(),
-			demonWings:["hidden", "default", "succubus", "imp"].random(),
+			demonWings:["hidden", "default", "succubus", "imp", "archdemon"].random(),
 			demonWingsType:["idle", "cover"].random(),
 			demonWingsLayer:["front", "back"].random(),
 			wolfEars:["hidden", "default", "feral"].random(),
@@ -1021,6 +1022,9 @@
 		<<option "숨김" "hidden">>
 		<<option "기본" "default">>
 		<<option "클래식" "classic">>
+		<<option "Celestial Archangel" "celestial-archangel">>
+		<<option "Celestial Cherub" "celestial-cherub">>
+		<<option "Celestial Seraph" "celestial-seraph">>
 	<</listbox>>
 	||
 	헤일로:
@@ -1028,6 +1032,7 @@
 		<<option "숨김" "hidden">>
 		<<option "기본" "default">>
 		<<option "전통" "traditional">>
+		<<option "Gold" "gold">>
 	<</listbox>>
 	<br>
 	왼쪽 날개 유형:
@@ -1058,6 +1063,12 @@
 		<<option "클래식" "classic">>
 		<<option "깃털" "fallenplus">>
 		<<option "클래식 깃털" "classic-fallenplus">>
+		<<option "Celestial Archangel" "celestial-archangel">>
+		<<option "Celestial Cherub" "celestial-cherub">>
+		<<option "Celestial Seraph" "celestial-seraph">>
+		<<option "Feathered Celestial Archangel" "celestial-archangel-fallenplus">>
+		<<option "Feathered Celestial Cherub" "celestial-cherub-fallenplus">>
+		<<option "Feathered Celestial Seraph" "celestial-seraph-fallenplus">>
 	<</listbox>>
 	||
 	헤일로:
@@ -1067,6 +1078,7 @@
 		<<option "천상" "celestial">>
 		<<option "검은 천상" "celestial-black">>
 		<<option "용서받은 천상" "celestial-fallenplus">>
+		<<option "Gold" "gold">>
 		<<option "전통" "traditional">>
 	<</listbox>>
 	<br>
@@ -1097,6 +1109,7 @@
 		<<option "기본" "default">>
 		<<option "클래식" "classic">>
 		<<option "서큐버스" "succubus">>
+		<<option "Archdemon" "archdemon">>
 	<</listbox>>
 	||
 	꼬리:
@@ -1105,6 +1118,7 @@
 		<<option "기본" "default">>
 		<<option "클래식" "classic">>
 		<<option "서큐버스" "succubus">>
+		<<option "Archdemon" "archdemon">>
 	<</listbox>>
 	||
 	악마 날개:
@@ -1113,6 +1127,7 @@
 		<<option "기본" "default">>
 		<<option "임프" "imp">>
 		<<option "서큐버스" "succubus">>
+		<<option "Archdemon" "archdemon">>
 	<</listbox>>
 	<br>
 	악마 날개 유형:
@@ -1732,6 +1747,6 @@
 	<br><br>
 	<label>
 		<<checkbox "$disableAutoSelect" false true autocheck>>
-		자동 선택을 비활성화합니다.
+		텍스트 상자를 클릭할 때 전체 텍스트가 자동으로 선택되지 않도록 합니다.
 	</label>
 <</widget>>

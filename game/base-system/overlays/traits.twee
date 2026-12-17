@@ -1,3 +1,4 @@
+
 :: Traits [widget]
 <<widget "traits">>
 	<<if $sexStats?.pills>>
@@ -72,7 +73,7 @@
 				{
 					name: $player.sex isnot $player.gender ? `\"크로스드레서\"` : "크로스드레서",
 					colour: $player.sex is "f" ? "lblue" : "pink",
-					has: $backgroundTraits.includes("crossdresser"),
+					has: $backgroundTraits.includes("crossdresser") and $player.sex isnot "h",
 					text: `${$player.sex is "f" ? "소년" : "소녀"}처럼 보일 때는 스트레스가 더 빨리 감소하지만, <<pcSex>> 복장일 때는 더 느리게 감소합니다.`,
 				},
 				{
@@ -208,7 +209,7 @@
 					name: () => V.player.gender is "n" ? "늑대" : "늑대 <<pcGender>>",
 					colour: "grey",
 					has: $wolfgirl gte 6,
-					text: '야생의 정령이 당신 안에 살아 있습니다. 반항적인 선택지와 "요구한다" 행동을 항상 사용할 수 있으며, 이는 스트레스를 감소시킵니다. 지나치게 순종적일 때, 반항적인 행동을 하는 것은 트라우마를 유발하고 통제력을 낮춥니다. 귀와 꼬리가 당신을 더 눈에 띄게 만듭니다.',
+					text: '야생의 정령이 당신 안에 살아 있으며, 사나움과 조화를 모두 갈망합니다. "요구한다"와 "신음한다" 행동을 항상 사용할 수 있습니다. 반항적으로도 순종적으로도 행동할 수 있지만, 자신답지 않게 행동하는 것은 트라우마를 유발하고 통제력을 낮춥니다. 귀와 꼬리가 당신을 더 눈에 띄게 만듭니다.',
 				},
 				{
 					name: () => V.player.gender is "n" ? "고양이" : "고양이 <<pcGender>>",
@@ -843,7 +844,7 @@
 				{
 					name: "농사",
 					colour: "green",
-					has: $farm_stage gte 6,
+					has: $alexFarm.stage gte 6,
 					text: "농장 축사 주변의 지리에 빠삭합니다. 체력을 관리하기 더 수월해집니다.",
 				},
 				{
@@ -954,7 +955,7 @@
 				{
 					name: "로빈의 보호자",
 					colour: "lblue",
-					has: $robinpaid gte 1,
+					has: $robin.rent.pcPaysForRobin,
 					text: "로빈은 당신에게 의지하고 있습니다. 당신은 굳세어져야 합니다. 매일 트라우마 감소량이 증가합니다.",
 				},
 				{
@@ -967,14 +968,14 @@
 				{
 					name: "스톡홀름 신드롬: 카일라",
 					colour: "white",
-					has: $syndromekylar gte 1 and (C.npc.Kylar.state isnot "prison" or $location is "prison"),
+					has: $kylar.stockholm and (C.npc.Kylar.state isnot "prison" or $location is "prison"),
 					text: "모두에겐 친구가 필요하잖아요.",
 					textColour: "red",
 				},
 				{
 					name: () => animalSexEnabledForType("wolf") ? "스톡홀름 신드롬: 늑대" : "스톡홀름 신드롬: 늑대인간",
 					colour: "white",
-					has: $syndromewolves gte 1,
+					has: $wolfPack.standing.stockholm,
 					text: () => animalSexEnabledForType("wolf") ? "그저 귀여운 동물일 뿐입니다." : "그저 귀여운 괴물일 뿐입니다.",
 					textColour: "red",
 				},
@@ -1195,7 +1196,7 @@
 					name: () => V.worn.neck.name === "familiar collar" && V.worn.neck.cursed === 1 ? "광란의 헌신" : "광란의 호기심",
 					colour: basicHypnoCss(),
 					has: V.hypnosis_traits.devotion >= 6,
-					text: "???",
+					text: "<span class='witch-gone unselectable'>그윌란이 전부입니다. 다른 것은 아무 상관 없습니다. 당신의 <<nnpc_master 'Gwylan'>>【이가】 당신을 사랑합니다.</span>",
 					meter: {
 						has: V.hypnosisTimers.devotion,
 						hide: V.worn.neck.name === "familiar collar" && V.worn.neck.cursed === 1 && V.hypnosisTimers.devotion?.time >= gwylanHypnoMax("value"),
@@ -1289,23 +1290,17 @@
 					text: "당신은 거대한 자지를 자랑스러워합니다.",
 				},
 				{
-					name: "수용: 납작한 가슴",
-					colour: "green",
-					has: $acceptance_breasts_tiny gte 1000 and $player.breastsize lte 0 and $player.sex is "f",
-					text: "당신은 납작한 가슴을 자랑스러워합니다.",
-				},
-				{
 					name: () => {
-						const breastSize = window.KR.getBreastSizeKr(setup.breastsizes[$player.breastsize]).toUpperFirst();
+						const breastSize = window.KR.getBreastSizeKr(setup.breastSizes[$player.breastsize]).toUpperFirst();
 						return `수용: ${$player.breastsize ? breastSize + " 가슴" : "납작한 가슴"}`;
 					},
 					colour: "green",
 					has: $acceptance_breasts_small gte 1000 and between($player.breastsize, 0, 4),
-					text: "당신은 작은 가슴을 자랑스러워합니다.",
+					text: () => $player.breastsize === 0 ? "당신은 납작한 가슴을 자랑스러워합니다." : "당신은 작은 가슴을 자랑스러워합니다.",
 				},
 				{
 					name: () => {
-						const breastSize = window.KR.getBreastSizeKr(setup.breastsizes[$player.breastsize]).toUpperFirst();
+						const breastSize = window.KR.getBreastSizeKr(setup.breastSizes[$player.breastsize]).toUpperFirst();
 						return `수용: ${breastSize} 가슴`;
 					},
 					colour: "green",

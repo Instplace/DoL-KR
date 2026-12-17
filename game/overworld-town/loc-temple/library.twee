@@ -1,3 +1,4 @@
+
 :: Temple Scriptorium
 <<set $outside to 0>><<set $location to "temple">><<temple_effects>><<effects>>
 <<if $temple_scriptorium_known is undefined or $temple_scriptorium_known lt 2>>
@@ -183,7 +184,7 @@
 다른 한 명이 혀를 찬다.
 <br><br>
 
-<<link [[추파를 던진다|Temple Scriptorium Altar Flirt]]>><</link>><<promiscuous1>>
+<<link [[추파를 던진다|Temple Scriptorium Altar Flirt]]>><</link>><<promiscuityLabel 1>>
 <br>
 <<link [[침묵한다|Temple Scriptorium Altar Silent]]>><</link>>
 <br>
@@ -198,7 +199,7 @@
 <<seductionskilluse>>
 
 당신은 바닥에서 몸을 꿈틀댄다. "원하던 대로 날 꼼짝 못 하게 잡았네." 당신이 나긋하게 속삭인다.
-<<promiscuity1>>
+<<promiscuityMessage 1>>
 
 <<if $seductionrating gte $seductionrequired>>
 	<span class="green">좌우에 선 두 사람은 노골적인 욕정이 어린 눈으로 당신을 바라보다가,</span> <<bishop>>【이가】 양손을 동시에 딱 치자 정신을 차린다. 그 소리가 홀에 울려 퍼지며 둘을 제정신으로 돌려놓는다. "너희 둘에게는 더 나은 모습을 기대했다." <<he>>【이가】 말한다. "참회는 나중에."
@@ -400,7 +401,7 @@
 			<br>
 		<</if>>
 		<<if displayDefiantOption(500)>>
-			<<link [[위협한다|Temple Calligraphy Threaten]]>><<def 1>><<wolfDefiant 500>><</link>><<defianttext 500>>
+			<<link [[위협한다|Temple Calligraphy Threaten]]>><<def 1>><<wolfDefiant 500>><</link>><<defiantText 500>>
 			<br>
 		<</if>>
 		<<link [[포기한다|Temple Calligraphy Give]]>><</link>>
@@ -583,7 +584,7 @@
 		<br><br>
 		"내일 다시 오십시오." <<he>>【이가】 말한다. "너무 자주 하는 건 안전하지 않습니다. 오랜 세월 수련하지 않은 사람에게는요." <<He>>【은는】 걸어간다.
 		<br><br>
-		
+
 		<<link [[다음|Temple Scriptorium]]>><<set $temple_calligraphy to 2>><<unset $temple_calligraphy_difficulty>><<endevent>><</link>>
 		<br>
 	<<else>>
@@ -591,7 +592,7 @@
 		<br><br>
 		<<monk>>【이가】 당신의 작업을 지켜보다 고개를 젓는다. "실망스럽군요. 내일 다시 해 보십시오." <<he>>【이가】 말한다. "너무 자주 하는 건 안전하지 않습니다. 오랜 세월 수련하지 않은 사람에게는요." <<He>>【은는】 걸어간다.
 		<br><br>
-		
+
 		<<link [[다음|Temple Scriptorium]]>><<unset $temple_calligraphy_difficulty>><<endevent>><</link>>
 		<br>
 	<</if>>
@@ -653,7 +654,7 @@
 <<else>>
 	글에 저항하려 하지만, 타오르는 불길을 외면하는 것처럼 오히려 겁이 난다. <span class="red">불안한 호기심을 채우고 만다.</span>
 	<br><br>
-	
+
 	한 신전이 파괴되었다는 글을 읽는다. 이곳은 아니겠거니 짐작한다. 시적인 언어다. 불과 물이 신전의 운명을 두고 씨름하다가, 둘 모두를 겁에 질리게 한 무언가가 나타났다. 그것은 불을 쫓아내고 물을 억눌러 복종시켰다. 말 아래에 무언가 도사리고 있는 듯한 두려움이 차오른다.<<gawareness>><<gstress>><<awareness 1>><<stress 6>>
 	<br><br>
 	문제없이 읽기를 마치지만, 두려움은 가시지 않는다.

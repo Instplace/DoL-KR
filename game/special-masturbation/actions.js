@@ -79,7 +79,7 @@ function masturbationActions() {
 			// Attempt to ensure an action is selected, set to "mrest" or the first available action if it doesn't exist
 			if (action.options.find(option => option.action === V[action.actionVariable + "default"])) {
 				V[action.actionVariable] = V[action.actionVariable + "default"];
-			} else if (!V.corruptionMasturbation && action.options.find(option => option.action === "mrest")) {
+			} else if (!V.earSlime.forcedMasturbation && action.options.find(option => option.action === "mrest")) {
 				V[action.actionVariable] = "mrest";
 			} else if (action.options[0]) {
 				V[action.actionVariable] = action.options[0].action;
@@ -109,7 +109,7 @@ function masturbationActions() {
 
 	if (V.arousal >= V.arousalmax && !V.possessed && !T.noMasturbationOutput) {
 		fragment.append(wikifier("orgasm"));
-		fragment.append(wikifier("promiscuity1"));
+		fragment.append(wikifier("promiscuityMessage 1"));
 		V.masturbationorgasmstat++;
 		V.masturbationOrgasmTimeStat = Time.date.timeStamp;
 		V.masturbationorgasm++;
@@ -117,7 +117,7 @@ function masturbationActions() {
 			V.masturbationorgasmsemen++;
 		}
 		fragment.append(wikifier("purity", -1));
-		if (V.corruptionMasturbation && V.corruptionMasturbationCount) V.corruptionMasturbationCount--;
+		if (V.earSlime.forcedMasturbation && V.earSlime.forcedMasturbationCount) V.earSlime.forcedMasturbationCount--;
 	}
 	fragment.append(wikifier("pass", 10, "seconds"));
 	V.secondsSpentMasturbating += 10;
@@ -184,7 +184,7 @@ function masturbationActionsHands(arm, { playerToys, selectedToy, toyDisplay, ge
 						action: "msemencover",
 						text: "손가락에 정액을 묻힌다",
 						colour: "sub",
-						otherElements: V.earSlime.event.includes("get your own sperm into your") ? undefined : "<<combataware 5>>",
+						otherElements: V.earSlime.event.includes("get your own sperm into your") ? undefined : "<<combatAwarenessLabel 5>>",
 					});
 				}
 				if (!playerChastity("penis")) {
@@ -234,14 +234,14 @@ function masturbationActionsHands(arm, { playerToys, selectedToy, toyDisplay, ge
 					action: "mbreasthold",
 					text: `당신의${V[otherArm + "arm"] === "mbreasthold" ? " 다른" : ""} 가슴을 붙잡는다`,
 					colour: "sub",
-					otherElements: "<<combataware 3>>",
+					otherElements: "<<combatAwarenessLabel 3>>",
 				});
 			} else if (V.awareness >= 100) {
 				result.options.push({
 					action: "mchest",
 					text: "가슴을 애무한다",
 					colour: "sub",
-					otherElements: "<<combataware 2>>",
+					otherElements: "<<combatAwarenessLabel 2>>",
 				});
 			}
 			if (V.awareness >= 200) {
@@ -250,7 +250,7 @@ function masturbationActionsHands(arm, { playerToys, selectedToy, toyDisplay, ge
 						action: "manusentrance",
 						text: "항문을 쓰다듬는다",
 						colour: "sub",
-						otherElements: "<<combataware 3>>",
+						otherElements: "<<combatAwarenessLabel 3>>",
 					});
 				}
 				if (["home", "brothel", "cafe"].includes(V.location) || T.enableSexToys) {
@@ -260,7 +260,7 @@ function masturbationActionsHands(arm, { playerToys, selectedToy, toyDisplay, ge
 							action: "mpickupdildo",
 							text: "장난감 사용:",
 							colour: "green",
-							otherElements: `${altText.toyDropDown} <<combataware 3>>`,
+							otherElements: `${altText.toyDropDown} <<combatAwarenessLabel 3>>`,
 						});
 					}
 				}
@@ -465,7 +465,7 @@ function masturbationActionsHands(arm, { playerToys, selectedToy, toyDisplay, ge
 			});
 			if (
 				breastsExposed() &&
-				(V.masochism >= 100 || (V.corruptionMasturbation && actiondefault === "mbreastpinch")) &&
+				(V.masochism >= 100 || (V.earSlime.forcedMasturbation && actiondefault === "mbreastpinch")) &&
 				V.mouth !== "mbreast" &&
 				!V.bugsinside
 			) {
@@ -627,7 +627,7 @@ function masturbationActionsHands(arm, { playerToys, selectedToy, toyDisplay, ge
 							action: "mvaginaentrancedildofloor",
 							text: "보지 옆 바닥에 놓는다",
 							colour: "sub",
-							otherElements: "<<combataware 4>>",
+							otherElements: "<<combatAwarenessLabel 4>>",
 						});
 					}
 				}
@@ -644,7 +644,7 @@ function masturbationActionsHands(arm, { playerToys, selectedToy, toyDisplay, ge
 							action: "manusentrancedildofloor",
 							text: "항문 옆 바닥에 놓는다",
 							colour: "sub",
-							otherElements: "<<combataware 4>>",
+							otherElements: "<<combatAwarenessLabel 4>>",
 						});
 					}
 				}
@@ -824,8 +824,8 @@ function masturbationActionsMouth({ selectedToy, toyDisplay, genitalsExposed, br
 		};
 	};
 
-	const corruptionCheck = V.corruptionMasturbation && V.awareness < 200;
-	const awarenessCheck = V.corruptionMasturbation || V.awareness >= 200;
+	const corruptionCheck = V.earSlime.forcedMasturbation && V.awareness < 200;
+	const awarenessCheck = V.earSlime.forcedMasturbation || V.awareness >= 200;
 
 	const hasAphrodisiac = !!listUniqueCarriedSextoys().find(item => item.type.includes("aphrodisiacpill"));
 
@@ -836,7 +836,7 @@ function masturbationActionsMouth({ selectedToy, toyDisplay, genitalsExposed, br
 				result.options.push({
 					action: "maphropill",
 					text: "최음제 알약을 삼킨다",
-					otherElements: "<<combataware 3>>",
+					otherElements: "<<combatAwarenessLabel 3>>",
 				});
 			}
 			result.options.push(rest());
@@ -848,7 +848,7 @@ function masturbationActionsMouth({ selectedToy, toyDisplay, genitalsExposed, br
 					result.options.push({
 						action: "maphropill",
 						text: "최음제 알약을 삼킨다",
-						otherElements: "<<combataware 3>>",
+						otherElements: "<<combatAwarenessLabel 3>>",
 					});
 				}
 				if (
@@ -862,7 +862,7 @@ function masturbationActionsMouth({ selectedToy, toyDisplay, genitalsExposed, br
 						action: "mbreastentrance",
 						text: `유두${V.leftarm === "mbreasthold" && V.rightarm === "mbreasthold" ? "들" : ""}를 입에 문다`,
 						colour: "sub",
-						otherElements: "<<combataware 3>>",
+						otherElements: "<<combatAwarenessLabel 3>>",
 					});
 				}
 				if (genitalsExposed()) {
@@ -872,14 +872,14 @@ function masturbationActionsMouth({ selectedToy, toyDisplay, genitalsExposed, br
 								action: "mchastityparasiteentrance",
 								text: "정조대 기생충을 핥는다",
 								colour: "sub",
-								otherElements: "<<combataware 3>>",
+								otherElements: "<<combatAwarenessLabel 3>>",
 							});
 						} else {
 							result.options.push({
 								action: "mpenisentrance",
 								text: "자지를 핥는다",
 								colour: "sub",
-								otherElements: "<<combataware 3>>",
+								otherElements: "<<combatAwarenessLabel 3>>",
 							});
 						}
 					}
@@ -888,7 +888,7 @@ function masturbationActionsMouth({ selectedToy, toyDisplay, genitalsExposed, br
 							action: "mvaginaentrance",
 							text: "보지를 핥는다",
 							colour: "sub",
-							otherElements: "<<combataware 3>>",
+							otherElements: "<<combatAwarenessLabel 3>>",
 						});
 					}
 				}
@@ -911,13 +911,13 @@ function masturbationActionsMouth({ selectedToy, toyDisplay, genitalsExposed, br
 					action: "mpenislick",
 					text: "자지를 핥는다",
 					colour: "sub",
-					otherElements: !corruptionCheck ? "<<combataware 3>>" : undefined,
+					otherElements: !corruptionCheck ? "<<combatAwarenessLabel 3>>" : undefined,
 				});
 				result.options.push({
 					action: "mpenistakein",
 					text: "입에 넣는다",
 					colour: "sub",
-					otherElements: !corruptionCheck ? "<<combataware 3>>" : undefined,
+					otherElements: !corruptionCheck ? "<<combatAwarenessLabel 3>>" : undefined,
 				});
 			}
 			result.options.push(stop("mpenisstop"));
@@ -932,7 +932,7 @@ function masturbationActionsMouth({ selectedToy, toyDisplay, genitalsExposed, br
 					action: "mchastityparasitelick",
 					text: "정조대 기생충을 핥는다",
 					colour: "sub",
-					otherElements: !corruptionCheck ? "<<combataware 3>>" : undefined,
+					otherElements: !corruptionCheck ? "<<combatAwarenessLabel 3>>" : undefined,
 				});
 			}
 			result.options.push(stop("mchastityparasitestop"));
@@ -947,7 +947,7 @@ function masturbationActionsMouth({ selectedToy, toyDisplay, genitalsExposed, br
 					action: "mvaginalick",
 					text: "보지를 핥는다",
 					colour: "sub",
-					otherElements: !corruptionCheck ? "<<combataware 3>>" : undefined,
+					otherElements: !corruptionCheck ? "<<combatAwarenessLabel 3>>" : undefined,
 				});
 				if (!playerChastity("vagina")) {
 					if (!V.parasite.clit.name) {
@@ -955,14 +955,14 @@ function masturbationActionsMouth({ selectedToy, toyDisplay, genitalsExposed, br
 							action: "mvaginaclit",
 							text: "클리토리스에 집중한다",
 							colour: "sub",
-							otherElements: !corruptionCheck ? "<<combataware 3>>" : undefined,
+							otherElements: !corruptionCheck ? "<<combatAwarenessLabel 3>>" : undefined,
 						});
 					} else if (V.parasite.clit.name !== "parasite") {
 						result.options.push({
 							action: "mvaginaclitparasite",
 							text: `클리토리스 ${V.parasite.clit.name}에 집중한다`,
 							colour: "sub",
-							otherElements: !corruptionCheck ? "<<combataware 3>>" : undefined,
+							otherElements: !corruptionCheck ? "<<combatAwarenessLabel 3>>" : undefined,
 						});
 					}
 				}
@@ -997,14 +997,14 @@ function masturbationActionsMouth({ selectedToy, toyDisplay, genitalsExposed, br
 					action: "mpenissuck",
 					text: "자지를 빤다",
 					colour: "sub",
-					otherElements: !corruptionCheck ? "<<combataware 3>>" : undefined,
+					otherElements: !corruptionCheck ? "<<combatAwarenessLabel 3>>" : undefined,
 				});
 				if (V.selfsuckDepth < V.selfsuckLimit) {
 					result.options.push({
 						action: "mpenisdeepthroat",
 						text: "더 깊이 넣는다",
 						colour: "sub",
-						otherElements: !corruptionCheck ? "<<combataware 3>>" : undefined,
+						otherElements: !corruptionCheck ? "<<combatAwarenessLabel 3>>" : undefined,
 					});
 				}
 			}

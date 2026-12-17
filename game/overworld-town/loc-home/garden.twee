@@ -1,3 +1,4 @@
+
 :: Garden
 
 <<set $outside to 1>><<set $location to "home">><<home_effects>><<effects>>
@@ -103,7 +104,7 @@
 			<</if>>
 		<</if>>
 	<</if>>
-<br><br>
+	<br><br>
 <<elseif $alex_greenhouse is 2>>
 	<<set $alex_greenhouse to 3>>
 	유리창 너머로 빛이 반짝인다. 온실이 완성되어, 그 아래 자리 잡은 꽃밭을 감싸고 있다.
@@ -117,14 +118,14 @@
 	<<exhibitionismgarden>>
 	이런 모습을 누군가에게 들킬지도 모른다는 생각에 견딜 수 없다. 당신은 서둘러 침실로 향한다.
 	<br><br>
-	<<if $rentTime lte 0>>
+	<<if $bailey.rent.daysUntilDue lte 0>>
 		<<set $bus to "home">>
 		<<link [[다음|Bedroom Bailey]]>><</link>>
 	<<else>>
-		<<bedroomEntryEvent "forced">>
+		<<bedroomLink "Next" "forced">><</bedroomLink>>
 	<</if>>
-<<elseif !$weekly.gardenBirdRobin and Weather.precipitation is "none" and getRobinLocation() is "orphanage" and C.npc.Robin.trauma lte 25 and C.npc.Robin.dom lte 60 and $rng gte 81>>
-	<<set $weekly.gardenBirdRobin to true>>
+<<elseif !$weekly.robin.pcSawRobinWithBird and Weather.precipitation is "none" and getRobinLocation() is "orphanage" and C.npc.Robin.trauma lte 25 and C.npc.Robin.dom lte 60 and $rng gte 81>>
+	<<set $weekly.robin.pcSawRobinWithBird to true>>
 
 		<<npc Robin>><<person1>>
 		울타리가 쳐진 정원으로 들어서자, 누군가가 눈에 띈다. <span class="gold">로빈이다.</span>
@@ -142,16 +143,16 @@
 		<<link [[로빈에게 덮친다|Robin Bird Visit]]>><<set $phase to 3>><</link>><<cat>>
 		<br>
 	<</if>>
-<<elseif !$robin.wateringIntro and $robinpaid gte 1 and Weather.precipitation isnot "rain" and (Weather.precipitation isnot "snow" or $alex_greenhouse gte 3) and getRobinLocation() is "orphanage" and C.npc.Robin.trauma lt 20 and orphanagePlotsPlanted() and !orphanagePlotsWatered() and $robin.weeksSinceProtector gte 2 and ($baileypaychain gte 1 or $baileydefeatedchain gte 1)>>
+<<elseif !Memories.Robin.has("offeredToWaterGarden") and $robin.rent.pcPaysForRobin and Weather.precipitation isnot "rain" and (Weather.precipitation isnot "snow" or $alex_greenhouse gte 3) and getRobinLocation() is "orphanage" and C.npc.Robin.trauma lt 20 and orphanagePlotsPlanted() and !orphanagePlotsWatered() and $robin.rent.weeksPcPaidForRobin gte 2 and ($bailey.rent.paymentsInARow gte 1 or $bailey.fights.pcWinsSinceLastPaid gte 1)>>
 	<<npc Robin>><<person1>>
-	<<set $robin.wateringIntro to true>>
+	<<run Memories.Robin.add("offeredToWaterGarden")>>
 	<<= $alex_greenhouse gte 3 ? "온실" : "정원">>에서 누군가 식물에 물을 주고 있는 모습이 보인다. <span class="gold">로빈이다.</span>
 	<br><br>
 
 	<<for _plot range $plots["garden"]>>
 		<<set _plot.water to 1>>
 	<</for>>
-	<<set $daily.robin.watered to "alone">>
+	<<set $daily.robin.whoWateredGarden to "alone">>
 
 	"아, <<if Time.hour lte 11>>좋은 아침<<else>>안녕<</if>>!" <<he>>【이가】 말한다. "네 텃밭이 말라 있는 게 보여서." <<He>>【은는】 식물들을 가리킨다. "우릴 위해 네가 베일리한테 돈을 내주고 있잖아, 그러니까 정원 일이라도 돕는 게 내가 할 수 있는 최소한의 일이라고 생각했거든."
 	<br><br>
@@ -206,6 +207,22 @@
 	<br>
 	<<link [[거절한다|Garden Crop Theft Refuse]]>><</link>>
 
+<<elseif !$monthly.bailey.stoodAtLotusPond and getBaileyLocation() isnot "office" and $mason_pond gte 5 and $plots.garden and $plots.garden.some(p => p.plant === "lotus" && p.stage >= 5) and $rng gte 91>>
+	<<set $monthly.bailey.stoodAtLotusPond to true>>
+
+	<<npc Bailey>><<person1>>
+	정원에 들어서자, 연못가에 서 있는 사람의 형체가 눈에 들어온다<<if Weather.precipitation is "rain">>. 우산을 쓴 채 빗속에 서 있다<<elseif Weather.precipitation is "snow">>. 눈 속에 서 있다<<elseif Weather.fog gte 0.3>>. 안개 속에 서 있다<<elseif Weather.bloodMoon>>. 핏빛 달 아래 서 있다<</if>>. <span class="purple">베일리다.</span>
+	<br><br>
+
+	당신은 숨죽인 채 몸을 숨긴다. <<He>>【은는】 연못가에 쪼그려 앉아, 물 위로 솟은 연꽃에 <<his>> 시선을 고정한다.
+	<br><br>
+	<<pass 3>>
+	이윽고 <<he>>【은는】 말없이 일어나 안으로 들어간다.
+	<br><br>
+
+	<<link [[다음|Garden]]>><<endevent>><</link>>
+	<br>
+
 <<elseif !$weekly.gardenVoyeur and Time.dayState is "night" and $rng gte 81>>
 
 	<<set $weekly.gardenVoyeur to true>>
@@ -218,7 +235,7 @@
 	<<link [[무시한다|Garden Voyeurism Ignore]]>><</link>>
 
 
-<<elseif $loft_wren is 1>>
+<<elseif Memories.Wren.has("pcToldAboutLoft") and !Memories.Wren.has("uncoveredOrphanageWell")>>
 	<<generate1>><<generate2>><<person1>>
 	정원의 방치된 구역, 덤불 뒤에 베일리의 부하 두 명이 서 있는 것이 보인다. 그들은 무언가를 내려다보고 있다.
 	<br><br>
@@ -230,7 +247,7 @@
 	당신은 덤불 가장자리를 따라 돌아간다. 두 부하는 허벅지 높이 정도 되는 둥근 돌무더기 곁에 서 있다. 한가운데에 구멍이 뚫려 있다. 우물처럼 보인다.
 	<br><br>
 
-	<<link [[다음|Home Well Intro]]>><<set $loft_wren to 2>><</link>>
+	<<link [[다음|Home Well Intro]]>><<run Memories.Wren.add("uncoveredOrphanageWell")>><</link>>
 	<br>
 
 <<else>>
@@ -254,7 +271,7 @@
 		<br>
 		<</if>>
 
-	<<if $loft_wren gte 2>>
+	<<if Memories.Wren.has("uncoveredOrphanageWell")>>
 	<<sewericon>><<link [[우물로 내려간다|Home Well Descend]]>><</link>>
 		<br>
 	<</if>>
@@ -266,13 +283,13 @@
 			<<if $daily.ex.fence isnot 1>>
 				<<switch _ex>>
 					<<case 2>>
-						<<exhibitionist2>>
+						<<exhibitionismLabel 2>>
 					<<case 3>>
-						<<exhibitionist3>>
+						<<exhibitionismLabel 3>>
 					<<case 4>>
-						<<exhibitionist4>>
+						<<exhibitionismLabel 4>>
 					<<case 5>>
-						<<exhibitionist5>>
+						<<exhibitionismLabel 5>>
 				<</switch>>
 			<</if>>
 		<</if>>
@@ -310,9 +327,9 @@
 <br>
 
 <<if hasSexStat("exhibitionism", 4)>>
-		<<link [[자위한다|Garden Voyeurism Masturbate]]>><<set $masturbationstart to 1>><</link>><<exhibitionist4>>
-		<br>
-	<</if>>
+	<<link [[자위한다|Garden Voyeurism Masturbate]]>><<set $masturbationstart to 1>><</link>><<exhibitionismLabel 4>>
+	<br>
+<</if>>
 
 <<link [[몰래 떠난다|Garden Voyeurism Sneak]]>><</link>>
 
@@ -362,7 +379,7 @@
 	<<set $masturbationstat += 1>>
 
 	마당 한가운데서, 당신은 스스로를 만지고 싶어진다. 그들은 당신을 알아차리지 못할 것이다.
-	<<exhibitionism4>>
+	<<exhibitionismMessage 4>>
 	<<masturbationstart>>
 	<<set $timer to 20>>
 <</if>>
@@ -461,15 +478,15 @@
 		<<set $daily.ex.fence to 1>>
 		<<if $exposed gte 2>>
 			<<if Time.dayState is "night">>
-				<<exhibitionism4>>
+				<<exhibitionismMessage 4>>
 			<<else>>
-				<<exhibitionism5>>
+				<<exhibitionismMessage 5>>
 			<</if>>
 		<<else>>
 			<<if Time.dayState is "night">>
-				<<exhibitionism2>>
+				<<exhibitionismMessage 2>>
 			<<else>>
-				<<exhibitionism3>>
+				<<exhibitionismMessage 3>>
 			<</if>>
 		<</if>>
 	<<else>>
@@ -513,9 +530,9 @@
 	<br><br>
 <</if>>
 
-<<set _robin to statusCheck("Robin")>>
-<<if _robin_location is "garden" and _robin.trauma lt 50 and $daily.robin.tending isnot 1>>
-	<<set $daily.robin.tending to 1>><<set $phase to 2>>
+<<run getRobinLocation()>>
+<<if _robin_location is "garden" and C.npc.Robin.trauma lt 50 and !$daily.robin.joinedPcGardening>>
+	<<set $daily.robin.joinedPcGardening to true>><<set $phase to 2>>
 
 	<<set _time_to_pass to 60 - Time.minute>>
 	<<if _time_to_pass gte 10>>
@@ -526,7 +543,7 @@
 
 	<<npc Robin>><<person1>>
 	로빈이 당신의 정원에 물을 주고 있다. <<He>>【은는】 당신을 발견하고는
-	<<if _robin.trauma gte 40>>
+	<<if C.npc.Robin.trauma gte 40>>
 		힘없이 미소 짓는다. <<His>> 눈이 빨갛다.
 		<br><br>
 
@@ -573,10 +590,10 @@
 	<</if>>
 	<<addevent "gardenScent" 3>>
 	<<runeventpool>>
-<<elseif $phase2 is "watered" and $rng lte (C.npc.Robin.love - 50) and _robin_location is "orphanage" and _robin.trauma lt 80 and Weather.precipitation isnot "rain" and (Weather.precipitation isnot "snow" or $alex_greenhouse gte 3) and $daily.robin.tending isnot 1>>
-	<<set $daily.robin.tending to 1>><<set $phase to 1>><<set $phase2 to 0>>
+<<elseif $phase2 is "watered" and $rng lte (C.npc.Robin.love - 50) and _robin_location is "orphanage" and C.npc.Robin.trauma lt 80 and Weather.precipitation isnot "rain" and (Weather.precipitation isnot "snow" or $alex_greenhouse gte 3) and !$daily.robin.joinedPcGardening>>
+	<<set $daily.robin.joinedPcGardening to true>><<set $phase to 1>><<set $phase2 to 0>>
 	<<npc Robin>><<person1>>
-	<<if _robin.trauma gte 40>>
+	<<if C.npc.Robin.trauma gte 40>>
 		풀밭을 스치는 부드러운 발소리가 들린다. 로빈이다.
 		<br><br>
 
@@ -760,7 +777,7 @@
 
 :: Bask Climb Exhibitionism
 <<set $outside to 1>><<set $location to "home">><<effects>>
-<<fameexhibitionism 10 "pic">>
+<<fameexhibitionism 10>>
 
 당신은 손과 무릎으로 옷이 걸린 나뭇가지에 매달려 기어간다. <<person>>【이가】 돌아와 <<his>> 카메라를 당신에게 똑바로 겨눈다. 이제 나뭇잎 뭉치에서 벗어나자, 그들은 당신의 <<bottom>>【을를】 선명하게 찍는다. "젠장, <<girl>>, 내가 널 여기 데리고 있었으면 무슨 짓을 했을지."
 <br><br>
@@ -831,7 +848,7 @@
 	<br><br>
 <</if>>
 
-<<bedroomEntryEvent "forced">>
+<<bedroomLink "Next" "forced">><</bedroomLink>>
 <br>
 
 :: Bask Sneak Wait
@@ -840,7 +857,7 @@
 당신은 <<lewdness>>【을를】 드러낸 채 덤불 아래에 숨어 고아들이 지루해져 떠날 때까지 기다린다. 아무도 없게 되자, 당신은 정원을 가로질러 침실 창문을 통해 안전한 곳으로 달려간다.
 <br><br>
 
-<<bedroomEntryEvent "forced">>
+<<bedroomLink "Next" "forced">><</bedroomLink>>
 <br>
 
 :: Garden Shove
@@ -869,7 +886,7 @@
 	<<maninit>>
 	<<set $enemytrust += 60>>
 	<<enable_rescue>>
-	<<promiscuity2>>
+	<<promiscuityMessage 2>>
 <<elseif $molestationstart is 1>>
 	<<set $molestationstart to 0>>
 	<<controlloss>>
@@ -924,27 +941,27 @@
 <<set $outside to 1>><<set $location to "home">><<effects>>
 
 당신은 잠시 허벅지 사이에 <<his>> 엉덩이를 끼우고 더 가까이 기댄다. "네가 술래야." 당신은 <<his>> 귀에 속삭인다. "그리고 내가 원하는 바로 그곳에 있네." 당신이 다시 일어설 때쯤 <<His>> 얼굴은 빨개져 있다.
-<<promiscuity1>>
+<<promiscuityMessage 1>>
 
 <<link [[다음|Garden]]>><<endevent>><</link>>
 <br>
 
 :: Garden Robin Help
 <<effects>>
-<<set _robin to statusCheck("Robin")>><<wearProp "watering can">>
+<<wearProp "watering can">>
 
+<<set $daily.robin.whoWateredGarden to "together">>
 <<if $phase is 1>>
 	<<for _plot range $plots["garden"]>>
 		<<set _plot.water to 1>>
 	<</for>>
 	당신은 로빈에게 물뿌리개를 건네주고, <<he>>【은는】 당신이 다른 것을 찾는 동안 일을 시작한다.
 <<else>>
-	<<set $daily.robin.watered to "together">>
 	당신은 여분의 물뿌리개를 잡고 로빈을 돕기 시작한다.
 <</if>>
 
 함께, 당신들은 정원 주변의 꽃에 물을 준다.
-<<if _robin.trauma gte 40>>
+<<if C.npc.Robin.trauma gte 40>>
 	로빈은 조용하지만, <<he>>【은는】 일하면서 더 행복해 보인다.
 <<else>>
 	로빈은 일하면서 흥얼거린다.
@@ -961,18 +978,17 @@
 
 :: Garden Robin Sit
 <<effects>>
-<<set _robin to statusCheck("Robin")>>
-<<if $robinromance is 1 and _robin.dom gte 40>>
+<<if $robin.romance and C.npc.Robin.dom gte 40>>
 	당신은 로빈 옆에 앉는다. <<He>>【은는】 당신의 손 위에 <<his>> 손을 얹고 살짝 쥔다.
 <<else>>
 	당신은 로빈 옆에 앉아 반짝이는 꽃잎 사이를 떠다니는 벌들을 함께 지켜본다.
 <</if>>
 <br><br>
 
-<<if !$robinSeen?.includes("favouriteFlower")>>
-	<<set $robinSeen.pushUnique("favouriteFlower")>>
+<<if !Memories.Robin.has("toldFavouriteFlower")>>
+	<<run Memories.Robin.add("toldFavouriteFlower")>>
 	당신은 로빈에게 <<his>>【이가】 가장 좋아하는 꽃이 무엇인지 묻는다.
-	<<if $robinromance is 1 and C.npc.Robin.dom gte 40>>
+	<<if $robin.romance and C.npc.Robin.dom gte 40>>
 		<<wearProp "daisy">>
 		<<if $worn.head.name is "naked">>
 			<<He>>【은는】 당신의 귀 뒤에 데이지를 꽂아준다.
@@ -981,7 +997,7 @@
 		"데이지랑 너." <<He>>【은는】 그렇게 말하고는 조금 부끄러워하고, 당신이 같은 행동을 돌려주자 더욱 부끄러워한다. 머리에 데이지를 꽂고, 두 사람은 킥킥거릴 수밖에 없다. "네가 좋아하는 건 뭔데?" <<he>>【이가】 묻는다. 당신이 <<him>>에게 말해주자, <<he>>【은는】 미소 짓는다.
 	<<elseif C.npc.Robin.trauma gte 70>>
 		무심하게, <<he>>【은는】 명랑한 꽃들을 가리킨다.
-		<<if $robinromance is 1>>
+		<<if $robin.romance>>
 			당신은 <<his>> 귀 뒤에 데이지를 꽂아준다. <<He>>【은는】 당신에게 미소를 짓는다. 그 미소는 <<his>> 눈까지 닿지 않는다. "네가 좋아하는 건 뭔데?" <<he>>【이가】 묻는다.
 		<<else>>
 			"네가 좋아하는 건 뭔데?"
@@ -989,7 +1005,7 @@
 		당신이 <<him>>에게 말해주자, <<he>>【은는】 고개를 끄덕인다.
 	<<elseif C.npc.Robin.trauma gte 40>>
 		"데이지는 좋지." <<he>>【이가】 중얼거린다.
-		<<if $robinromance is 1>>
+		<<if $robin.romance>>
 			당신은 <<his>> 귀 뒤에 데이지를 꽂아준다. <<He>>【은는】 얼굴을 숙이고, 그 행동에 부드럽게 미소 짓는다. "네가 좋아하는 건 뭔데?" <<he>>【이가】 묻는다.
 		<<else>>
 			"네가 좋아하는 건 뭔데?"
@@ -997,7 +1013,7 @@
 		당신이 <<him>>에게 말해주자, <<he>>【은는】 고개를 끄덕인다.
 	<<else>>
 		꽃처럼 명랑한 미소로, <<he>>【은는】 그것들을 가리킨다.
-		<<if $robinromance is 1>>
+		<<if $robin.romance>>
 			"데이지가 제일 좋아." 당신은 <<his>> 귀 뒤에 데이지를 꽂아주고, <<he>>【은는】 얼굴을 붉히며 부드럽게 "고-고마워."라고 중얼거린다. 당신이 좋아하는 것을 말해주자, <<he>>【은는】 미소 짓는다.
 		<<else>>
 			"데이지가 제일 좋아. 네가 좋아하는 건 뭔데?" 당신이 <<him>>에게 말해주자, <<he>>【은는】 미소 짓는다.
@@ -1024,14 +1040,14 @@
 	<<toggleHood>>
 <</if>>
 
-<<set $robinSeen.pushUnique("flowerCrown")>>
+<<run Memories.Robin.add("madeFlowerCrowns")>>
 당신은 로빈 옆 잔디에 앉아 적당한 표본을 찾기 위해 야생화 사이를 뒤적인다. 로빈은 잠시 지켜보다가 흥분해서 숨을 헐떡인다. <<He>>【은는】 동참한다. "나도 널 위해 하나 만들고 있어."
 <br><br>
 
-<<if !$robinSeen?.includes("favouriteFlower")>>
-	<<set $robinSeen.pushUnique("favouriteFlower")>>
+<<if !Memories.Robin.has("toldFavouriteFlower")>>
+	<<run Memories.Robin.add("toldFavouriteFlower")>>
 	당신은 로빈에게 <<his>>【이가】 가장 좋아하는 꽃이 무엇인지 묻는다.
-	<<if $robinromance is 1 and C.npc.Robin.dom gte 40>>
+	<<if $robin.romance and C.npc.Robin.dom gte 40>>
 		<<wearProp "daisy">>
 		<<if $worn.head.name is "naked">>
 			<<He>>【은는】 당신의 귀 뒤에 데이지를 꽂아준다.
@@ -1040,7 +1056,7 @@
 		"데이지랑 너." <<He>>【은는】 그렇게 말하고는 조금 부끄러워하고, 당신이 같은 행동을 돌려주자 더욱 부끄러워한다. 머리에 데이지를 꽂고, 두 사람은 킥킥거릴 수밖에 없다. "네가 좋아하는 건 뭔데?" <<he>>【이가】 묻는다. 당신이 <<him>>에게 말해주자, <<he>>【은는】 미소 짓는다.
 	<<elseif C.npc.Robin.trauma gte 70>>
 		무심하게, <<he>>【은는】 명랑한 꽃들을 가리킨다.
-		<<if $robinromance is 1>>
+		<<if $robin.romance>>
 			당신은 <<his>> 귀 뒤에 데이지를 꽂아준다. <<He>>【은는】 당신에게 미소를 짓는다. 그 미소는 <<his>> 눈까지 닿지 않는다. "네가 좋아하는 건 뭔데?" <<he>>【이가】 묻는다.
 		<<else>>
 			"네가 좋아하는 건 뭔데?"
@@ -1048,7 +1064,7 @@
 		당신이 <<him>>에게 말해주자, <<he>>【은는】 고개를 끄덕인다.
 	<<elseif C.npc.Robin.trauma gte 40>>
 		"데이지는 좋지." <<he>>【이가】 중얼거린다.
-		<<if $robinromance is 1>>
+		<<if $robin.romance>>
 			당신은 <<his>> 귀 뒤에 데이지를 꽂아준다. <<He>>【은는】 얼굴을 숙이고, 그 행동에 부드럽게 미소 짓는다. "네가 좋아하는 건 뭔데?" <<he>>【이가】 묻는다.
 		<<else>>
 			"네가 좋아하는 건 뭔데?"
@@ -1056,7 +1072,7 @@
 		당신이 <<him>>에게 말해주자, <<he>>【은는】 고개를 끄덕인다.
 	<<else>>
 		꽃처럼 명랑한 미소로, <<he>>【은는】 그것들을 가리킨다.
-		<<if $robinromance is 1>>
+		<<if $robin.romance>>
 			"데이지가 제일 좋아." 당신은 <<his>> 귀 뒤에 데이지를 꽂아주고, <<he>>【은는】 얼굴을 붉히며 부드럽게 "고-고마워."라고 중얼거린다. 당신이 좋아하는 것을 말해주자, <<he>>【은는】 미소 짓는다.
 		<<else>>
 			"데이지가 제일 좋아. 네가 좋아하는 건 뭔데?" 당신이 <<him>>에게 말해주자, <<he>>【은는】 미소 짓는다.
@@ -1210,32 +1226,32 @@
 	당신은 몸을 웅크리고 식물에 더 가까이 다가간다. 매끄러운 녹색 끝에서 분홍색의 달콤한 냄새가 나는 액체가 뚝뚝 떨어진다. 당신은 그것을 맛보고 싶은 충동을 느낀다.
 	<br><br>
 
-	<<link [[핥는다|Garden Stem Lick]]>><<set $phase to 0>><</link>><<deviant1>>
+	<<link [[핥는다|Garden Stem Lick]]>><<set $phase to 0>><</link>><<deviancyLabel 1>>
 	<br>
 
 <<elseif $rng gte 41 or playerIsPregnant()>>
 	당신은 몸을 웅크리고 식물에 더 가까이 다가간다. 가느다란 녹색 끝에서 보라색의 달콤한 냄새가 나는 액체가 뚝뚝 떨어진다. 당신은 그것을 맛보고 싶은 충동을 느낀다.
 	<br><br>
 
-	<<link [[핥는다|Garden Stem Lick]]>><<set $phase to 1>><</link>><<deviant1>>
+	<<link [[핥는다|Garden Stem Lick]]>><<set $phase to 1>><</link>><<deviancyLabel 1>>
 	<br>
 
 <<else>>
 	당신은 몸을 웅크리고 식물에 더 가까이 다가간다. 구근 모양의 녹색 끝에서 붉은색의 달콤한 냄새가 나는 액체가 뚝뚝 떨어진다. 당신은 그것을 맛보고 싶은 충동을 느낀다.
 	<br><br>
 
-	<<link [[핥는다|Garden Stem Lick]]>><<set $phase to 2>><</link>><<deviant1>>
+	<<link [[핥는다|Garden Stem Lick]]>><<set $phase to 2>><</link>><<deviancyLabel 1>>
 	<br>
 
 <</if>>
-	<<link [[떨쳐낸다|Garden Stem Shake]]>><</link>>
-	<br>
+<<link [[떨쳐낸다|Garden Stem Shake]]>><</link>>
+<br>
 
 :: Garden Stem Lick
 <<effects>>
 
 <<if $phase is 0>>
-	당신은 혀를 내밀어 끝을 핥는다. 분홍색 액체는 끈적하고 아주, 아주 달콤하다.<<deviancy1>>
+	당신은 혀를 내밀어 끝을 핥는다. 분홍색 액체는 끈적하고 아주, 아주 달콤하다.<<deviancyMessage 1>>
 
 	부자연스러운 온기가 입에서 퍼져 혀뿌리로, 목 아래로, 그리고 몸 전체로 퍼져나간다.
 	<<gggarousal>><<arousal 2000 "mouth">><<drugs 180>>
@@ -1244,7 +1260,7 @@
 	<<link [[다음|Garden Flowers]]>><<endevent>><</link>>
 	<br>
 <<elseif $phase is 1>>
-	당신은 혀를 내밀어 끝을 핥는다. 보라색 액체는 끈적하고 아주, 아주 달콤하다.<<deviancy1>>
+	당신은 혀를 내밀어 끝을 핥는다. 보라색 액체는 끈적하고 아주, 아주 달콤하다.<<deviancyMessage 1>>
 
 	정원의 색깔이 변하고 서로 섞여 끊임없이 변화하는 조각보를 만든다. 당신은 고개를 흔들어 그 효과에서 벗어나지만, 세상이 보이는 것과 같지 않다는 성가신 느낌이 남는다.
 	<<hallucinogen 180>>
@@ -1253,7 +1269,7 @@
 	<<link [[다음|Garden Flowers]]>><<endevent>><</link>>
 	<br>
 <<else>>
-	당신은 혀를 내밀어 끝을 핥는다. 붉은색 액체는 끈적하고 아주, 아주 달콤하다.<<deviancy1>>
+	당신은 혀를 내밀어 끝을 핥는다. 붉은색 액체는 끈적하고 아주, 아주 달콤하다.<<deviancyMessage 1>>
 
 	세상이 빙글빙글 돌고, 당신은 비틀거리며 땅에 쓰러진다. 당신은 갑자기 어지러워 웃으며 다시 일어선다.
 	<<drunk 180>>
@@ -1274,14 +1290,14 @@
 	처음에는 머리 위 나뭇가지 사이로 부는 밤바람 외에는 아무런 반응이 없다. 하지만 그때 정원 울타리가 삐걱거리는 소리와 함께 쿵 하는 소리가 들린다.
 	<br><br>
 
-	"이런." <<personssimple>> 목소리가 말한다. "고아 중 하나가 <<pherself>> 완전히 얽혔네." 한 <<person>>【이가】 당신 앞에 웅크리고 앉아 음흉한 눈으로 당신을 바라본다. "고아원 안에는 들어오면 안 된다고들 하던데, 넌 고아원 안에 있는 게 아니잖아, 그렇지?" <<He>>【은는】 당신 위에 올라타 더 쉽게 접근하기 위해 구속하는 새싹들을 찢어버린다.
+	"이런." <<personsSimple>> 목소리가 말한다. "고아 중 하나가 <<pherself>> 완전히 얽혔네." 한 <<person>>【이가】 당신 앞에 웅크리고 앉아 음흉한 눈으로 당신을 바라본다. "고아원 안에는 들어오면 안 된다고들 하던데, 넌 고아원 안에 있는 게 아니잖아, 그렇지?" <<He>>【은는】 당신 위에 올라타 더 쉽게 접근하기 위해 구속하는 새싹들을 찢어버린다.
 	<br><br>
 
 	<<link [[다음|Garden Stem Rape]]>><<set $molestationstart to 1>><</link>>
 	<br>
 <<else>>
-	<<run statusCheck("Robin")>>
-	<<if $rng gte 51 and _robin_location is "orphanage" and C.npc.Robin.trauma lt 80 and $daily.robin.tending isnot 1>>
+	<<run getRobinLocation()>>
+	<<if $rng gte 51 and _robin_location is "orphanage" and C.npc.Robin.trauma lt 80 and !$daily.robin.joinedPcGardening>>
 		<<npc Robin>><<person1>>
 		"가고 있어!"라는 목소리가 응답한다. 로빈이다. <<He>>【은는】 고아원에서 나와 당신을 보고 숨을 헐떡인다. "완전히 얽혔네. 자." <<He>>【은는】 무릎을 꿇고 얽힌 새싹들을 풀어준다. <<He>>【은는】 어떤 것도 손상시키지 않도록 조심한다.
 		<br><br>
@@ -1324,9 +1340,9 @@
 <<actionsman>>
 
 <<if _combatend>>
-<span id="next"><<link [[다음|Garden Stem Rape Finish]]>><</link>></span><<nexttext>>
+	<span id="next"><<link [[다음|Garden Stem Rape Finish]]>><</link>></span><<nexttext>>
 <<else>>
-<span id="next"><<link [[다음|Garden Stem Rape]]>><</link>></span><<nexttext>>
+	<span id="next"><<link [[다음|Garden Stem Rape]]>><</link>></span><<nexttext>>
 <</if>>
 
 :: Garden Stem Rape Finish
@@ -1447,7 +1463,7 @@
 돌 중 하나 뒤에서 뜻밖의 붉은색을 발견한다. 손을 뻗어본다. 하트 잭 카드다.
 <br><br>
 
-<<set $loft_wren to 2>>
+<<run Memories.Wren.add("uncoveredOrphanageWell")>>
 <<link [[다음|Garden]]>><<endevent>><</link>>
 <br>
 
@@ -1471,7 +1487,7 @@
 <</if>>
 <br><br>
 
-당신의 말에 <<person1>><<person>>의 입술이 파르르 떨린다. <<He>>【은는】 허리를 숙여 한 팔에 <<print $cropTheft.crop.plural>>【을를】 한가득 안아 들더니, 당신에게 종종걸음으로 다가와 남은 팔로 어설프게 안아준다.<<clear_plot garden $cropTheft.index>>
+당신의 말에 <<person1>><<persons>> 입술이 파르르 떨린다. <<He>>【은는】 허리를 숙여 한 팔에 <<print $cropTheft.crop.plural>>【을를】 한가득 안아 들더니, 당신에게 종종걸음으로 다가와 남은 팔로 어설프게 안아준다.<<clear_plot garden $cropTheft.index>>
 <br><br>
 
 "정말 고마워." <<he>>【이가】 말한다. "이 은혜는 잊지 않을게."<<hope 1>><<ghope>><<stress -6>><<lstress>>
@@ -1501,7 +1517,7 @@
 <br><br>
 
 <<if hasSexStat("promiscuity", 2)>>
-	<<link [[그 제안을 받아들인다|Garden Crop Theft Sex]]>><<set $sexstart to 1>><</link>><<promiscuous2>>
+	<<link [[그 제안을 받아들인다|Garden Crop Theft Sex]]>><<set $sexstart to 1>><</link>><<promiscuityLabel 2>>
 <<else>>
 	<<insufficientStat "promiscuity" "그 제안을 받아들이기에는">>
 <</if>>
@@ -1516,7 +1532,7 @@
 	<<consensual>><<set $consensual to 1>>
 	<<neutral 1>><<maninit>><<set $enemytrust += 100>>
 	<<He>>【은는】 눈에 띄게 침을 꿀꺽 삼키더니 당신을 끌어안는다. <<His>> 두 손이 당신의 온몸을 더듬는다.
-	<<promiscuity2>>
+	<<promiscuityMessage 2>>
 <</if>>
 <<effects>><<effectsman>><<man>><<stateman>>
 <br><br>
@@ -1562,7 +1578,7 @@
 <</if>>
 <br><br>
 
-<<person1>><<person>>의 얼굴이 일그러진다. <<He>>【은는】 흙투성이 손등으로 눈을 훔치고는 뒤돌아 빈손으로 고아원 안을 향해 터덜터덜 걸어간다.<<hope -1>><<lhope>><<stress 6>><<gstress>>
+<<person1>><<persons>> 얼굴이 일그러진다. <<He>>【은는】 흙투성이 손등으로 눈을 훔치고는 뒤돌아 빈손으로 고아원 안을 향해 터덜터덜 걸어간다.<<hope -1>><<lhope>><<stress 6>><<gstress>>
 <br><br>
 
 <<unset $cropTheft>>
@@ -1579,7 +1595,7 @@
 <</if>>
 <br><br>
 
-<<person1>><<person>>의 얼굴이 안도감으로 환해진다. <<He>>【은는】 허리를 숙여 한 팔에 <<print $cropTheft.crop.plural>>【을를】 한가득 안아 들더니, 당신에게 종종걸음으로 다가와 남은 팔로 어설프게 안아준다.<<clear_plot garden $cropTheft.index>>
+<<person1>><<persons>> 얼굴이 안도감으로 환해진다. <<He>>【은는】 허리를 숙여 한 팔에 <<print $cropTheft.crop.plural>>【을를】 한가득 안아 들더니, 당신에게 종종걸음으로 다가와 남은 팔로 어설프게 안아준다.<<clear_plot garden $cropTheft.index>>
 <br><br>
 
 "마음을 바꿔줘서 고마워." <<he>>【이가】 말한다. "정말 큰 도움이 될 거야."<<hope 1>><<ghope>><<stress -6>><<lstress>>

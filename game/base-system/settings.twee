@@ -1,3 +1,4 @@
+
 :: Widgets Settings [widget]
 
 <<widget "initsettings">>
@@ -10,6 +11,7 @@
 	<<set $player.skin.bodyFreckles to "none">>
 	<<set $player.breastsize to 0>>
 	<<set $player.penissize to 3>>
+	<<set $player.bottomsize to 0>>
 	<<set $bodysize to 2>>
 	<<set $mouthsensitivity to 1>>
 	<<set $breastsensitivity to 1>>
@@ -63,7 +65,7 @@
 	<<set $cheatsEnabled to false>>
 	<<set $settings.watersportsEnabled to false>>
 	<<set $settings.facesitEnabled to true>>
-	<<set $ruffledisable to "f">>
+	<<set $isHairRuffleProof to false>>
 	<<set $settings.forcedCrossdressingEnabled to true>>
 	<<set $saveName to "">>
 	<<set $settings.skillCheckStyle to "words">>
@@ -521,7 +523,9 @@
 	<</if>>
 	<<updatePersistentNPCs>>
 	<<hirsuteHideCheck>>
-	<<generateTipsList>>
+	<<if $passage isnot "Start">>
+		<<generateTipsList>>
+	<</if>>
 	<<if $player.skin.faceFreckles is "random">>
 		<<set $player.skin.faceFreckles to (random(1, 5) is 1)>>
 	<</if>>
@@ -1160,7 +1164,7 @@
 					<label><span class="lewd"><<= $player.gender isnot $player.sex ? `\"크로스드레서\"` : "크로스드레서">></span> <<radiobutton "$background" "crossdresser" autocheck>> - 이성의 옷을 입는 것을 좋아하게 되었습니다. <<= $player.sex is "f" ? "소년" : "소녀">>처럼 보일 때는 스트레스가 더 빨리 감소하지만, <<pcSex>>처럼 보일 때는 더 느리게 감소합니다.</label>
 					<br>
 				<</if>>
-				<label><span class="lewd">호색한</span> <<radiobutton "$background" "lustful" autocheck>> - 흥분도가 시간이 지남에 따라 증가하며 관리가 필요합니다.</label>
+				<label><span class="lewd">호색한</span> <<radiobutton "$background" "lustful" autocheck>> - 흥분도가 시간이 지남에 따라 증가하며 관리가 필요합니다. <i>초보자에게는 권장하지 않습니다.</i></label>
 				<br>
 				<label><mouse class="tooltip"><span class="lewd">나무성애자</span> <<radiobutton "$background" "plantlover" autocheck>> - 당신에게는 식물이 전부입니다.<span class="green">넥타르에 중독되었습니다. 최음제와 술에 더 취약합니다. 인간형 식물과 식물 기반 촉수를 만나기 위해 더 이상 환각이 필요하지 않습니다. 트라우마가 증가할수록 관리 스킬에 보너스를 받습니다.</span></mouse>
 				</label>
@@ -1250,7 +1254,6 @@
 				<div id="featsPointsMenu">
 					<<featsPointsMenu>>
 				</div>
-				<<featsPointsMenuReset>>
 	</div>
 <</widget>>
 
@@ -2650,7 +2653,7 @@
 				<<set _npcList[_sortedNPCList[$_i]] to $NPCNameList.indexOf(_sortedNPCList[$_i])>>
 			<</for>>
 
-			<<if $passage is "Start" or !$wraithIntro>>
+			<<if $passage is "Start" or !Memories.IvoryWraith.has("firstEncounter")>>
 				<<run delete _npcList["Ivory Wraith"]>>
 				<<run _sortedNPCList.delete("Ivory Wraith")>>
 			<</if>>
@@ -2738,16 +2741,16 @@
 		<</if>>
 		<<set $NPCName[$_i][$_characteristic] to $_value>>
 		<<if $_characteristic is "breastsize">>
-			<<set $NPCName[$_i].breastdesc to $_value > 0 ? setup.breastsizes[$_value] + " breast" : "nipple">>
-			<<set $NPCName[$_i].breastsdesc to $_value > 0 ? setup.breastsizes[$_value] + " breasts" : "nipples">>
+			<<set $NPCName[$_i].breastdesc to $_value > 0 ? setup.breastSizes[$_value] + " breast" : "nipple">>
+			<<set $NPCName[$_i].breastsdesc to $_value > 0 ? setup.breastSizes[$_value] + " breasts" : "nipples">>
 		<</if>>
 	<</for>>
 	<<if $passage isnot "start" and $per_npc and Object.keys($per_npc).length gt 0 and ($_characteristic isnot "gender" or $_value isnot "h")>>
 		<<for $_i range Object.keys($per_npc)>>
 			<<set $per_npc[$_i][$_characteristic] to $_value>>
 			<<if $_characteristic is "breastsize">>
-				<<set $per_npc[$_i].breastdesc to $_value > 0 ? setup.breastsizes[$_value] + " breast" : "nipple">>
-				<<set $per_npc[$_i].breastsdesc to $_value > 0 ? setup.breastsizes[$_value] + " breasts" : "nipples">>
+				<<set $per_npc[$_i].breastdesc to $_value > 0 ? setup.breastSizes[$_value] + " breast" : "nipple">>
+				<<set $per_npc[$_i].breastsdesc to $_value > 0 ? setup.breastSizes[$_value] + " breasts" : "nipples">>
 			<</if>>
 		<</for>>
 	<</if>>
@@ -2952,11 +2955,11 @@
 		<br>
 		<<numberslider "$NPCName[_npcId].breastsize" $NPCName[_npcId].breastsize 0 12 1 {
 			onInputChange: v => {
-				V.NPCName[_npcId].breastdesc = (v > 0) ? setup.breastsizes[v] + " breast" : "nipple";
-				V.NPCName[_npcId].breastsdesc = (v > 0) ? setup.breastsizes[v] + " breasts" : "nipples";
+				V.NPCName[_npcId].breastdesc = (v > 0) ? setup.breastSizes[v] + " breast" : "nipple";
+				V.NPCName[_npcId].breastsdesc = (v > 0) ? setup.breastSizes[v] + " breasts" : "nipples";
 			},
 			value: v => {
-				return (v > 0) ? window.KR.getBreastSizeKr(setup.breastsizes[v]) + " 가슴" : "유두";
+				return (v > 0) ? window.KR.getBreastSizeKr(setup.breastSizes[v]) + " 가슴" : "유두";
 			}
 		}>>
 		</div>
@@ -3157,11 +3160,11 @@
 				<br>
 				<<numberslider "$per_npc[_pNPCId].breastsize" $per_npc[_pNPCId].breastsize 0 12 1 {
 					onInputChange: v => {
-						V.per_npc[_pNPCId].breastdesc = (v > 0) ? setup.breastsizes[v] + " breast" : "nipple";
-						V.per_npc[_pNPCId].breastsdesc = (v > 0) ? setup.breastsizes[v] + " breasts" : "nipples";
+						V.per_npc[_pNPCId].breastdesc = (v > 0) ? setup.breastSizes[v] + " breast" : "nipple";
+						V.per_npc[_pNPCId].breastsdesc = (v > 0) ? setup.breastSizes[v] + " breasts" : "nipples";
 					},
 					value: v => {
-						return (v > 0) ? window.KR.getBreastSizeKr(setup.breastsizes[v]) + " 가슴" : "유두";
+						return (v > 0) ? window.KR.getBreastSizeKr(setup.breastSizes[v]) + " 가슴" : "유두";
 					}
 				}>>
 			</div>
@@ -3265,15 +3268,12 @@
 
 :: Attitudes
 <<attitudes>>
-<<set $attitudesControl.showGoldLink to "false">>
 <div class="settingsGrid">
 	<<button [[확인|$attitudesExitPassage]]>>
 		<<unset $attitudesExitPassage>>
 		<<run DefaultActions.save(T.defaultActions)>>
-		<<if $LIChanged>>
-			<<unset $LIChanged>>
-			<<set $stress += 2000>><<set $trauma += 600>>
-		<</if>>
+		<<attitudesControlCheck>>
+		<<set $attitudesControl.showGoldLink to false>>
 	<</button>>
 </div>
 <br>

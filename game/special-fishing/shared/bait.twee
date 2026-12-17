@@ -1,3 +1,4 @@
+
 :: Fishing Bait Widgets [widget]
 
 <<widget "baitOverlay">>
@@ -61,7 +62,7 @@
 
 <<widget "fishingRebaitMid">>
 	<<if $foodstuff[$fishing.currentBait].amount lte 0>>
-		<span class="red">마지막</span> 남은 <<print setup.foodstuff[$fishing.currentBait].plural>>【을를】 바늘에 꿰고 다시 낚싯대를 던진다.
+		<span class="red">마지막</span> 남은 <<print setup.foodstuff[$fishing.currentBait].name.replace(/_/g, " ")>>【을를】 바늘에 꿰고 다시 낚싯대를 던진다.
 	<<else>>
 		미끼를 다시 꿰고 낚싯대를 던진다. <<print setup.foodstuff[$fishing.currentBait].plural>>【이가】 $foodstuff[$fishing.currentBait].amount개 남아 있다.
 	<</if>>
@@ -69,7 +70,7 @@
 
 <<widget "fishingRebaitStart">>
 	<<if $foodstuff[$fishing.currentBait].amount lte 0>>
-		당신은 <span class="red">마지막</span> 남은 <<print setup.foodstuff[$fishing.currentBait].plural>>【을를】 바늘에 꿰고 다시 낚싯대를 던진다.
+		당신은 <span class="red">마지막</span> 남은 <<print setup.foodstuff[$fishing.currentBait].name.replace(/_/g, " ")>>【을를】 바늘에 꿰고 다시 낚싯대를 던진다.
 	<<else>>
 		미끼를 다시 꿰고 낚싯대를 던진다. <<print setup.foodstuff[$fishing.currentBait].plural>>【이가】 $foodstuff[$fishing.currentBait].amount개 남아 있다.
 	<</if>>

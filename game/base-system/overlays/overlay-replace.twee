@@ -1,3 +1,4 @@
+
 :: overlayReplace [widget]
 /*
 	Displays overlay (#customOverlay element) with title and content defined by provided key.
@@ -160,14 +161,16 @@
 			<<toggleTab>>
 			<<replace #customOverlayContent>><<statistics>><</replace>>
 		<</button>>
-		<<button "추가 통계 (스포일러)">>
-			<<toggleTab>>
-			<<if $options.skipStatisticsConfirmation>>
-				<<replace #customOverlayContent>><<extraStatistics>><</replace>>
-			<<else>>
-				<<replace #customOverlayContent>><<extraStatisticsWarning>><</replace>>
-			<</if>>
-		<</button>>
+		<<if !$quietusRunning>>
+			<<button "추가 통계 (스포일러)">>
+				<<toggleTab>>
+				<<if $options.skipStatisticsConfirmation>>
+					<<replace #customOverlayContent>><<extraStatistics>><</replace>>
+				<<else>>
+					<<replace #customOverlayContent>><<extraStatisticsWarning>><</replace>>
+				<</if>>
+			<</button>>
+		<</if>>
 	</div>
 	<<closeButton>>
 <</widget>>

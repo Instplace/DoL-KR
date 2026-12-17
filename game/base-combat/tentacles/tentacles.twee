@@ -1,3 +1,4 @@
+
 :: Widgets Tentacles [widget]
 <<widget "tentaclestart">>
 	<<if $abomination isnot 1>>
@@ -235,7 +236,7 @@
 			<<animateCombat>>
 		<</if>>
 		<<willpowerpain>>
-		<<willpowerorgasm>>
+		<<willpowerOrgasm>>
 		<<actioncarry>>
 		<<actioncarrydrop>>
 

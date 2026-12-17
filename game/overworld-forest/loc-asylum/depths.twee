@@ -1,3 +1,4 @@
+
 :: Asylum Depths Intro
 <<effects>>
 
@@ -207,7 +208,7 @@
 		<<else>>
 			<<link [[수영해 본다 (0:20)|Asylum Depths Tunnels 1 Swim]]>><<pass 20>><</link>>
 			<<if _swim_strip_exhib>>
-				<<exhibitionist 1>>
+				<<exhibitionismLabel 1>>
 			<</if>>
 			<<swimmingdifficulty 1 100>>
 			<br>
@@ -224,7 +225,7 @@
 		<<else>>
 			<<link [[탐색한다 (0:20)|Asylum Depths Tunnels 2 Swim]]>><<pass 20>><</link>>
 			<<if _swim_strip_exhib>>
-				<<exhibitionist 1>>
+				<<exhibitionismLabel 1>>
 			<</if>>
 			<<swimmingdifficulty 1 200>>
 			<br>
@@ -241,7 +242,7 @@
 		<<else>>
 			<<link [[탐색한다 (0:20)|Asylum Depths Tunnels 3 Swim]]>><<pass 20>><</link>>
 			<<if _swim_strip_exhib>>
-				<<exhibitionist 1>>
+				<<exhibitionismLabel 1>>
 			<</if>>
 			<<swimmingdifficulty 1 300>>
 			<br>
@@ -258,7 +259,7 @@
 		<<else>>
 			<<link [[탐색한다 (0:20)|Asylum Depths Tunnels 4 Swim]]>><<pass 20>><</link>>
 			<<if _swim_strip_exhib>>
-				<<exhibitionist 1>>
+				<<exhibitionismLabel 1>>
 			<</if>>
 			<<swimmingdifficulty 1 400>>
 			<br>
@@ -275,7 +276,7 @@
 		<<else>>
 			<<link [[갇힌 생물체를 찾는다 (0:20)|Asylum Depths Tunnels 4 Return]]>><<pass 20>><</link>>
 			<<if _swim_strip_exhib>>
-				<<exhibitionist 1>>
+				<<exhibitionismLabel 1>>
 			<</if>>
 			<<swimmingdifficulty 1 400>>
 			<br>
@@ -292,7 +293,7 @@
 			<<else>>
 				<<link [[지하도를 탐색한다 (0:20)|Asylum Depths Tunnels Explore Skill]]>><<pass 20>><</link>>
 				<<if _swim_strip_exhib>>
-					<<exhibitionist 1>>
+					<<exhibitionismLabel 1>>
 				<</if>>
 				<<gphysique>>
 				<br>
@@ -305,7 +306,7 @@
 			<<else>>
 				<<link [[지하도를 탐색한다 (0:20)|Asylum Depths Tunnels Explore]]>><<pass 20>><</link>>
 				<<if _swim_strip_exhib>>
-					<<exhibitionist 1>>
+					<<exhibitionismLabel 1>>
 				<</if>>
 				<<gphysique>>
 				<br>
@@ -373,7 +374,7 @@
 		<br>
 	<<else>>
 		<<link [[덤불을 쳐낸다 (0:20)|Asylum Depths Garden 1 Trim]]>><<pass 20>><</link>><<tendingdifficulty 1 100>>
-	<br>
+		<br>
 	<</if>>
 	<<link [[복도로 돌아간다|Asylum Depths]]>><</link>>
 	<br>
@@ -526,7 +527,7 @@
 <<effects>>
 <<asylum_mirror_assess>>
 <<generate4>><<person4>>
-당신은 먼지 쌓인 표면 위에 작은 거울을 올려놓는다. 그러자마자 반대편에서 <<person>>의 얼굴이 나타난다.
+당신은 먼지 쌓인 표면 위에 작은 거울을 올려놓는다. 그러자마자 반대편에서 <<persons>> 얼굴이 나타난다.
 <<if _rng gte 81>>
 	<<He>>【은는】 편안한 자세를 취하려는 듯 이리저리 몸을 뒤척인다.
 <<elseif _rng gte 61>>
@@ -1136,7 +1137,7 @@
 	사무실 청소를 마치고 메인 책상에 앉아 의자에 몸을 기대어 자신의 솜씨에 감탄한다. 그때 문에서 노크 소리가 들린다.
 	<br><br>
 	<<generate1>><<person1>>
-	"실례합니다," 한 <<personsimple>>의 목소리가 들린다. <<person>>【이가】 안으로 들어와 주위를 둘러본다. "가족이 여기에 있었는데, 기록 열람을 허용하지 않더군요. 제가 좀 둘러봐도 될까요?"<<gggcool>><<asylumstatus 9>>
+	"실례합니다," 한 <<personsSimple>> 목소리가 들린다. <<person>>【이가】 안으로 들어와 주위를 둘러본다. "가족이 여기에 있었는데, 기록 열람을 허용하지 않더군요. 제가 좀 둘러봐도 될까요?"<<gggcool>><<asylumstatus 9>>
 	<br><br>
 
 	<<link [[허락한다|Asylum Depths Office 4 Accept]]>><<trauma -6>><</link>><<ltrauma>>
@@ -1351,7 +1352,7 @@
 :: Asylum Depths Garden 4 Trim 3
 <<effects>>
 
-<<person1>><<person>>【은는】 침묵을 지키지만, 다른 이들은 대화를 나눈다. 거리가 너무 멀어 들리지 않지만, 바람을 타고 <<person2>><<person>>의 날카로운 웃음소리가 한 번 들려온다.
+<<person1>><<person>>【은는】 침묵을 지키지만, 다른 이들은 대화를 나눈다. 거리가 너무 멀어 들리지 않지만, 바람을 타고 <<person2>><<persons>> 날카로운 웃음소리가 한 번 들려온다.
 <br><br>
 
 <<person2>><<person>>【와과】 <<person3>><<person>>【이가】 <<person1>><<person>>의 양팔을 잡고 차로 이끈다. 그들이 차를 몰고 떠나자 하퍼가 손을 흔든다.

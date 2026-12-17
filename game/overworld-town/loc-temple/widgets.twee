@@ -1,3 +1,4 @@
+
 :: Widgets Temple [widget]
 
 <<widget "prayoptions">>
@@ -210,7 +211,7 @@
 		<<endevent>>
 		<<link [[떠난다|Temple]]>><<unset $temple_sneak>><</link>>
 		<br>
-	<<elseif $temple_jordan_prayer is undefined and random(1, 20) is 20 and $temple_sneak is 1>><<set $temple_jordan_prayer to 1>>
+	<<elseif !$daily.jordan.foundPcInPrayerRoom and random(1, 20) is 20 and $temple_sneak is 1>><<set $daily.jordan.foundPcInPrayerRoom to true>>
 		<<npc Jordan>><<person1>>
 		방문이 열린다. 조던이 걸어 들어온다. <<He>>【은는】 당신을 보고 놀란 눈치다. <<He>>【은는】 문을 닫고, 반대편 계단에 앉는다.
 		<br><br>
@@ -218,9 +219,9 @@
 		"여기에 누가 있을 줄은 몰랐군요." <<he>>【은는】 속삭인다. <<He>>【은는】 더 가까이 다가온다. "몰래 들어왔습니까?"
 		<br><br>
 
-		<<link [[사실대로 말한다|Temple Prayer Truth]]>><<grace 1>><</link>><<ggrace>><<handholdingvirginitywarning>>
+		<<link [[사실대로 말한다|Temple Prayer Truth]]>><<grace 1>><</link>><<ggrace>>
 		<br>
-		<<link [[거짓말한다|Temple Prayer Lie]]>><<grace -1>><</link>><<lgrace>><<handholdingvirginitywarning>>
+		<<link [[거짓말한다|Temple Prayer Lie]]>><<grace -1>><</link>><<lgrace>>
 		<br>
 	<<elseif $temple_sneak is 1>>
 		<<link [[계속 기도한다 (1:00)|Temple Prayer]]>><<grace -5>><</link>><<llgrace>>
@@ -300,7 +301,7 @@
 			<br>
 		<</if>>
 	<</addinlineevent>>
-	
+
 	<<addinlineevent "initiates_garden">>
 		<<if _sydneyTemple and $sydney_templeWork is "garden">>
 			<<npc "Sydney">><<person1>>
@@ -330,7 +331,7 @@
 			<</if>>
 		<</if>>
 	<</addinlineevent>>
-		
+
 	<<addinlineevent "initiates_stairs">>
 		계단 아래에서 한 무리의 수습생들이 잡담을 나누고 있는 것이 보인다.
 		<br><br>
@@ -346,7 +347,7 @@
 			<br>
 		<</if>>
 	<</addinlineevent>>
-		
+
 	<<if playerBellyVisible() and $settings.pregnancySpeechEnabled>>
 		<<addinlineevent "pregnant">>
 			<<generatey1>><<generate2>>
@@ -372,7 +373,7 @@
 			<br>
 		<</addinlineevent>>
 	<</if>>
-		
+
 	<<addinlineevent "purity">>
 		<<generate1>><<person1>>
 		<<if $purity gte 990>>
@@ -407,7 +408,7 @@
 			<br>
 		<</if>>
 	<</addinlineevent>>
-		
+
 	<<addinlineevent "battle_monks">>
 		<<if $awareness gte 800>>
 			산전수전 다 겪은 성직자들이 교구민들을 돌보며, 겉으로나마 예의 바른 분위기를 만들어낸다.
@@ -472,7 +473,7 @@
 			<br>
 		<</if>>
 	<</addinlineevent>>
-		
+
 	<<addinlineevent "invasion">>
 		<<generate1>><<person1>><<generate2>> 당신은 <<priest>>【이가】 <<person2>><<monk>>【와과】 나누는 대화를 우연히 엿듣는다.
 		<br><br>
@@ -488,14 +489,14 @@
 			<br><br>
 			<<if $temple_rank is undefined or $temple_rank is "prospective">>
 			<<else>>
-				<<set $temple_garden -= 10>>
+				<<set $temple_garden to Math.clamp(V.temple_garden - 10, 0, 100)>>
 			<</if>>
 		<</if>>
 		<<endevent>>
 		<<link [[다음|Temple]]>><</link>>
 		<br>
 	<</addinlineevent>>
-		
+
 	<<addinlineevent "clink">>
 		<<generate1>><<person1>>
 		<<monks>> 행렬이 신전 안으로 행진해 들어오며, 다들 엄숙한 기도를 올리듯 고개를 숙이고 있다. 그들의 수도복 밑에서 무언가 쩔렁거리는 소리가 들린다.
@@ -513,7 +514,7 @@
 		<<link [[무시한다|Temple]]>><<endevent>><</link>>
 		<br>
 	<</addinlineevent>>
-		
+
 	<<if $temple_quarters lt 40>>
 		<<addinlineevent "mess">>
 			<<generate1>><<person1>><<generate2>>
@@ -527,7 +528,7 @@
 			<br><br>
 			<<if $temple_rank is undefined or $temple_rank is "prospective">>
 			<<else>>
-				<<set $temple_quarters -= 10>>
+				<<set $temple_quarters to Math.clamp(V.temple_quarters - 10, 0, 100)>>
 			<</if>>
 			<<endevent>>
 
@@ -535,7 +536,7 @@
 			<br>
 		<</addinlineevent>>
 	<</if>>
-		
+
 	<<addinlineevent "hymn">>
 		<<generate1>><<person1>>
 		고대 찬송가를 부르며 <<monks>> 행렬이 지나간다.
@@ -544,7 +545,7 @@
 		<<link [[다음|Temple]]>><</link>>
 		<br>
 	<</addinlineevent>>
-		
+
 	<<addinlineevent "sweet">>
 		<<generate1>><<person1>>
 		달콤한 향기가 나는 향로를 흔들며 <<priest>>【이가】 지나간다.
@@ -554,7 +555,7 @@
 		<<link [[다음|Temple]]>><</link>>
 		<br>
 	<</addinlineevent>>
-		
+
 	<<addinlineevent "solicitation">>
 		<<generateTemple 1>><<generateyTemple 2>><<generateyTemple 3>><<generateTemple 4>><<generateTemple 5>><<generateTemple 6>><<person1>>
 		<<if $temple_rank isnot undefined and $temple_rank isnot "prospective">>
@@ -578,7 +579,7 @@
 			<br>
 		<</if>>
 	<</addinlineevent>>
-		
+
 	<<addinlineevent>>
 		과로에 찌든 수습생 하나가 두루마리 다발을 든 채 서둘러 지나간다.
 		<<if random(1, 5) is 5>>
@@ -646,7 +647,7 @@
 		<<link [[다음|Temple]]>><</link>>
 
 	<</addinlineevent>>
-	
+
 	<<runeventpool>>
 <</widget>>
 
@@ -724,16 +725,16 @@
 
 <<widget "temple_bailey_options">>
 	<<babyRent>>
-	<<if $money gte $rentMoney + ($babyRent or 0)>>
+	<<if $money gte $bailey.rent.amount + ($bailey.rent.extraForChildren or 0)>>
 		<<link [[돈을 지불한다|Temple Bailey Pay]]>><</link>>
 		<br>
 		<<link [[거부한다|Temple Bailey Refuse]]>><<def 1>><<grace -30>><</link>><<lllgrace>>
 		<br>
 	<<else>>
-		<<set $baileypaychain to 0>>
-		<<set $baileyRefusedToPay += 1>>
-		<<set $baileyRefusedToPayTotal += $rentMoney + ($babyRent || 0)>>
-		<<set $baileyRefusedToPayTotalStat += $rentMoney + ($babyRent || 0)>>
+		<<set $bailey.rent.paymentsInARow to 0>>
+		<<set $bailey.rent.safehouseRefusals += 1>>
+		<<set $bailey.rent.unpaidRentMoney += $bailey.rent.amount + ($bailey.rent.extraForChildren || 0)>>
+		<<set $bailey.rent.unpaidRentMoneyLifetime += $bailey.rent.amount + ($bailey.rent.extraForChildren || 0)>>
 		<<if $speech_attitude is "meek">>
 			"도-돈이 없어." 당신은 베일리에게 말한다. "신전에는 아무 원한도 갖지 말아줘."
 		<<elseif $speech_attitude is "bratty">>
@@ -753,7 +754,7 @@
 		<<link [[다음|Temple]]>><<endevent>><</link>>
 		<br>
 	<</if>>
-	<<set $rentTime to 7>>
+	<<set $bailey.rent.daysUntilDue to 7>>
 <</widget>>
 
 <<widget "temple_spear_mission_end">>
@@ -766,10 +767,10 @@
 			<<templeicon "calligraphy">><<link [[책상에 앉는다|Temple Calligraphy Intro]]>><<set $temple_calligraphy to 1>><</link>>
 			<br>
 		<<elseif $temple_calligraphy gte 11>>
-			<<templeicon "calligraphy">><<link [[서예를 연습한다 (1:00)|Temple Scribe]]>><<pass 60>><<handskill 5>><<set $daily.temple_calligraphy to 1>><</link>><<ghandskill>>
+			<<templeicon "calligraphy">><<link [[서예를 연습한다 (1:00)|Temple Scribe]]>><<pass 60>><<handskill 5>><<set $daily.temple_calligraphy to 1>><<grace 1>><</link>><<ggrace>><<ghandskill>>
 			<br>
 		<<else>>
-			<<templeicon "calligraphy">><<link [[서예를 연습한다 (1:00)|Temple Calligraphy]]>><<pass 60>><<handskill 5>><<set $daily.temple_calligraphy to 1>><</link>><<ghandskill>>
+			<<templeicon "calligraphy">><<link [[서예를 연습한다 (1:00)|Temple Calligraphy]]>><<pass 60>><<handskill 5>><<set $daily.temple_calligraphy to 1>><<grace 1>><</link>><<ggrace>><<ghandskill>>
 			<br>
 		<</if>>
 	<<else>>
@@ -780,8 +781,8 @@
 		<<icon "pumpkin-carving.png">><<link [[난해한 호박 조각 지식을 찾아본다 (2:00)|Temple Scriptorium Pumpkin]]>><<pass 120>><<set $pumpkin_carving_knowledge.pushUnique("scriptorium")>><</link>>
 		<br>
 	<</if>>
-	<<if $kylar_altar_research and $kylar_altar_research.includes("library") and !$kylar_altar_research.includes("temple")>>
-		<<templeicon "candle">><<link [[학교 도서관에서 사라진 페이지를 찾는다|Temple Scriptorium Altar]]>><<set $kylar_altar_research.pushUnique("temple")>><</link>>
+	<<if $kylar.altar.researchDone and $kylar.altar.researchDone.includes("library") and !$kylar.altar.researchDone.includes("temple")>>
+		<<templeicon "candle">><<link [[학교 도서관에서 사라진 페이지를 찾는다|Temple Scriptorium Altar]]>><<set $kylar.altar.researchDone.pushUnique("temple")>><</link>>
 		<br>
 	<</if>>
 	<br>

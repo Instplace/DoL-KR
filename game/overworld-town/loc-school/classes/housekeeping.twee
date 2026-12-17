@@ -1,3 +1,4 @@
+
 :: Housekeeping Classroom
 <<set $outside to 0>><<set $location to "school">><<schooleffects>><<effects>><<set $bus to "housekeeping_classroom">>
 
@@ -204,7 +205,7 @@
 		<br>
 	<</if>>
 	<<if hasSexStat("exhibitionism", 4)>>
-		<<skinicon "masturbate">><<link [[자위한다|Housekeeping Lesson Masturbate]]>><<set $masturbationstart to 1>><</link>><<exhibitionist4>>
+		<<skinicon "masturbate">><<link [[자위한다|Housekeeping Lesson Masturbate]]>><<set $masturbationstart to 1>><</link>><<exhibitionismLabel 4>>
 		<br>
 	<</if>>
 <</if>>

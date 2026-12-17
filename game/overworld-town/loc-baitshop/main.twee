@@ -1,3 +1,4 @@
+
 :: Bait Shop
 <<set $daily.fishing ??= {}>>
 
@@ -52,7 +53,9 @@
 	<br><br>
 
 	<span>온기:</span>
-	<<warmthscale>>
+	<div class="py-2">
+		<<warmthscale>>
+	</div>
 	<div id="warmth-description">
 		<<warmth_description>>
 	</div>
@@ -101,19 +104,9 @@
 		<br>
 		<<if $tryOn.value gt 0 and $tryOn.value lte $money>>
 			<<sendItemsToDropdown>>
-			<<highicon>><<link "구입한다">><<buyTryOnClothes "wear">><<updatesidebarmoney>><<updateclothingshop>><</link>>
+			<<highicon>><<link [[구입한다|$passage]]>><<buyTryOnClothes "wear">><</link>>
 			<br>
-			<<wardrobeicon>><<link "구입해서 옷장에 넣는다">>
-				<<buyTryOnClothes "wardrobe">>
-				<<updatesidebarmoney>>
-				<<updatesidebarimg>>
-				<<updatesidebardescription>>
-				<<updateallure>>
-				<<updatewarmthscale>>
-				<<updatewarmthdescription>>
-				<<updateclothingshop>>
-				<<run updateMoment()>>
-			<</link>>
+			<<wardrobeicon>><<link [[구입해서 옷장에 넣는다|$passage]]>><<buyTryOnClothes "wardrobe">><</link>>
 			<br>
 		<</if>>
 	<<else>>
@@ -142,7 +135,6 @@
 			<<set _exitPassage to "Mer Pier">>
 		<</if>>
 		<<getouticon>><<link [[떠난다|_exitPassage]]>>
-			<<shopClothingFilterReset>>
 			<<ShowUnderEquip "normal">>
 			<<ShowUnderEquip "over">>
 			<<buyTryOnClothes "wear" "steal">>
@@ -261,7 +253,7 @@
 <<set $weekly.theft.baitShop to true>>
 <<set $cash to random(1500, 4500)>>
 
-능숙하게 금전등록기를 열고 안에 있는 돈을 센다. <<printmoney $cash>>【이가】 있다.
+금전등록기를 열고 안에 있는 돈을 센다. <<printmoney $cash>>【이가】 있다.
 <br><br>
 
 <<skulduggeryuse 300 "locks">>
@@ -316,7 +308,7 @@
 <<set $fishing.baitShopIntro to "fullIntro">>
 <<set $daily.fishing.baitShopRequestFish to baitShopRequestFish()>>
 
-당신이 돌아가려 할 때, 카운터 뒤에 있던 <<person>>【이가】 말을 건넨다. "단골을 다시 뵈니 반갑네요. 지난번 뵌 이후로 괜찮은 걸 낚으셨기를 바랍니다!" <<He>>【은는】 잠시 말을 멈춘다. "오늘 밤에 나갈 거라면, 저녁거리로 <span class="blue"><<= setup.foodstuff[$daily.fishing.baitShopRequestFish].name>></span> 한 마리만 잡아다 줄래요? 값을 후하게 쳐드릴게요. 시장에서 냄새나는 생선은 얼마든지 살 수 있으니, 오늘 잡은 싱싱한 놈으로요." <<He>>【은는】 어깨를 으쓱한다. "어쨌든 전 <<ampm 19 00>> 마감 때까지 여기 있을 테니, 그 전까지 저녁 메뉴를 정해야겠네요."
+당신이 돌아가려 할 때, 카운터 뒤에 있던 <<person>>【이가】 말을 건넨다. "단골을 다시 뵈니 반갑네요. 지난번 뵌 이후로 괜찮은 걸 낚으셨기를 바랍니다!" <<He>>【은는】 잠시 말을 멈춘다. "오늘 나갈 거라면, 저녁거리로 <span class="blue"><<= setup.foodstuff[$daily.fishing.baitShopRequestFish].name>></span> 한 마리만 잡아다 줄래요? 값을 후하게 쳐드릴게요. 시장에서 냄새나는 생선은 얼마든지 살 수 있으니, 오늘 잡은 싱싱한 놈으로요." <<He>>【은는】 어깨를 으쓱한다. "어쨌든 전 <<ampm 19 00>> 마감 때까지 여기 있을 테니, 그 전까지 저녁 메뉴를 정해야겠네요."
 <br><br>
 
 <<link [[<<= setup.foodstuff[$daily.fishing.baitShopRequestFish].name>>【을를】 잡는 방법을 묻는다|Bait Shop Request Fish Catch Help]]>>
@@ -339,7 +331,7 @@
 <<set $daily.fishing.baitShopRequestFish to baitShopRequestFish()>>
 안으로 들어서자, 카운터에 있던 <<person>>【이가】 당신을 올려다본다.
 <<if $fishing.baitShopRequestsCompleted is 0>>
-	"단골을 다시 뵈니 반갑네요. 지난번 뵌 이후로 괜찮은 걸 낚으셨기를 바랍니다!" <<He>>【은는】 잠시 말을 멈춘다. "오늘 밤에 나갈 거라면, 저녁거리로 <span class="blue"><<= setup.foodstuff[$daily.fishing.baitShopRequestFish].name>></span> 한 마리만 잡아다 줄래요? 값을 후하게 쳐드릴게요. 시장에서 냄새나는 생선은 얼마든지 살 수 있으니, 오늘 잡은 싱싱한 놈으로요." <<He>>【은는】 어깨를 으쓱한다. "어쨌든 전 <<ampm 19 00>> 마감 때까지 여기 있을 테니, 그 전까지 저녁 메뉴를 정해야겠네요."
+	"단골을 다시 뵈니 반갑네요. 지난번 뵌 이후로 괜찮은 걸 낚으셨기를 바랍니다!" <<He>>【은는】 잠시 말을 멈춘다. "오늘 나갈 거라면, 저녁거리로 <span class="blue"><<= setup.foodstuff[$daily.fishing.baitShopRequestFish].name>></span> 한 마리만 잡아다 주세요. 값을 후하게 쳐드릴게요. 시장에서 냄새나는 생선은 얼마든지 살 수 있으니, 오늘 잡은 싱싱한 놈으로요." <<He>>【은는】 어깨를 으쓱한다. "전 <<ampm 19 00>> 마감 때까지 여기 있을 테니, 그 전까지 저녁 메뉴를 정해야겠네요."
 <<else>>
 	"안녕하세요! 제가 제일 좋아하는 <<fisherPerson>> 손님이 오셨네요. 괜찮으시면 오늘 저녁거리로 <span class="blue"><<= setup.foodstuff[$daily.fishing.baitShopRequestFish].name>></span> 한 마리를 구하고 싶은데요. 항상 그렇듯 갓 잡은 싱싱한 걸로요. 저를 위해 다시 한번 찾아봐 주시겠어요? 전 <<ampm 19 00>> 마감 때까지 여기 있을 테니, 그 전까지 저녁 메뉴를 정해야겠네요."
 <</if>>
@@ -370,9 +362,10 @@
 <<set $fishing.baitShopRequestsCompleted += 1>>
 
 당신은 카운터에 <<= setup.foodstuff[_fish].name>>【을를】 올려놓는다. <<person>>【은는】 그것을 집어 들고 이리저리 뒤집어보며 고개를 끄덕인다.
+<br><br>
 
 <<if _fish is "haddock">>
-	"완벽해요. 오늘 밤엔 튀김옷을 입혀서 제대로 된 피시 앤 칩스를 해 먹어야겠네요." <<He>>【은는】 조심스럽게 그것을 옆에 둔다. "하루 종일 이걸 기다렸거든요."<<llstress>><<ltrauma>><<trauma -3>><<stress -10>>
+	"완벽해요. 오늘 밤엔 튀김옷을 입혀서 제대로 된 피시 앤 칩스를 해 먹어야겠네요." <<He>>【은는】 그것을 옆에 둔다. "하루 종일 이걸 기다렸거든요."<<llstress>><<ltrauma>><<trauma -3>><<stress -10>>
 <<elseif _fish is "salmon">>
 	"정말 멋진 연어네요. 레몬 버터를 곁들여 오븐에 구워야겠어요. 단순하지만 나무랄 데 없는 요리죠."<<llstress>><<ltrauma>><<trauma -3>><<stress -10>>
 <<elseif _fish is "trout">>

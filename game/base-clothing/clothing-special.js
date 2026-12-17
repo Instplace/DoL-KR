@@ -42,7 +42,7 @@ function initSpecialClothes() {
 		{ name: "reindeer slippers", 			sets: ["christmas"] },
 		{ name: "candy cane", 					sets: ["christmas"] },
 
-		{ name: "rose", 						sets: ["valentines", "flowers"], requirements: () => V.gwylanSeen?.includes("rose_kiss"), hint: "장미에게 키스당하기" },
+		{ name: "rose", 						sets: ["valentines", "flowers"], requirements: () => Memories.Gwylan.has("roseKiss"), hint: "장미에게 키스당하기" },
 		{ name: "rose eyepatch", 				sets: ["valentines", "rose_wedding"] },
 		{ name: "rose wedding veil", 			sets: ["valentines", "rose_wedding"] },
 		{ name: "long rose wedding veil", 		sets: ["valentines", "rose_wedding"] },
@@ -141,7 +141,7 @@ function initSpecialClothes() {
 		{ name: "catsuit", 						sets: ["catsuit"] },
 
 		{ name: "daisy", 						sets: ["flowers"], requirements: () => V.plants_known?.includes("daisy"), hint: "데이지 씨앗 찾기" },
-		{ name: "flower crown", 				sets: ["flowers"], requirements: () => V.robinSeen?.includes("flowerCrown") || V.specialClothesEvents?.includes("flowerCrownGH"), hint: "소중한 사람과 함께 만들기" },
+		{ name: "flower crown", 				sets: ["flowers"], requirements: () => Memories.Robin.has("madeFlowerCrowns") || V.specialClothesEvents?.includes("flowerCrownGH"), hint: "소중한 사람과 함께 만들기" },
 
 		{ name: "janet dress",					sets: ["janet"] },
 
@@ -167,6 +167,14 @@ function initSpecialClothes() {
 
 		{ name: "sage witch hat", 				sets: ["sage_witch_hat"] },
 		{ name: "familiar collar",				sets: ["familiar_collar"] },
+
+		{ name: "sequin dress with boa",		sets: ["cabaret"] },
+		{ name: "feather vest",					sets: ["cabaret"] },
+		{ name: "shorts with suspenders",		sets: ["cabaret"] },
+		{ name: "cabaret top hat",					sets: ["cabaret"] },
+		{ name: "feather headband",				sets: ["cabaret"] },
+		{ name: "open toe heels",				sets: ["cabaret"] },
+		{ name: "sequined shoes",				sets: ["cabaret"] },
 	];
 
 	/* must match set names above.
@@ -209,7 +217,7 @@ function initSpecialClothes() {
 		},
 		vampire: {
 			text: "뱀파이어 의상",
-			requirements: () => V.syndromekylar >= 1,
+			requirements: () => V.kylar.stockholm,
 			hint: "질투심 많은 연인의 갈망에 굴복하기",
 			shop: ["forest"],
 			subsetOf: ["halloween"],
@@ -295,7 +303,7 @@ function initSpecialClothes() {
 		},
 		rose_wedding: {
 			text: "장미 웨딩 의상",
-			requirements: () => V.kylarSeen?.includes("basement"),
+			requirements: () => Memories.Kylar.has("tookPcToBasement"),
 			hint: "강제 결혼식에서 탈출하기",
 			shop: ["forest"],
 			subsetOf: ["valentines"],
@@ -309,7 +317,7 @@ function initSpecialClothes() {
 		},
 		wrap: {
 			text: "선물 포장",
-			requirements: () => V.robinSeen?.includes("unwrap") || V.gwylanSeen?.includes("steal_wrap"),
+			requirements: () => Memories.Robin.has("pcUnwrappedRobin") || Memories.Gwylan.has("stealWrap"),
 			hint: "옷을 훔친 대가로 특별한 벌 받기",
 			shop: ["forest"],
 			subsetOf: ["valentines"],
@@ -354,7 +362,8 @@ function initSpecialClothes() {
 		},
 		loincloth: {
 			text: "샅바",
-			requirements: () => V.syndromeeden === 1 || V.syndromewolves === 1,
+			// Checked before $wolfPack exists when a new game starts and when an old save loads
+			requirements: () => V.syndromeeden === 1 || V.wolfPack?.standing.stockholm === true,
 			hint: "외로운 사냥꾼과 친해지거나 늑대 무리에 합류하기",
 			shop: ["forest"],
 			subsetOf: ["bad_end", "fox"],
@@ -461,7 +470,7 @@ function initSpecialClothes() {
 		},
 		temple_exorcist: {
 			text: "구마사제 제복",
-			requirements: () => V.jordan_ritual_dance === 4,
+			requirements: () => V.jordan?.missingFlockQuest === "pcRescuedFlockMember",
 			hint: "이단 의식을 방해하기",
 			shop: ["forest", "temple"],
 			subsetOf: ["temple"],
@@ -551,7 +560,7 @@ function initSpecialClothes() {
 		museum_rags: {
 			text: "박물관의 누더기",
 			// Second case is for legacy compatibility, because the museum rags were previously feat-locked for some reason
-			requirements: () => V.museum_horse_success && V.museum_stool_success || V.feats?.currentSave["Pain Rider"] !== undefined && V.feats?.currentSave.Submerged !== undefined,
+			requirements: () => V.museum?.demonstrations.pcEnduredHorse && V.museum?.demonstrations.pcEnduredDuckingStool || V.feats?.currentSave["Pain Rider"] !== undefined && V.feats?.currentSave.Submerged !== undefined,
 			hint: "역사적 고문 기구 시연을 끝까지 마치기",
 			shop: ["forest"],
 			subsetOf: ["historic"],
@@ -591,7 +600,7 @@ function initSpecialClothes() {
 		// Special event sets
 		foreign_school: {
 			text: "외국 교복",
-			requirements: () => V.headdrive === 1,
+			requirements: () => Memories.Leighton.has("pcCopiedDarrylPhotos"),
 			hint: "교장의 비밀 발견하기",
 			shop: ["forest", "school"],
 			feat: true,
@@ -704,7 +713,7 @@ function initSpecialClothes() {
 		},
 		sage_witch_hat: {
 			text: "이상한 마녀 모자",
-			requirements: () => V.gwylanSeen?.includes("ritual_sex"),
+			requirements: () => Memories.Gwylan.has("ritualSex"),
 			hint: "은밀한 합일에 참여하기",
 			shop: ["forest"],
 			feat: false,
@@ -712,7 +721,7 @@ function initSpecialClothes() {
 		},
 		familiar_collar: {
 			text: "사역마 목걸이",
-			requirements: () => V.gwylanSeen?.includes("familiar_collar"),
+			requirements: () => Memories.Gwylan.has("familiarCollar"),
 			hint: "마침내 간직할 수 있게 되기",
 			shop: ["forest"],
 			feat: false,
@@ -736,7 +745,7 @@ function initSpecialClothes() {
 		},
 		jasper: {
 			text: "벽옥 펜던트",
-			requirements: () => V.gwylanSeen?.includesAny("request_gold_accessories", "chastity_gold"),
+			requirements: () => Memories.Gwylan.hasAny("requestGoldAccessories", "goldChastityBeltRemoved"),
 			hint: "즉석 과학 수업을 받기",
 			shop: ["forest"],
 			subsetOf: ["fox"],
@@ -801,6 +810,15 @@ function initSpecialClothes() {
 			feat: false,
 			icon: "clothes/fox-mask.png",
 		},
+		cabaret: {
+			text: "카바레 의상",
+			requirements: () => V.quietusSeen >= 1,
+			hint: "원혼의 인도를 받아 집으로 돌아가기",
+			shop: ["forest"],
+			feat: true,
+			featCost: 5,
+			icon: "clothes/cabaret-top-hat.png",
+		},
 	};
 }
 window.initSpecialClothes = initSpecialClothes;
@@ -831,6 +849,13 @@ function specialClothesUpdate() {
 	if (!V.specialClothes.some(item => item.name === "butterfly eyepatch")) V.specialClothes.push({ name: "butterfly eyepatch", unlocked: 0 });
 	if (!V.specialClothes.some(item => item.name === "rose eyepatch")) V.specialClothes.push({ name: "rose eyepatch", unlocked: 0 });
 	if (!V.specialClothes.some(item => item.name === "mining helmet")) V.specialClothes.push({ name: "mining helmet", unlocked: 0 });
+	if (!V.specialClothes.some(item => item.name === "sequin dress with boa")) V.specialClothes.push({ name: "sequin dress with boa", unlocked: 0 });
+	if (!V.specialClothes.some(item => item.name === "feather vest")) V.specialClothes.push({ name: "feather vest", unlocked: 0 });
+	if (!V.specialClothes.some(item => item.name === "shorts with suspenders")) V.specialClothes.push({ name: "shorts with suspenders", unlocked: 0 });
+	if (!V.specialClothes.some(item => item.name === "cabaret top hat")) V.specialClothes.push({ name: "cabaret top hat", unlocked: 0 });
+	if (!V.specialClothes.some(item => item.name === "feather headband")) V.specialClothes.push({ name: "feather headband", unlocked: 0 });
+	if (!V.specialClothes.some(item => item.name === "open toe heels")) V.specialClothes.push({ name: "open toe heels", unlocked: 0 });
+	if (!V.specialClothes.some(item => item.name === "sequined shoes")) V.specialClothes.push({ name: "sequined shoes", unlocked: 0 });
 
 	// Delete any entries that do not have a matching setup object.
 	V.specialClothes.forEach((clothing, index) => {
@@ -868,8 +893,6 @@ function specialClothesRefresh() {
 
 	if (getUnlockedSpecialSets().length >= getSpecialSets().length / 2) wikifier("earnFeat", "'Curious Attire'");
 	if (getUnlockedSpecialSets().length >= getSpecialSets().length) wikifier("earnFeat", "'Wicked Wardrobe'");
-
-	statusCheck("Gwylan");
 }
 window.specialClothesRefresh = specialClothesRefresh;
 DefineMacro("specialClothesRefresh", specialClothesRefresh);
@@ -920,7 +943,7 @@ DefineMacroS("specialClothesUnlock", specialClothesUnlock);
  */
 function specialClothesUnlockText(toUnlock, group) {
 	let output = "";
-	if (V.forest_shop_intro === 1) {
+	if (Memories.Gwylan.has("forestShopIntro")) {
 		if (toUnlock.length) {
 			output += "<<shopicon 'forest'>>";
 			if (group === "halloween") {
@@ -1003,6 +1026,9 @@ function specialClothesUnlockText(toUnlock, group) {
 						break;
 					case "bird":
 						output += '<span class="gold">숲속 상점에 </span><span class="brown">깃털 장신구</span><span class="gold">가 해금되었습니다!</span><br><br>';
+						break;
+					case "cabaret":
+						output += '<span class="purple">Cabaret costumes</span> <span class="gold">are now available at the forest shop!</span><br><br>';
 						break;
 					default:
 						output +=

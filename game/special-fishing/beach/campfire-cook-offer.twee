@@ -1,7 +1,8 @@
+
 :: Fishing Beach Cat Eat Party
 <<effects>>
 <<set $daily.fishing.fishingBeach.partyFeed to "declined">>
-당신이 <<= setup.foodstuff[$fishingHookedFish.type].name>>【을를】 통째로 입에 넣는 것을 보자 캠프파이어 옆의 십 대들이 입을 다문다. <<fishingEatFishTfProgress>><<lstress>><<stress -6>>
+당신이 <<= setup.foodstuff[$fishingHookedFish.type].name>>【을를】 통째로 입에 넣는 것을 보자 캠프파이어 옆의 학생들이 입을 다문다. <<fishingEatFishTfProgress>><<lstress>><<stress -6>>
 <<unset $fishingHookedFish>>
 <br><br>
 
@@ -10,7 +11,7 @@
 
 :: Beach Party Fish Cook
 <<effects>>
-당신은 불가의 십 대들에게 <<= setup.foodstuff[$fishingHookedFish.type].name>>【을를】 가져간다. 그들 중 한 명이 칼을 꺼내 최선을 다해 손질하자 그들이 환호한다. 몇 분 뒤, 모닥불 위에서 지글거리는 소리가 난다.
+당신은 불가의 학생들에게 <<= setup.foodstuff[$fishingHookedFish.type].name>>【을를】 가져간다. 그들 중 한 명이 칼을 꺼내 최선을 다해 손질하자 그들이 환호한다. 몇 분 뒤, 모닥불 위에서 지글거리는 소리가 난다.
 <br><br>
 
 요리가 완성되자 당신과 다른 사람들은 그것을 게걸스럽게 뜯어먹는다. 지저분하고, 연기가 나고, 모래가 약간 씹히지만, 맛은 훌륭하다.<<stress -12>><<llstress>><<status 25>><<ggcool>>

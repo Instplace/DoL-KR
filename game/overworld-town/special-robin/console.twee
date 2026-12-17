@@ -1,6 +1,7 @@
+
 :: Robin Watch
 <<set $outside to 0>><<set $location to "home">><<effects>>
-<<if $robinhugging is 1>>
+<<if $robin.room.visit.pcHuggingRobin>>
 	당신은 로빈에게 팔을 두른 채 <<him>>【이가】 게임하는 것을 지켜본다.
 	<br><br>
 <<else>>
@@ -57,17 +58,17 @@
 
 :: Robin Play
 <<set $outside to 0>><<set $location to "home">><<effects>>
-<<set _robin to statusCheck("Robin")>><<wearProp "game controller">>
+<<wearProp "game controller">>
 <!-- robin cdquest 1 event -->
-<<if $rng gte 86 and _robin.cdquest is 1 and _robin.crossdressing gte 2 and !$daily.robin.cdevent and _robin.trauma lte 20>>
+<<if $rng gte 86 and $robin.crossdressingStory.step is 1 and C.npc.Robin.crossdressing gte 2 and !$daily.robin.crossdressingStoryAdvanced and C.npc.Robin.trauma lte 20>>
 	당신은 <<him>>【와과】 협동 게임을 한다. 막 스테이지에서 이기려던 참에 문에서 노크 소리가 들린다.
 	<br><br>
 
 	아직 <<his>>
-	<<if _robin.pronoun is "f">>
-		<<npcClothesText _robin "upper">>【와과】 가슴 압박대를 착용한 로빈은,
+	<<if C.npc.Robin.pronoun is "f">>
+		<<npcClothesText `C.npc.Robin` "upper">>【와과】 가슴 압박대를 착용한 로빈은,
 	<<else>>
-		<<npcClothesText _robin "upper">>,
+		<<npcClothesText `C.npc.Robin` "upper">>,
 	<</if>>
 	얼굴이 새빨개진다. "이거 좀 이상해 보이지, 그렇지?"
 	<br><br>
@@ -171,8 +172,8 @@
 <br><br>
 <<link [[사과한다|Robin Play Apologise]]>><<npcincr Robin love 1>><<npcincr Robin dom 1>><</link>><<glove>><<gdom>>
 <br>
-<<if $robinromance is 1>>
-	<<link [[야하게 사과한다|Robin Play Apologise Lewd]]>><<npcincr Robin love 1>><<npcincr Robin lust 1>><</link>><<promiscuous1>><<glove>><<glust>>
+<<if $robin.romance>>
+	<<link [[야하게 사과한다|Robin Play Apologise Lewd]]>><<npcincr Robin love 1>><<npcincr Robin lust 1>><</link>><<promiscuityLabel 1>><<glove>><<glust>>
 	<br>
 <</if>>
 <<link [[승리에 취한다|Robin Options]]>><<npcincr Robin love -1>><<npcincr Robin dom -1>><</link>><<llove>><<ldom>>
@@ -217,7 +218,7 @@
 당신은 <<his>> 셔츠를 들어 올려 <<his>> 배에 키스한다. <<Hes>> 또 다른 공격을 예상하며 경계하고 있다. 당신은 <<his>> 복부를 따라 올라가며 계속해서 키스를 남긴다. <<his>> 가슴에 다다랐을 때 당신은 <<his>> 유두를 핥는다. <<He>>【은는】 몸을 비틀지만 아무 말도 하지 않는다. 당신은 <<his>> 유두를 더 끈질기게 괴롭힌다. <<He>>【은는】 숨을 헐떡이며 침대 위로 쓰러진다.
 <br><br>
 당신은 여전히 핥으며 <<him>> 위로 올라탄다. 당신 아래에서 <<his>> 심장이 뛰는 것이 느껴지고, <<his>> 달콤하고 거친 숨소리가 들린다. 당신이 몸을 떼자 <<his>> 눈이 감겨 있는 것이 보인다. <<He>>【은는】 잠시 그렇게 누워 있다가 눈을 뜬다.
-<<promiscuity1>>
+<<promiscuityMessage 1>>
 <<robinoptions>>
 
 :: Robin Pillow

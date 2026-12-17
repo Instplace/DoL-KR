@@ -1,6 +1,7 @@
+
 :: Bedroom Robin Wrap
 <<effects>><<wearProp "giftbox">>
-<<switch $christmas_gift_robin>>
+<<switch $robin.christmas.giftFromPc>>
 	<<case "shirt">>
 		포장지와 마커를 손에 들고 로빈의 셔츠와 반바지를 준비한다. 최대한 조심스럽게 포장한다. 포장을 마치자 선물은 제법 근사해 보였고, 한쪽 면에는 로빈의 이름이 휘갈겨 쓰여 있다.
 	<<case "sundress">>
@@ -9,9 +10,9 @@
 		포장지와 마커를 손에 들고 로빈의 기모노를 준비한다. 최대한 조심스럽게 포장한다. 포장을 마치자 선물은 제법 근사해 보였고, 한쪽 면에는 로빈의 이름이 휘갈겨 쓰여 있다.
 	<<case "tuxedo">>
 		포장지와 마커를 손에 들고 로빈의 턱시도를 준비한다. 최대한 조심스럽게 포장한다. 포장을 마치자 선물은 제법 근사해 보였고, 한쪽 면에는 로빈의 이름이 휘갈겨 쓰여 있다.
-	<<case "gothic gown">>
+	<<case "gothicGown">>
 		포장지와 마커를 손에 들고 로빈의 고딕 가운을 준비한다. 최대한 조심스럽게 포장한다. 포장을 마치자 선물은 제법 근사해 보였고, 한쪽 면에는 로빈의 이름이 휘갈겨 쓰여 있다.
-	<<case "christmas">>
+	<<case "christmasOutfit">>
 		포장지와 마커를 손에 들고 로빈의 크리스마스 의상을 준비한다. 최대한 조심스럽게 포장한다. 포장을 마치자 선물은 제법 근사해 보였고, 한쪽 면에는 로빈의 이름이 휘갈겨 쓰여 있다.
 <</switch>>
 <br><br>
@@ -95,7 +96,7 @@
 
 :: Widgets Orphanage Christmas [widget]
 <<widget "christmas_robin_visit">>
-	<<if $robinmissing isnot 0>>
+	<<if $robin.punishment.current isnot "none">>
 		마치 방문객을 기다리기라도 하듯 당신의 시선이 침실 문을 향한다. 하지만 아무도 없다.
 		<br><br>
 
@@ -137,7 +138,7 @@
 		"아." <<he>>【이가】 덧붙인다. <span class="gold">"트리 밑에 네 선물도 뒀어!"</span>
 		<br><br>
 
-		<<if $robinromance is 1>>
+		<<if $robin.romance>>
 			<<He>>【은는】 당신의 손을 꼭 쥐고 뺨에 키스한 뒤, 방에서 성큼성큼 나간다.
 		<<else>>
 			<<He>>【은는】 방에서 성큼성큼 나간다.
@@ -157,28 +158,28 @@
 
 	로빈은 <<person>>에게 고맙다고 하고, 상자를 살핀다. <<person1>><<He>>【은는】 미소지으며 당신을 힐끗 본다. <<He>>【은는】 당신의 글씨체를 알아본 것이다.
 
-	<<switch $christmas_gift_robin>>
+	<<switch $robin.christmas.giftFromPc>>
 		<<case "shirt">><<set _robinPush to "robinGiftShirt">>
 		<<case "sundress">><<set _robinPush to "robinGiftSundress">>
 		<<case "kimono">><<set _robinPush to "robinGiftKimono">>
 		<<case "tuxedo">><<set _robinPush to "robinGiftTux">>
-		<<case "gothic gown">><<set _robinPush to "robinGiftGown">>
-		<<case "christmas">><<set _robinPush to "robinGiftChristmas">>
+		<<case "gothicGown">><<set _robinPush to "robinGiftGown">>
+		<<case "christmasOutfit">><<set _robinPush to "robinGiftChristmas">>
 	<</switch>>
 
-	<<if $christmas_gift_robin is undefined>>
+	<<if $robin.christmas.giftFromPc is undefined>>
 	<<elseif C.npc.Robin.outfits is undefined>>
 		<<set C.npc.Robin.outfits = [_robinPush]>>
 	<<else>>
 		<<run C.npc.Robin.outfits.pushUnique(_robinPush)>>
 	<</if>>
 
-	<<if $christmas_gift_robin is "shirt" and C.npc.Robin.pronoun is "m" or $christmas_gift_robin is "sundress" and C.npc.Robin.pronoun is "f">>
+	<<if $robin.christmas.giftFromPc is "shirt" and C.npc.Robin.pronoun is "m" or $robin.christmas.giftFromPc is "sundress" and C.npc.Robin.pronoun is "f">>
 		신이 나서, <<he>>【은는】 포장지를 뜯는다. 안에 든 옷을 보자 <<his>> 미소가 넓어진다. <<He>>【은는】 옷감을 <<his>> 가슴에 품고, 당신을 보며 미소 짓는다.<<ltrauma>><<trauma -6>>
 		<br><br>
 
-		<<if $robinromance is 1 and C.npc.Robin.dom gte 40>>
-			<<set $christmas_robin_lewd to 1>>
+		<<if $robin.romance and C.npc.Robin.dom gte 40>>
+			<<set $robin.christmas.invitedPcToUnwrap to true>>
 			"너무 맘에 들어!" <<he>>【이가】 말한다. "정말 고마워." <<He>>【은는】 <<his>> 팔로 당신을 껴안으며 속삭인다. <span class="gold">"내 방에서 만나자."</span>
 			<br><br>
 			<<He>>【은는】 복도 중 하나를 따라 <<his>> 방 쪽으로 사라진다.
@@ -189,7 +190,7 @@
 			<<ggglove>><<npcincr Robin love 10>>
 			<br><br>
 		<</if>>
-	<<elseif $christmas_gift_robin is "shirt" and C.npc.Robin.pronoun is "f" or $christmas_gift_robin is "sundress" and C.npc.Robin.pronoun is "m">>
+	<<elseif $robin.christmas.giftFromPc is "shirt" and C.npc.Robin.pronoun is "f" or $robin.christmas.giftFromPc is "sundress" and C.npc.Robin.pronoun is "m">>
 
 		신이 나서, <<he>>【은는】 포장지를 뜯는다. <<he>>【이가】 옷을 꺼내자 <<his>> 밝았던 표정이 혼란으로 바뀐다.
 		<br><br>
@@ -206,34 +207,34 @@
 		<</if>>
 		<br><br>
 
-		<<if $robinromance is 1 and C.npc.Robin.dom gte 40>>
-			<<set $christmas_robin_lewd to 1>>
+		<<if $robin.romance and C.npc.Robin.dom gte 40>>
+			<<set $robin.christmas.invitedPcToUnwrap to true>>
 			로빈의 눈이 반짝인다. "정말? 고-고마워." <<He>>【은는】 <<his>> 팔로 당신을 껴안으며 속삭인다. "내 방에서 만나자."
 			<br><br>
 			<<He>>【은는】 복도 한쪽으로 사라진다.<<ggglove>><<npcincr Robin love 10>>
 			<br><br>
-		<<elseif C.npc.Robin.love gte 40 or $robinromance is 1>>
+		<<elseif C.npc.Robin.love gte 40 or $robin.romance>>
 			로빈은 당황한 듯하지만 기분 나빠하지는 않는다. "고-고마워, 일단은. 꼭 입어볼게!" <<He>>【은는】 복도 중 하나를 따라 <<his>> 방 쪽으로 사라진다.<<ggglove>><<npcincr Robin love 10>>
 			<br><br>
 		<<else>>
 			로빈은 갈등하는 것 같다. "마-마음은 고맙게 받을게. 고마워." <<He>>【은는】 옷을 개고는, <<his>> 방으로 돌아간다.
 			<br><br>
 		<</if>>
-		<<if C.npc.Robin.crossdress is undefined>>
-			<<set C.npc.Robin.crossdress to 1>>
+		<<if $robin.crossdressingStory.comfortableAt is undefined>>
+			<<set $robin.crossdressingStory.comfortableAt to "inPrivate">>
 		<</if>>
-		<<if C.npc.Robin.cdstart is undefined>>
-			<<set C.npc.Robin.cdstart to "christmas">>
+		<<if $robin.crossdressingStory.startedAt is undefined>>
+			<<set $robin.crossdressingStory.startedAt to "christmas">>
 		<</if>>
 
-	<<elseif $christmas_gift_robin is "kimono">>
+	<<elseif $robin.christmas.giftFromPc is "kimono">>
 		신이 나서, <<he>>【은는】 포장지를 뜯는다. <<He>>【은는】 옷감을 보고 미소를 짓지만, 포장 안에서 그걸 꺼내며 찡그린다. 당신은 <<him>>【을를】 허를 찌른 것이다.
 		<br><br>
 		"이-이건 코스튬 같은 게 아니잖아." <<he>>【이가】 기모노를 조심스럽게 펼치며 말한다. "대체 얼마를 쓴 거야?"
 		<br><br>
 
-		<<if $robinromance is 1 and C.npc.Robin.dom gte 40>>
-			<<set $christmas_robin_lewd to 1>>
+		<<if $robin.romance and C.npc.Robin.dom gte 40>>
+			<<set $robin.christmas.invitedPcToUnwrap to true>>
 			당신은 어깨를 으쓱하며 미소 짓는다. "정말 예쁘다." 로빈이 말을 잇는다. "너무 고마워!" <<He>>【은는】 <<his>> 팔로 당신을 껴안으며 속삭인다. <span class="gold">"내 방에서 만나자."</span>
 			<br><br>
 			<<He>>【은는】 복도 한쪽으로 사라진다.<<ggglove>><<npcincr Robin love 10>>
@@ -242,14 +243,14 @@
 			당신은 어깨를 으쓱하며 미소 짓는다. "정말 예쁘다." 로빈이 말을 잇는다. "너무 고마워!" <<He>>【은는】 그걸 <<his>> 가슴에 품고 복도 중 하나를 따라 <<his>> 방 쪽으로 사라진다.<<ggglove>><<npcincr Robin love 10>>
 			<br><br>
 		<</if>>
-	<<elseif $christmas_gift_robin is "tuxedo" and C.npc.Robin.pronoun is "m" or $christmas_gift_robin is "gothic gown" and C.npc.Robin.pronoun is "f">>
+	<<elseif $robin.christmas.giftFromPc is "tuxedo" and C.npc.Robin.pronoun is "m" or $robin.christmas.giftFromPc is "gothicGown" and C.npc.Robin.pronoun is "f">>
 		신이 나서, <<he>>【은는】 포장지를 뜯는다. <<He>>【은는】 옷감을 보고 미소를 짓지만, 포장에서 그걸 꺼내면서 침을 꿀꺽 삼키는 소리를 낸다. 당신은 <<him>>【을를】 허를 찌른 것이다.
 		<br><br>
-		"이-이건 평범한 코스튬이 아니잖아." <<he>>【이가】 극도로 조심스럽게 <<print ($christmas_gift_robin is "tuxedo"?"tuxedo":"gothic gown")>>【을를】 펼치며 말한다. "대체 얼마를 쓴 거야? 이거 진짜로 엄청 비싸 보이는데!"
+		"이-이건 평범한 코스튬이 아니잖아." <<he>>【이가】 극도로 조심스럽게 <<print ($robin.christmas.giftFromPc is "tuxedo"?"tuxedo":"gothic gown")>>【을를】 펼치며 말한다. "대체 얼마를 쓴 거야? 이거 진짜로 엄청 비싸 보이는데!"
 		<br><br>
 
-		<<if $robinromance is 1 and C.npc.Robin.dom gte 40>>
-			<<set $christmas_robin_lewd to 1>>
+		<<if $robin.romance and C.npc.Robin.dom gte 40>>
+			<<set $robin.christmas.invitedPcToUnwrap to true>>
 			당신은 어깨를 으쓱하며 미소 짓는다. "너무 예뻐, 빨리 이걸 입은 내 모습을 너한테 보여주고 싶어." 로빈이 말을 잇는다. <<if C.npc.Robin.dom gte 80>>"아니면 벗는 걸 도와달라거나."<<else>>"정말 고마워!"<</if>> <<He>>【은는】 <<his>> 팔로 당신을 껴안으며 속삭인다. <span class="gold">"내 방에서 만나자."</span>
 			<br><br>
 			<<He>>【은는】 복도 한쪽으로 사라진다.<<ggglove>><<npcincr Robin love 10>>
@@ -258,10 +259,10 @@
 			당신은 어깨를 으쓱하며 미소 짓는다. "너무 예뻐, 빨리 이걸 입은 내 모습을 너한테 보여주고 싶어." 로빈이 말을 잇는다. "정말 고마워!" <<He>>【은는】 그걸 <<his>> 가슴에 품고 복도 중 하나를 따라 <<his>> 방 쪽으로 사라진다.<<ggglove>><<npcincr Robin love 10>>
 			<br><br>
 		<</if>>
-	<<elseif $christmas_gift_robin is "tuxedo" and C.npc.Robin.pronoun is "f" or $christmas_gift_robin is "gothic gown" and C.npc.Robin.pronoun is "m">>
+	<<elseif $robin.christmas.giftFromPc is "tuxedo" and C.npc.Robin.pronoun is "f" or $robin.christmas.giftFromPc is "gothicGown" and C.npc.Robin.pronoun is "m">>
 		신이 나서, <<he>>【은는】 포장지를 뜯는다. <<He>>【은는】 옷감을 보고 미소를 짓지만, 포장 안에서 그걸 꺼내며 찡그린다. 당신은 <<him>>【을를】 허를 찌른 것이다.
 		<br><br>
-		"이-이건 코스튬 같은 게 아니잖아." <<he>>【이가】 조심스럽게 <<print ($christmas_gift_robin is "tuxedo"?"tuxedo":"gothic gown")>>【을를】 펼치며 말한다. "대체 얼마를 쓴 거야?"
+		"이-이건 코스튬 같은 게 아니잖아." <<he>>【이가】 조심스럽게 <<print ($robin.christmas.giftFromPc is "tuxedo"?"tuxedo":"gothic gown")>>【을를】 펼치며 말한다. "대체 얼마를 쓴 거야?"
 		<br><br>
 		"잠깐! 대답하지 마. 일단 이건." <<he>>【이가】 혼란스러운 표정으로 말한다. "<<if C.npc.Robin.pronoun is "m">>여자애들<<else>>남자애들<</if>>용이잖아, 안 그래?"
 		<br><br>
@@ -274,13 +275,13 @@
 		<</if>>
 		<br><br>
 
-		<<if $robinromance is 1 and C.npc.Robin.dom gte 40>>
-			<<set $christmas_robin_lewd to 1>>
+		<<if $robin.romance and C.npc.Robin.dom gte 40>>
+			<<set $robin.christmas.invitedPcToUnwrap to true>>
 			로빈의 눈이 반짝인다. "정말? 고-고마워." <<He>>【은는】 <<his>> 팔로 당신을 껴안으며 속삭인다. <span class="gold">"내 방에서 만나자."</span>
 			<br><br>
 			<<He>>【은는】 복도 한쪽으로 사라진다.<<ggglove>><<npcincr Robin love 10>>
 			<br><br>
-		<<elseif C.npc.Robin.love gte 40 or $robinromance is 1>>
+		<<elseif C.npc.Robin.love gte 40 or $robin.romance>>
 			로빈은 당황한 듯하지만 기분 나빠하지는 않는다. "고-고마워, 일단은. 꼭 입어볼게!" <<He>>【은는】 복도 중 하나를 따라 <<his>> 방 쪽으로 사라진다.<<ggglove>><<npcincr Robin love 10>>
 			<br><br>
 		<<else>>
@@ -288,19 +289,19 @@
 			<br><br>
 		<</if>>
 
-		<<if C.npc.Robin.crossdress is undefined>>
-			<<set C.npc.Robin.crossdress to 1>>
+		<<if $robin.crossdressingStory.comfortableAt is undefined>>
+			<<set $robin.crossdressingStory.comfortableAt to "inPrivate">>
 		<</if>>
-		<<if C.npc.Robin.cdstart is undefined>>
-			<<set C.npc.Robin.cdstart to "christmas">>
+		<<if $robin.crossdressingStory.startedAt is undefined>>
+			<<set $robin.crossdressingStory.startedAt to "christmas">>
 		<</if>>
 
 	<<else>>
 		신이 나서, <<he>>【은는】 포장지를 뜯는다. 안에 든 옷을 보자 <<his>> 미소가 넓어진다. <<He>>【은는】 옷감을 <<his>> 가슴에 품고, 당신을 보며 미소 짓는다.<<ltrauma>><<trauma -6>>
 		<br><br>
 
-		<<if $robinromance is 1 and C.npc.Robin.dom gte 40>>
-			<<set $christmas_robin_lewd to 1>>
+		<<if $robin.romance and C.npc.Robin.dom gte 40>>
+			<<set $robin.christmas.invitedPcToUnwrap to true>>
 			"너무 맘에 들어!" <<he>>【이가】 말한다. "완전 명절 분위기다. 정말 고마워." <<He>>【은는】 <<his>> 팔로 당신을 껴안으며 속삭인다. <span class="gold">"내 방에서 만나자."</span>
 			<br><br>
 			<<He>>【은는】 복도 한쪽으로 사라진다.<<ggglove>><<npcincr Robin love 10>>

@@ -1,3 +1,4 @@
+
 :: Widgets speech-Alex [widget]
 <<widget "speech-alex">>
 	<<set _npc_speech to true>>
@@ -18,7 +19,7 @@
 		<</addSpeechLine>>
 	<</if>>
 	<<if $speechLINameDrop>>
-		<<if $alex_countdown is undefined and $farm_stage gte 7>>
+		<<if $alex.romance>>
 			<<switch _loveInterest>>
 				<<case "Black Wolf">>
 					<<addSpeechLine "namedrop">>

@@ -1,3 +1,4 @@
+
 :: Widgets Combat Beast [widget]
 <!-- DEV NOTES NG v2.7 Beast to NPC notes. The <<beast>> widget is analogous to <<man>> (which calls <<man-combat>>) widget, otherwise combat is identical. -->
 <!-- All beasts use $pronoun = "i". This will need to be commonised to m/f like other NPCs so will require cleanup. -->
@@ -637,7 +638,7 @@
 			<<set $NPCList[_n].penis to "otheranusentrance">><<set $penisstate to "otheranusentrance">><<set $speechNPCAnusEntrance to 1>>
 		<<elseif $rng gte 1>>
 			<<if $nopenile is 0>><<set $penisactiondefault to "otheranustake">>
-				<<if (playerPenisSize() is -1 and $arousal lt ($arousalmax / 10) * 9) or (playerPenisSize() is -2 and $arousal lt ($arousalmax / 20) * 19)>>
+				<<if (playerPenisSize() is 1 and $arousal lt ($arousalmax / 10) * 9) or (playerPenisSize() is 0 and $arousal lt ($arousalmax / 20) * 19)>>
 					<<bHe>>【이가】 발기를 유도하려 당신의 <<penis>>에 <<bhis>> 엉덩이를 밀어붙인다.
 					<<set $enemyanger += 5>><<arousal 300 "genitals">><<set $speechNPCAnusWithhold to 1>>
 				<<else>>
@@ -851,7 +852,7 @@
 	<<rng>>
 
 	<<if $NPCList[_n].vagina is "penisimminent">>
-		<<if (playerPenisSize() is -1 and $arousal lt ($arousalmax / 10) * 9) or (playerPenisSize() is -2 and $arousal lt ($arousalmax / 20) * 19)>>
+		<<if (playerPenisSize() is 1 and $arousal lt ($arousalmax / 10) * 9) or (playerPenisSize() is 0 and $arousal lt ($arousalmax / 20) * 19)>>
 			<<bHe>>【이가】 발기를 유도하려 당신의 <<penis>>에 <<bhis>> 보지를 밀어붙인다.
 			<<set $enemyanger += 5>><<arousal 300 "genitals">><<set $speechNPCVaginaWithhold to 1>>
 		<<else>>
@@ -1073,7 +1074,7 @@
 			<<set $NPCList[_n].vagina to "otheranusentrance">><<set $penisstate to "otheranusentrance">><<set $speechNPCAnusEntrance to 1>>
 		<<elseif $rng gte 1>>
 			<<if $nopenile is 0>><<set $penisactiondefault to "otheranustake">>
-				<<if ((playerPenisSize() is -1 and $arousal lt ($arousalmax / 10) * 9) or (playerPenisSize() is -2 and $arousal lt ($arousalmax / 20) * 19))>>
+				<<if ((playerPenisSize() is 1 and $arousal lt ($arousalmax / 10) * 9) or (playerPenisSize() is 0 and $arousal lt ($arousalmax / 20) * 19))>>
 					<<bHe>>【이가】 발기를 유도하려 당신의 <<penis>>에 <<bhis>> 엉덩이를 밀어붙인다.
 					<<set $enemyanger += 5>><<arousal 300 "genitals">><<set $speechNPCAnusWithhold to 1>>
 				<<else>>

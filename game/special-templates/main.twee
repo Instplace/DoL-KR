@@ -1,3 +1,4 @@
+
 :: Test
 <<set $location to "avery_mansion">><<set $outside to 0>><<effects>>
 <<endcombat>><<set $options.historyControls to true>><<set $options.maxStates to 20>>
@@ -20,7 +21,7 @@
 	<<set $consensual to 1>>
 	<<neutral 1>>
 	<<maninit>>
-	<<set $enemytrust += 100>><<promiscuity5>>
+	<<set $enemytrust += 100>><<promiscuityMessage 5>>
 <</if>>
 
 <<effects>>
@@ -185,7 +186,7 @@
 <br>
 
 <<if hasSexStat("promiscuity", 2)>>
-	<<promiscuous 2>>
+	<<promiscuityLabel 2>>
 <</if>>
 
 :: Skulduggery 2
@@ -460,7 +461,7 @@
 <<seductionskilluse>>
 
 유혹 시도를 자세히 설명하는 텍스트.
-<<promiscuity3>>
+<<promiscuityMessage 3>>
 
 <<if $seductionrating gte $seductionrequired>>
 
@@ -728,7 +729,7 @@ currentSkillValue('tending')
 <<for _i to 0; _i lt $NPCName.length; _i++>>
 <</for>>
 
-<<set $antiquemoney += 40>><<museumAntiqueStatus "antiqueforestdagger" "found">>
+<<set $antiqueMoney += 40>><<museumAntiqueStatus "antiqueforestdagger" "found">>
 
 /*To capitalise the first letter of a string:*/
 <<print $string.toLocaleUpperFirst()>>
@@ -1010,33 +1011,6 @@ currentSkillValue('tending')
 <<link [[다음|Struggle]]>><<set $struggle_start to 1>><</link>>
 <br>
 
-/*Farm stage reminders:
-$farm_stage = 1: Alex met, farm work explained.
-$farm_stage = 2: Farm work accepted. 1 field clear
-$farm_stage = 3: Worked at the farm a little, harasser appeared.
-$farm_stage = 4: 2 fields clear. Alex offered booze.
-$farm_stage = 5: 3 fields clear. Remy threatened Alex.
-$farm_stage = 6: 4 fields clear. Alex's parent visits.
-$farm_stage = 7: Time passed since Alex's parent's visit. Bailey visits. Fields are now controlled by the player, steeds can be saddled, and Alex can be chosen as a love interest. Attacks begin. Wall can be upgraded.
-$farm_stage = 8: 5 fields clear. More upgrades can be bought.
-$farm_stage = 9: 6 fields clear. Lab unlocked. 1 phial available for PC to sell to compound.
-$farm_stage = 10: 7 fields clear. "Hurl net" ability unlocked, and more phials can now be produced.
-$farm_stage = 11: 8 fields clear. Strange flowers can now be grown.
-$farm_stage = 12: 9 fields clear. Remy threatens again.
-*/
-
-/*
-$kylar_camera = undefined: Event not started.
-$kylar_camera = 0: Gift offered, not opened.
-$kylar_camera = 1: Gift opened, not accepted.
-$kylar_camera = 2: Gift accepted.
-$kylar_camera = 3: Given to orphan.
-$kylar_camera = 4: Camera discovered in bedroom.
-$kylar_camera = 5: Camera discovered in living room.
-$kylar_camera = 6: Camera removed.
-$kylar_camera = 7: Camera left.
-*/
-
 :: Stalk
 <<if $molestationstart is 1>>
 	<<set $molestationstart to 0>>
@@ -1136,14 +1110,14 @@ $kylar_camera = 7: Camera left.
 <<elseif $stalk_end is "outpaced">>/*Unnecessary if the PC can't become the pursuer */
 	<<if $exposed gte 1>>
 		<<switch $location>>
-		<<case alley>>
-			<<tearful>> 걸음을 늦추다 멈춘다. <<covered>> 주변에는 아무도 없지만, 여전히 공공장소다.
-		<<case forest lake>>
-			<<tearful>> 걸음을 늦추다 멈춘다. <<covered>> 지금 주변에는 아무도 없지만, 숲속에서 누구를 만날지는 알 수 없다.
-		<<case moor>>
-			<<tearful>> 걸음을 늦추다 멈춘다. <<covered>> 주변에는 아무도 없지만, 이렇게 탁 트인 곳에서 노출되는 건 그래도 두렵다.
-		<<default>>
-			<<covered>> <<tearful>> 훔쳐보는 시선을 피하려 골목으로 뛰어든다.
+			<<case alley>>
+				<<tearful>> 걸음을 늦추다 멈춘다. <<covered>> 주변에는 아무도 없지만, 여전히 공공장소다.
+			<<case forest lake>>
+				<<tearful>> 걸음을 늦추다 멈춘다. <<covered>> 지금 주변에는 아무도 없지만, 숲속에서 누구를 만날지는 알 수 없다.
+			<<case moor>>
+				<<tearful>> 걸음을 늦추다 멈춘다. <<covered>> 주변에는 아무도 없지만, 이렇게 탁 트인 곳에서 노출되는 건 그래도 두렵다.
+			<<default>>
+				<<covered>> <<tearful>> 훔쳐보는 시선을 피하려 골목으로 뛰어든다.
 		<</switch>>
 	<<else>>
 		<<tearful>> 걸음을 늦추다 멈춘다.
@@ -1180,57 +1154,57 @@ $kylar_camera = 7: Camera left.
 
 <<if $dancestart is 1>>
 	<<unset $dancestart>>
+	<<set $dancelocation to "party">>
 	<<danceinit>>
 	<<set $dancing to 1>>
 	<<set $audience to 25>>
 	<<set $venuemod to 1>>
-	<<set $dancelocation to "party">>
 <</if>>
 
 <<danceeffects>>
 <<danceaudience>>
 <<danceactions>>
 
-<<if $corruptionDancing gt 0 and $danceevent is 0 and ((!hasSexStat("exhibitionism", 5) and $exposed gte 2) or (!hasSexStat("exhibitionism", 3) and $exposed gte 1))>>
+<<if $corruptionDancing gt 0 and $dance.event is 0 and ((!hasSexStat("exhibitionism", 5) and $exposed gte 2) or (!hasSexStat("exhibitionism", 3) and $exposed gte 1))>>
 	평소라면 이렇게 노출된 채 춤을 계속 출 수 있을 리 없다.
-<<elseif $danceevent is 0 and !hasSexStat("exhibitionism", 5) and $exposed gte 2>>
+<<elseif $dance.event is 0 and !hasSexStat("exhibitionism", 5) and $exposed gte 2>>
 	이렇게 노출된 채 춤을 계속 출 수 있을 리 없다! 얼굴이 붉어진 채 그 자리를 달아난다.
 	<br><br>
-<<elseif $danceevent is 0 and !hasSexStat("exhibitionism", 3) and $exposed gte 1 and !$worn.under_lower.type.includes("dance")>>
+<<elseif $dance.event is 0 and !hasSexStat("exhibitionism", 3) and $exposed gte 1 and !$worn.under_lower.type.includes("dance")>>
 	이렇게 노출된 채 춤을 계속 출 수 있을 리 없다! 얼굴이 붉어진 채 그 자리를 달아난다.
 	<br><br>
 <</if>>
 
-<<if $danceevent is "finish">>
+<<if $dance.event is "finish">>
 	<<unset $corruptionDancing>>
 	<<link [[다음|Brothel]]>><<clotheson>><<endevent>><</link>>
-<<elseif $danceevent is "private">>
+<<elseif $dance.event is "private">>
 	<<if $corruptionDancing is 2>>
 		슬라임은 당신이 한 명 이상과 즐기기를 원한다.
 	<<elseif hasSexStat("promiscuity", 3)>>
-		<<link [[개인실|Brothel Private]]>><<set $phase to 0>><<set $enemyno to 1>><<set $enemynomax to 1>><<unset $corruptionDancing>><</link>><<promiscuous3>>
+		<<link [[개인실|Brothel Private]]>><<set $phase to 0>><<set $enemyno to 1>><<set $enemynomax to 1>><<unset $corruptionDancing>><</link>><<promiscuityLabel 3>>
 	<<elseif $uncomfortable.prostituting is false>>
 		<<set _desperateaction to 1>>
-		<<link [[개인실|Brothel Private]]>><<set $phase to 0>><<set $enemyno to 1>><<set $enemynomax to 1>><<unset $corruptionDancing>><<set $desperateaction to _desperateaction>><</link>><<promiscuous3>>
+		<<link [[개인실|Brothel Private]]>><<set $phase to 0>><<set $enemyno to 1>><<set $enemynomax to 1>><<unset $corruptionDancing>><<set $desperateaction to _desperateaction>><</link>><<promiscuityLabel 3>>
 		<br>
 	<</if>>
-<<elseif $danceevent is "rape">>
-	<<link [[다음|Brothel Dance Rape]]>><<set $molestationstart to 1>><<unset $corruptionDancing>><</link>>
-<<elseif $danceevent is "leighton">>
+<<elseif $dance.event is "rape">>
+	<<link [[다음|Brothel Dance Rape]]>><<limitNPC 4>><<set $molestationstart to 1>><<unset $corruptionDancing>><</link>>
+<<elseif $dance.event is "leighton">>
 	<<if $corruptionDancing is 2>>
 		슬라임은 당신이 한 명 이상과 즐기기를 원한다.
 	<<elseif hasSexStat("promiscuity", 3)>>
-		<<link [[개인실|Leighton Private]]>><<clotheson>><<endevent>><<unset $corruptionDancing>><</link>><<promiscuous3>>
+		<<link [[개인실|Leighton Private]]>><<clotheson>><<endevent>><<unset $corruptionDancing>><</link>><<promiscuityLabel 3>>
 		<br>
 	<</if>>
-<<elseif $danceevent is "robin">>
+<<elseif $dance.event is "robin">>
 	<<if $corruptionDancing is 2>>
 		슬라임은 당신이 한 명 이상과 즐기기를 원한다.
 	<<else>>
 		<<link [[개인실|Robin Brothel]]>><<clotheson>><<endevent>><<unset $corruptionDancing>><</link>>
 	<</if>>
 
-<<elseif $danceevent is 0>>
+<<elseif $dance.event is 0>>
 	<<if $corruptionDancing isnot undefined>>
 		귀 슬라임이 당신을 강요하고 있다.
 	<<elseif $exposed gte 2 and !hasSexStat("exhibitionism", 5)>>
@@ -1242,11 +1216,11 @@ $kylar_camera = 7: Camera left.
 	<</if>>
 <</if>>
 /*More simple setup below */
-<<if $danceevent is "rape">>
-	<<link [[다음|Beach Party Dance Rape]]>><<set $molestationstart to 1>><</link>>
-<<elseif $danceevent is "finish">>
+<<if $dance.event is "rape">>
+	<<link [[다음|Beach Party Dance Rape]]>><<limitNPC 3>><<set $molestationstart to 1>><</link>>
+<<elseif $dance.event is "finish">>
 	<<link [[다음|Beach Party]]>><<clotheson>><<endevent>><</link>>
-<<elseif $danceevent is 0>>
+<<elseif $dance.event is 0>>
 	<<if $exposed gte 2 and !hasSexStat("exhibitionism", 5)>>
 		<<link [[도망친다|Changing Room]]>><<clotheson>><<endevent>><</link>>
 	<<elseif $exposed gte 1 and !hasSexStat("exhibitionism", 3)>>

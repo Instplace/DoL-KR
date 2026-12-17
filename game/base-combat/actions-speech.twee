@@ -1,3 +1,4 @@
+
 :: Widgets Actions Speak [widget]
 <<widget "speak">>
 	<<if $underwater lte 0 and !$combat_silenced>>
@@ -76,7 +77,7 @@
 				<<set _askActions["상의는 그대로 두라고 한다" + _diffText] to "noupper">>
 			<</if>>
 		<</if>>
-		<<if ($submissive gte 1150 or (hasSexStat("promiscuity", 3) and $consensual is 1)) and !$robinRentEvent>>
+		<<if (displaySubmissiveOption(1150) or (hasSexStat("promiscuity", 3) and $consensual is 1)) and !$robin.rent.inFightWithBaileyOverRobin>>
 			<<set _mouthaction["신음한다"] to "moan">>
 		<</if>>
 		<<if !$npcSub and $settings.asphyxiaLevel gte 1 and $consensual is 1 and $enemytype is "man" and ($choketrait or ($chokeorgasm gte 1 and $submissive gt 850) or ($awarelevel gte 2 and $submissive gte 1150)) and !$gloryhole>>
@@ -100,8 +101,8 @@
 				<<set _askActions["사정하기 전에 빼달라고 한다"] to "askPullOut">>
 			<</if>>
 		<</if>>
-		<<if $robinRentEvent is 1 and $combatPhase is "pay">>
-			<<if $money gte $rentMoney + ($babyRent or 0)>>
+		<<if $robin.rent.inFightWithBaileyOverRobin and $combatPhase is "pay">>
+			<<if $money gte $bailey.rent.amount + ($bailey.rent.extraForChildren or 0)>>
 				<<set _mouthaction["베일리에게 지불한다"] to "pay">>
 			<<else>>
 				<<set _mouthaction["베일리에게 돈이 없다고 말한다"] to "pay">>

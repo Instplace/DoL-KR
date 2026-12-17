@@ -1,3 +1,4 @@
+
 :: Connudatus Street
 
 <<set $outside to 1>><<set $location to "town">><<effects>><<set $bus to "connudatus">><<getTarget true>>
@@ -43,7 +44,7 @@
 		거리의 절반 정도가 당신이 시작한 유행에 따라 속옷 차림으로 벗었다. 당신의 옷차림은 별다를 게 없다.
 		<br><br>
 	<<else>>
-		<<exhibitionism "street">>
+		<<exhibitionismLocation "street">>
 	<</if>>
 <</if>>
 <<if $arousal gte $arousalmax>>
@@ -89,12 +90,12 @@
 	<</if>>
 	<<link [[다음|Connudatus VIP Rape]]>><<set $molestationstart to 1>><</link>>
 	<br>
-<<elseif $brothel_rivalry is undefined and C.npc.Darryl.love gte 10 and !$possessed>>
+<<elseif !Memories.Briar.has("askedPcToSpyOnDarryl") and C.npc.Darryl.love gte 10 and C.npc.Briar.init is 1 and !$possessed>>
 
 	차가 당신 앞에서 끼익 소리를 내며 멈춘다. 문이 활짝 열리고, <span class="pink">한 쌍의 억센 팔이 당신을 차 안으로 끌어당긴다.</span>
 	<br><br>
 
-	<<link [[다음|Connudatus Briar Abduct]]>><<set $brothel_rivalry to 1>><<set $brothel_rivalry_timer to 7>><</link>>
+	<<link [[다음|Connudatus Briar Abduct]]>><<run Memories.Briar.add("askedPcToSpyOnDarryl")>><<set $briar.darrylRivalryScore to 1>><<set $briar.daysUntilGoonAtStripClub to 7>><</link>>
 	<br>
 
 <<elseif $rng gte 96 and Time.dayState is "day" and $eventskip isnot 1>>
@@ -191,10 +192,10 @@
 			<br>
 		<</if>>
 		<<if Time.dayState is "night" and $exposed gte 2 and hasSexStat("exhibitionism", 4) and $daily.ex.connudatus isnot 1>>
-			<<ind>><<link [[알몸 질주 (0:05)|Streak Naked]]>><<pass 5>><<set $daily.ex.connudatus to 1>><</link>><<exhibitionist4>>
+			<<ind>><<link [[알몸 질주 (0:05)|Streak Naked]]>><<pass 5>><<set $daily.ex.connudatus to 1>><</link>><<exhibitionismLabel 4>>
 			<br>
 		<<elseif Time.dayState is "night" and $exposed gte 1 and hasSexStat("exhibitionism", 2) and $daily.ex.connudatus isnot 1>>
-			<<ind>><<link [[속옷 질주 (0:05)|Streak Undies]]>><<pass 5>><<set $daily.ex.connudatus to 1>><</link>><<exhibitionist2>>
+			<<ind>><<link [[속옷 질주 (0:05)|Streak Undies]]>><<pass 5>><<set $daily.ex.connudatus to 1>><</link>><<exhibitionismLabel 2>>
 			<br>
 		<</if>>
 		<br>
@@ -347,7 +348,7 @@
 
 <<endevent>>
 <<if $per_npc.bartend>>
-<<clearNPC bartend>>
+	<<clearNPC bartend>>
 <</if>>
 
 <<link [[다음|Orphanage]]>><</link>>
@@ -416,7 +417,7 @@
         <<link [[다음|Connudatus Street Fall Rape]]>><<set $molestationstart to 1>><</link>>
     <</if>>
 <<else>>
-    당신은 <<personsimple>>【을를】 무시하는 척하면서도, 가볍게 엉덩이를 흔들어 <<his>> 손에 비벼댄다. <<He>>【은는】 눈치를 채고 노골적으로 당신을 더듬기 시작한다.<<garousal>><<arousal 600>>
+    당신은 <<personSimple>>【을를】 무시하는 척하면서도, 가볍게 엉덩이를 흔들어 <<his>> 손에 비벼댄다. <<He>>【은는】 눈치를 채고 노골적으로 당신을 더듬기 시작한다.<<garousal>><<arousal 600>>
     <br><br>
 
 	"너 꽤 음란한 <<girl>>【이】구나, 안 그래? 나랑 같이 가서 서로에 대해 좀 더 알아가는 건 어때?"
@@ -538,7 +539,7 @@
 당신은 <<he>>【이가】 무엇을 원하는지 알아보기로 한다.
 <br><br>
 
-당신이 다가오는 것을 본 그 <<personsimple>>【은는】 손을 내리고 <<recipe_name $streetFruit plural>> 자루를 내민다.
+당신이 다가오는 것을 본 그 <<personSimple>>【은는】 손을 내리고 <<recipe_name $streetFruit plural>> 자루를 내민다.
 <br><br>
 
 "아, 살았다. 시장에서 실수로 이 <<recipe_name $streetFruit plural>> 한 자루를 더 샀는데, 이러다간 우리 <<spouse>>한테 맞아 죽겠어요! 제발 이것 좀 받아 가줘요, 지금까지 아무도 안 받으려고 해서."
@@ -562,7 +563,7 @@
 
 :: Fruit Street See Accept
 <<effects>>
-당신은 불쌍한 <<person1>><<personsimple>>【을를】 돕기로 하고 <<recipe_name $streetFruit plural>> 자루를 받아든다.
+당신은 불쌍한 <<person1>><<personSimple>>【을를】 돕기로 하고 <<recipe_name $streetFruit plural>> 자루를 받아든다.
 <br><br>
 
 <<if $fame.rape gte 200>>
@@ -580,7 +581,7 @@
 		<<link [[몸을 비틀어 빼낸다|Fruit Street Struggle]]>><</link>><<physiquedifficulty 1 15000>>
 		<br>
 	<<else>>
-		"아, 고마워요! 정말 고마워요!" <<he>>【이가】 어깨의 짐을 한결 덜어낸 표정으로 말하며 과일을 건넨다. <<tending_pick $streetFruit>>
+		"아, 고마워요! 정말 고마워요!" <<he>>【이가】 어깨의 짐을 한결 덜어낸 표정으로 말한다. <<He>>【이가】 과일을 건넨다. <<tending_pick $streetFruit>>
 		<br><br>
 
 		어찌 됐든 <<him>>에게 도움을 준 것 같다.<<stress -3>><<llstress>>
@@ -590,7 +591,7 @@
 		<br>
 	<</if>>
 <<else>>
-	"아, 고마워요! 정말 고마워요!" <<he>>【이가】 어깨의 짐을 한결 덜어낸 표정으로 말하며 과일을 건넨다. <<tending_pick $streetFruit>>
+	"아, 고마워요! 정말 고마워요!" <<he>>【이가】 어깨의 짐을 한결 덜어낸 표정으로 말한다. <<He>>【이가】 과일을 건넨다. <<tending_pick $streetFruit>>
 	<br><br>
 
 	어찌 됐든 <<him>>에게 도움을 준 것 같다.<<stress -3>><<llstress>>
@@ -607,7 +608,7 @@
 
 <<if $fame.rape gte 200>>
 	<<if $rng gte 71>>
-		그러나 발을 떼기도 전에 그 <<personsimple>>【이가】 당신의 손목을 낚아챈다. <<pain 1>><<gpain>>
+		그러나 발을 떼기도 전에 그 <<personSimple>>【이가】 당신의 손목을 낚아챈다. <<pain 1>><<gpain>>
 		<br><br>
 
 		"젠장. 적당히 둘러댔어야 했는데. 이리 와, 씹창년아."
@@ -616,14 +617,14 @@
 		<<link [[다음|Fruit Street See Refuse Rape]]>><<set $molestationstart to 1>><</link>>
 		<br>
 	<<else>>
-		그 <<personsimple>>의 애원을 무시한 채로.
+		그 <<personsSimple>> 애원을 무시한 채로.
 		<br><br>
 		<<unset $streetFruit>>
 		<<link [[다음|Connudatus Street]]>><<set $eventskip to 1>><<endevent>><</link>>
 		<br>
 	<</if>>
 <<else>>
-	그 <<personsimple>>의 애원을 무시한 채로.
+	그 <<personsSimple>> 애원을 무시한 채로.
 	<br><br>
 	<<unset $streetFruit>>
 	<<link [[다음|Connudatus Street]]>><<set $eventskip to 1>><<endevent>><</link>>
@@ -639,7 +640,7 @@
 	<<maninit>>
 	<<set $enemytrust += 100>>
 	당신과 그 <<person>>【은는】 은밀한 곳을 찾아 근처 골목으로 들어간다.
-	<<promiscuity2>>
+	<<promiscuityMessage 2>>
 <</if>>
 
 <<effects>>
@@ -671,7 +672,7 @@
 	<<endcombat>>
 <<elseif $enemyarousal gte $enemyarousalmax>>
 	<<ejaculation>>
-	"고맙다, <<girl>>【아야】." <<he>>【이가】 말하며 <<recipe_name $streetFruit plural>> 자루를 당신에게 건넨다.
+	"고맙다, <<girl>>【아야】." <<he>>【이가】 말한다. <<He>>【이가】 <<recipe_name $streetFruit plural>> 자루를 당신에게 건넨다.
 	<br><br>
 
 	"그, 그래도 어... 혹시라도 우리 <<spouse>>【을를】 보거든 내가 이랬다는 말은 절대 하지 마라." <<tending_pick $streetFruit>>
@@ -692,7 +693,7 @@
 	당신의 비명에 몇 마리의 들개가 반응해 기척을 살피러 다가온다.
 	<br><br>
 
-	그 <<personsimple>>【은는】 잠시 굳어 있더니, 황급히 당신에게서 떨어져 골목 밖으로 줄행랑을 친다. 개들을 몹시 무서워하는 모양이다.
+	그 <<personSimple>>【은는】 잠시 굳어 있더니, 황급히 당신에게서 떨어져 골목 밖으로 줄행랑을 친다. 개들을 몹시 무서워하는 모양이다.
 	<br><br>
 
 	<<He>>【은는】 들고 있던 <<recipe_name $streetFruit plural>> 자루마저 떨어뜨리고 갔다. 동물들과 마주쳐서 좋을 건 없으니, 당신은 과일을 챙겨 서둘러 자리를 뜬다. <<tearful>> 당신은 비틀거리며 몸을 일으킨다.
@@ -748,7 +749,7 @@
 	"씨발, 왜 맨날 다 이따위야..." <<he>>【이가】 고통에 몸을 웅크리며 잇새로 중얼거린다.
 	<br><br>
 
-	그 <<person>>의 손에서 자루가 힘없이 미끄러져 떨어진다. <<He>>【은는】 그걸 주울까 고민하는 눈치더니, 이내 얼굴을 찌푸린다.
+	그 <<persons>> 손에서 자루가 힘없이 미끄러져 떨어진다. <<He>>【은는】 그걸 주울까 고민하는 눈치더니, 이내 얼굴을 찌푸린다.
 	<br><br>
 
 	"그딴 빌어먹을 것들— 다 가져가 버려. 내가 알 바 아니니까." <<He>>【은는】 위협적인 척 굴어보려 하지만, 꼴이 말이 아니다. <<tearful>> 당신은 비틀거리며 몸을 일으킨다.
@@ -759,7 +760,7 @@
 	<<endcombat>>
 <<elseif $enemyarousal gte $enemyarousalmax>>
 	<<ejaculation>>
-	"고맙다, <<girl>>【아야】." <<he>>【이가】 말하며 <<recipe_name $streetFruit plural>> 자루를 당신에게 건넨다.
+	"고맙다, <<girl>>【아야】." <<he>>【이가】 말한다. <<He>>【이가】 <<recipe_name $streetFruit plural>> 자루를 당신에게 건넨다.
 	<br><br>
 
 	"그, 그래도 어... 혹시라도 <<spouse>>【을를】 보거든 내가 이랬다는 말은 절대 하지 마라." <<tearful>> 당신은 비틀거리며 몸을 일으킨다.
@@ -773,7 +774,7 @@
 	당신의 비명에 몇 마리의 들개가 반응해 기척을 살피러 다가온다.
 	<br><br>
 
-	그 <<personsimple>>【은는】 잠시 굳어 있더니, 황급히 당신에게서 떨어져 골목 밖으로 줄행랑을 친다. 개들을 몹시 무서워하는 모양이다.
+	그 <<personSimple>>【은는】 잠시 굳어 있더니, 황급히 당신에게서 떨어져 골목 밖으로 줄행랑을 친다. 개들을 몹시 무서워하는 모양이다.
 	<br><br>
 
 	<<He>>【은는】 들고 있던 <<recipe_name $streetFruit plural>> 자루마저 떨어뜨리고 갔다. 동물들과 마주쳐서 좋을 건 없으니, 당신은 그것을 챙겨 서둘러 자리를 뜬다. <<tearful>> 당신은 비틀거리며 몸을 일으킨다.
@@ -798,7 +799,7 @@
 <<effects>>
 
 <<if $physiqueSuccess>>
-	당신은 가까스로 그 <<personsimple>>의 손아귀에서 벗어난다. 다행히도 <<he>>【은는】 쫓아오지 않는다.
+	당신은 가까스로 그 <<personsSimple>> 손아귀에서 벗어난다. 다행히도 <<he>>【은는】 쫓아오지 않는다.
 	<br><br>
 	<<unset $streetFruit>>
 	<<link [[다음|Connudatus Street]]>><<set $eventskip to 1>><<endevent>><</link>>
@@ -841,7 +842,7 @@
 	"씨발, 왜 맨날 다 이따위야..." <<he>>【이가】 고통에 몸을 웅크리며 잇새로 중얼거린다.
 	<br><br>
 
-	그 <<person>>의 손에서 자루가 힘없이 미끄러져 떨어진다. <<He>>【은는】 그걸 주울까 고민하는 눈치더니, 이내 얼굴을 찌푸린다.
+	그 <<persons>> 손에서 자루가 힘없이 미끄러져 떨어진다. <<He>>【은는】 그걸 주울까 고민하는 눈치더니, 이내 얼굴을 찌푸린다.
 	<br><br>
 
 	"그딴 빌어먹을 것들— 다 가져가 버려. 내가 알 바 아니니까." <<He>>【은는】 위협적인 척 굴어보려 하지만, 꼴이 말이 아니다. <<tearful>> 당신은 비틀거리며 몸을 일으킨다.
@@ -863,7 +864,7 @@
 	당신의 비명에 몇 마리의 들개가 반응해 기척을 살피러 다가온다.
 	<br><br>
 
-	그 <<personsimple>>【은는】 잠시 굳어 있더니, 황급히 당신에게서 떨어져 골목 밖으로 줄행랑을 친다. 개들을 몹시 무서워하는 모양이다.
+	그 <<personSimple>>【은는】 잠시 굳어 있더니, 황급히 당신에게서 떨어져 골목 밖으로 줄행랑을 친다. 개들을 몹시 무서워하는 모양이다.
 	<br><br>
 
 	<<He>>【은는】 들고 있던 <<recipe_name $streetFruit plural>> 자루마저 떨어뜨리고 갔다. 동물들과 마주쳐서 좋을 건 없으니, 당신은 그것을 챙겨 서둘러 자리를 뜬다. <<tearful>> 당신은 비틀거리며 몸을 일으킨다.

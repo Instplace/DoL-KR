@@ -1,3 +1,4 @@
+
 :: Widgets Tentacle Actions Generation [widget]
 <<widget "generateActionsTentacle">>
 	<<set $combat to 1>>
@@ -287,7 +288,7 @@
 		<<set _diffAction to _args[0]>>
 	<</if>>
 	<<switch (""+_diffAction).replace(/\d+/g,'')>>
-		<<case "showbottomtentacle" "showthighstentacle" "showmouthtentacle" "showpenistentacle" "showvaginatentacle">><<deviant5>>
+		<<case "showbottomtentacle" "showthighstentacle" "showmouthtentacle" "showpenistentacle" "showvaginatentacle">><<deviancyLabel 5>>
 	<</switch>>
 <</widget>>
 
@@ -594,7 +595,7 @@
 		<<set _diffAction to _args[0]>>
 	<</if>>
 	<<switch (""+_diffAction).replace(/\d+/g,'')>>
-		<<case "showbottomtentacle" "showthighstentacle" "showmouthtentacle" "showpenistentacle" "showvaginatentacle">><<deviant5>>
+		<<case "showbottomtentacle" "showthighstentacle" "showmouthtentacle" "showpenistentacle" "showvaginatentacle">><<deviancyLabel 5>>
 	<</switch>>
 <</widget>>
 
@@ -850,7 +851,7 @@
 		<<set _diffAction to _args[0]>>
 	<</if>>
 	<<switch (""+_diffAction).replace(/\d+/g,'')>>
-		<<case "showbottomtentacle" "showthighstentacle" "showpenistentacle" "showvaginatentacle">><<deviant5>>
+		<<case "showbottomtentacle" "showthighstentacle" "showpenistentacle" "showvaginatentacle">><<deviancyLabel 5>>
 	<</switch>>
 <</widget>>
 
@@ -1488,7 +1489,7 @@
 <<widget "actionsvorentacles">>
 	<<animateCombat>>
 	<<willpowerpain>>
-	<<willpowerorgasm>>
+	<<willpowerOrgasm>>
 	<<actioncarry>>
 	<<actioncarrydrop>>
 

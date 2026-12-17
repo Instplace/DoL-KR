@@ -766,6 +766,9 @@ function applyOptions(options) {
 	V.options.showCaptionText = options.showCaptionText ?? V.options.showCaptionText;
 	V.options.clothingCaption = options.clothingCaption ?? V.options.clothingCaption;
 	V.options.clothingReplacementWarning = options.clothingReplacementWarning ?? V.options.clothingReplacementWarning;
+	V.options.listboxOutfitsEnabled = options.listboxOutfitsEnabled ?? V.options.listboxOutfitsEnabled;
+	V.options.highlightReminders = options.highlightReminders ?? V.options.highlightReminders;
+	V.options.traitFilterMatch = options.traitFilterMatch ?? V.options.traitFilterMatch;
 	V.options.sidebarStats = options.sidebarStats ?? V.options.sidebarStats;
 	V.options.sidebarTime = options.sidebarTime ?? V.options.sidebarTime;
 	V.options.combatControls = options.combatControls ?? V.options.combatControls;
@@ -824,22 +827,27 @@ function applyOptions(options) {
 }
 
 function applyShopDefaults(shopDefaults) {
-	V.shopDefaults.alwaysBackToShopButton = shopDefaults.alwaysBackToShopButton ?? V.shopDefaults.alwaysBackToShopButton;
+	V.shopDefaults.alwaysShowBackToShop = shopDefaults.alwaysShowBackToShop ?? shopDefaults.alwaysBackToShopButton ?? V.shopDefaults.alwaysShowBackToShop;
 	V.shopDefaults.color = shopDefaults.color ?? V.shopDefaults.color;
 	V.shopDefaults.colourItems = shopDefaults.colourItems ?? V.shopDefaults.colourItems;
-	V.shopDefaults.compactMode = shopDefaults.compactMode ?? V.shopDefaults.compactMode;
-	V.shopDefaults.disableReturn = shopDefaults.disableReturn ?? V.shopDefaults.disableReturn;
-	V.shopDefaults.highContrast = shopDefaults.highContrast ?? V.shopDefaults.highContrast;
+	V.shopDefaults.compactModeEnabled = shopDefaults.compactModeEnabled ?? shopDefaults.compactMode ?? V.shopDefaults.compactModeEnabled;
+	V.shopDefaults.stayOnItemAfterBuying = shopDefaults.stayOnItemAfterBuying ?? shopDefaults.disableReturn ?? V.shopDefaults.stayOnItemAfterBuying;
+	V.shopDefaults.highContrastEnabled = shopDefaults.highContrastEnabled ?? shopDefaults.highContrast ?? V.shopDefaults.highContrastEnabled;
 	V.shopDefaults.mannequinGender = shopDefaults.mannequinGender ?? V.shopDefaults.mannequinGender;
-	V.shopDefaults.mannequinGenderFromClothes = shopDefaults.mannequinGenderFromClothes ?? V.shopDefaults.mannequinGenderFromClothes;
-	V.shopDefaults.noHelp = shopDefaults.noHelp ?? V.shopDefaults.noHelp;
-	V.shopDefaults.noTraits = shopDefaults.noTraits ?? V.shopDefaults.noTraits;
+	V.shopDefaults.useClothingGenderForMannequin =
+		shopDefaults.useClothingGenderForMannequin ?? shopDefaults.mannequinGenderFromClothes ?? V.shopDefaults.useClothingGenderForMannequin;
+	V.shopDefaults.hideHelp = shopDefaults.hideHelp ?? shopDefaults.noHelp ?? V.shopDefaults.hideHelp;
+	V.shopDefaults.hideTraits = shopDefaults.hideTraits ?? shopDefaults.noTraits ?? V.shopDefaults.hideTraits;
 	V.shopDefaults.secColor = shopDefaults.secColor ?? V.shopDefaults.secColor;
+	V.shopDefaults.hideUnavailable = shopDefaults.hideUnavailable ?? V.shopDefaults.hideUnavailable;
+	V.shopDefaults.hideAvailable = shopDefaults.hideAvailable ?? V.shopDefaults.hideAvailable;
 }
 
 function applyWardrobeDefaults(wardrobeDefaults) {
 	V.wardrobeDefaults.showTraits = wardrobeDefaults.showTraits ?? V.wardrobeDefaults.showTraits;
-	V.wardrobeDefaults.extraInfo = wardrobeDefaults.extraInfo ?? V.wardrobeDefaults.extraInfo;
+	V.wardrobeDefaults.showExtraInfo = wardrobeDefaults.showExtraInfo ?? wardrobeDefaults.extraInfo ?? V.wardrobeDefaults.showExtraInfo;
+	if (isValidWardrobeSort(wardrobeDefaults.sort)) V.wardrobeDefaults.sort = wardrobeDefaults.sort;
+	if (wardrobeItemsPerPageOptions.includes(wardrobeDefaults.itemsPerPage)) V.wardrobeDefaults.itemsPerPage = wardrobeDefaults.itemsPerPage;
 }
 
 /**
@@ -988,6 +996,9 @@ function settingsToExportObject() {
 				showCaptionText: V.options.showCaptionText,
 				clothingCaption: V.options.clothingCaption,
 				clothingReplacementWarning: V.options.clothingReplacementWarning,
+				listboxOutfitsEnabled: V.options.listboxOutfitsEnabled,
+				highlightReminders: V.options.highlightReminders,
+				traitFilterMatch: V.options.traitFilterMatch,
 				sidebarStats: V.options.sidebarStats,
 				sidebarTime: V.options.sidebarTime,
 				combatControls: V.options.combatControls,
@@ -1045,21 +1056,25 @@ function settingsToExportObject() {
 				dateFormat: V.options.dateFormat,
 			},
 			shopDefaults: {
-				alwaysBackToShopButton: V.shopDefaults.alwaysBackToShopButton,
+				alwaysShowBackToShop: V.shopDefaults.alwaysShowBackToShop,
 				color: V.shopDefaults.color,
 				colourItems: V.shopDefaults.colourItems,
-				compactMode: V.shopDefaults.compactMode,
-				disableReturn: V.shopDefaults.disableReturn,
-				highContrast: V.shopDefaults.highContrast,
+				compactModeEnabled: V.shopDefaults.compactModeEnabled,
+				stayOnItemAfterBuying: V.shopDefaults.stayOnItemAfterBuying,
+				highContrastEnabled: V.shopDefaults.highContrastEnabled,
 				mannequinGender: V.shopDefaults.mannequinGender,
-				mannequinGenderFromClothes: V.shopDefaults.mannequinGenderFromClothes,
-				noHelp: V.shopDefaults.noHelp,
-				noTraits: V.shopDefaults.noTraits,
+				useClothingGenderForMannequin: V.shopDefaults.useClothingGenderForMannequin,
+				hideHelp: V.shopDefaults.hideHelp,
+				hideTraits: V.shopDefaults.hideTraits,
 				secColor: V.shopDefaults.secColor,
+				hideUnavailable: V.shopDefaults.hideUnavailable,
+				hideAvailable: V.shopDefaults.hideAvailable,
 			},
 			wardrobeDefaults: {
 				showTraits: V.wardrobeDefaults.showTraits,
-				extraInfo: V.wardrobeDefaults.extraInfo,
+				showExtraInfo: V.wardrobeDefaults.showExtraInfo,
+				sort: V.wardrobeDefaults.sort,
+				itemsPerPage: V.wardrobeDefaults.itemsPerPage,
 			},
 		},
 		npc: {},
@@ -1373,6 +1388,12 @@ window.settingNameFromVarName = function (varName) {
 			return "사이드바 의류 설명 표시";
 		case "clothingReplacementWarning":
 			return "의류 교체 경고 활성화";
+		case "listboxOutfitsEnabled":
+			return "기상 시 의상 선택을 라디오 버튼과 목록 상자 중에서 전환";
+		case "highlightReminders":
+			return "사이드 패널에서 알림 강조 표시";
+		case "traitFilterMatch":
+			return "의류 특성 필터";
 		case "sidebarStats":
 			return "닫힌 사이드바 스탯";
 		case "sidebarTime":
@@ -1483,32 +1504,40 @@ window.settingNameFromVarName = function (varName) {
 			return "메모 자동 저장";
 		case "dateFormat":
 			return "날짜 형식";
-		case "alwaysBackToShopButton":
+		case "alwaysShowBackToShop":
 			return "상점 돌아가기 버튼 항상 표시";
 		case "color":
 			return "기본 의상 색";
 		case "colourItems":
 			return "물건 색 표시";
-		case "compactMode":
+		case "compactModeEnabled":
 			return "간결 모드";
-		case "disableReturn":
-			return "돌아가기 버튼 숨기기";
-		case "highContrast":
+		case "stayOnItemAfterBuying":
+			return "구매 후 카탈로그로 돌아가지 않기";
+		case "highContrastEnabled":
 			return "고대비";
 		case "mannequinGender":
 			return "마네킹 성별";
-		case "mannequinGenderFromClothes":
+		case "useClothingGenderForMannequin":
 			return "의상에 따른 마네킹 성별";
-		case "noHelp":
+		case "hideHelp":
 			return "도움말 숨기기";
-		case "noTraits":
+		case "hideTraits":
 			return "특성 숨기기";
 		case "secColor":
 			return "기본 보조 의상 색";
 		case "showTraits":
 			return "특성 표시";
-		case "extraInfo":
+		case "showExtraInfo":
 			return "추가 정보 표시";
+		case "itemsPerPage":
+			return "옷장 페이지당 아이템 수";
+		case "sort":
+			return "옷장 정렬";
+		case "hideUnavailable":
+			return "구매할 수 없는 상점 아이템 숨기기";
+		case "hideAvailable":
+			return "구매할 수 있는 상점 아이템 숨기기";
 		case "monsterChance":
 			return "괴물인간 확률";
 		case "hallucinationsOnly":
@@ -2374,6 +2403,8 @@ function settingValueNameFromValue(varName, value) {
 		case "skinToneMode":
 		case "skinToneMax":
 			return `${value} (${setup.colours.getSkinToneLabel(value)})`;
+		case "sort":
+			return getClothingSortName(value);
 	}
 
 	switch (varName) {
@@ -2403,6 +2434,8 @@ function settingValueNameFromValue(varName, value) {
 			return value + (value === 1 ? " month" : " months");
 		case "wolfPregnancyWeeks":
 			return value + (value === 1 ? " week" : " weeks");
+		case "traitFilterMatch":
+			return value.toUpperFirst();
 	}
 
 	switch (value) {
@@ -2607,9 +2640,16 @@ window.loadExternalExportFile = function () {
 /**
  * instantly moves changes made in the passage into save data without changing the passage
  * WARNING: the game __will__ re-apply passage effects after reload, be sure to account for that or avoid using it
+ *
+ * @param {...string} variableNames story variables to save, or none to save the whole moment
  */
-function updateMoment() {
-	State.history[State.activeIndex].variables = JSON.parse(JSON.stringify(V));
+function updateMoment(...variableNames) {
+	const moment = State.history[State.activeIndex];
+	if (!variableNames.length) {
+		moment.variables = JSON.parse(JSON.stringify(V));
+		return;
+	}
+	for (const name of variableNames) moment.variables[name] = clone(V[name]);
 }
 window.updateMoment = updateMoment;
 

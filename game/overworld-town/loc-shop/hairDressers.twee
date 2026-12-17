@@ -1,3 +1,4 @@
+
 :: Hairdressers Lock
 
 <<set $outside to 0>><<effects>><<set $lock to 0>>
@@ -243,14 +244,11 @@
 			<<set _dyeNames to $hairdressersHairColour.map(clr => setup.colours.hair_map[clr] ? setup.colours.hair_map[clr].name_cap : clr)>>
 
 			<<if $money gte _currentCost + 3000 or $dyeOption isnot "noChange" or $twoToneHairDye>>
+				<<set _dyeCost to ($dyedHairPart is "hair" ? 6000 : 5000)>>
 				<<if $dyeOption is "removeDye">>
 					<<set _currentCost += 3000>>
 				<<elseif not $twoToneHairDye and $dyeOption isnot "noChange">>
-					<<if $dyedHairPart is "hair">>
-						<<set _currentCost += 6000>>
-					<<else>>
-						<<set _currentCost += 5000>>
-					<</if>>
+					<<set _currentCost += _dyeCost>>
 				<<elseif $twoToneHairDye>>
 					<<set _currentCost += 25000>>
 				<</if>>
@@ -268,7 +266,7 @@
 				<<if $haircolour isnot $naturalhaircolour or $hairColourStyle is "gradient">>
 					<<set _dyeOptions["염색 빼기"] to "removeDye">>
 				<</if>>
-				<<if $money gte _currentCost + 6000 or ($dyeOption isnot "noChange" and $dyeOption isnot "removeDye")>>
+				<<if $money gte _currentCost + _dyeCost or ($dyeOption isnot "noChange" and $dyeOption isnot "removeDye")>>
 					<<for _i to 0; _i lt _dyeNames.length; _i++>>
 						<<if ($haircolour is $hairdressersHairColour[_i] and $hairColourStyle is "simple") or $naturalhaircolour is $hairdressersHairColour[_i]>>
 							<<continue>>
@@ -307,6 +305,13 @@
 					<</listbox>>
 					<<dyeSwatch $twoToneDyeOption2>>
 					<br>
+					<div id="swap-colours-button">
+						<<link "색을 맞바꾼다">>
+							<<script>>
+								[V.twoToneDyeOption1, V.twoToneDyeOption2] = [V.twoToneDyeOption2, V.twoToneDyeOption1];
+							<</script>>
+						<</link>>
+					</div>
 					<br>
 				<</if>>
 			<<else>>
@@ -364,8 +369,13 @@
 		<<elseif $money lt _currentCost>>
 			<span class="blue">미용사에게 지불할 돈이 부족하다.</span>
 			<br><br>
-			<<hairdressericon "chair">><<link [[계속|Sydney Hairdressers Session]]>><</link>>
-			<br>
+			<<if !_cancel>>
+				<<hairdressericon "chair">><<link [[계속|Sydney Hairdressers Session]]>>
+					<<set $hairOption to $hairlength>><<set $fringeOption to $fringelength>>
+					<<set $dyeOption to "noChange">><<set $browsDyeOption to "noChange">><<set $twoToneHairDye to false>>
+				<</link>>
+				<br>
+			<</if>>
 		<</if>>
 		<<if _cancel>>
 			<br><br>
@@ -429,10 +439,10 @@
 		<<set $makeup.browscolour to clone($browsDyeOption)>>
 		<<if _pass gt 0>>
 			그러고 나서 <<he>>【은는】 당신에게 고개를 뒤로 젖히라고 한다. <<He>>【은는】 작은 브러시에 선택한 눈썹 틴트를 묻힌 다음 몇 분 동안 당신의 눈썹을 빗어준다.
-			이내 <<he>>【은는】 당신이 새로 <<hairmapcolourtext $makeup.browscolour>> 색이 된 눈썹을 볼 수 있도록 거울을 가져온다.
+			이내 <<he>>【은는】 당신이 새로 <<hairMapColourText $makeup.browscolour>> 색이 된 눈썹을 볼 수 있도록 거울을 가져온다.
 		<<else>>
 			미용사가 작은 브러시에 선택한 눈썹 틴트를 묻히고 몇 분 동안 당신의 눈썹을 빗어주기 시작한다.
-			이내 <<he>>【은는】 당신이 새로 <<hairmapcolourtext $makeup.browscolour>> 색이 된 눈썹을 볼 수 있도록 거울을 가져온다.
+			이내 <<he>>【은는】 당신이 새로 <<hairMapColourText $makeup.browscolour>> 색이 된 눈썹을 볼 수 있도록 거울을 가져온다.
 		<</if>>
 		<br><br>
 		<<set _pass += 10>>

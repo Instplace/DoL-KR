@@ -1,3 +1,4 @@
+
 :: Industrial Alleyways
 
 <<set $outside to 1>><<set $location to "alley">><<effects>><<set $bus to "industrial">><<getTarget true>>
@@ -20,7 +21,7 @@
 	<br><br>
 <</if>>
 <<if $exposed gte 1>>
-	<<exhibitionism "alley">>
+	<<exhibitionismLocation "alley">>
 <</if>>
 <<if $arousal gte $arousalmax>>
 	<<orgasmstreet>>
@@ -74,10 +75,10 @@
 		<br>
 		<<if $exposed gte 1 and Time.dayState isnot "night">>
 			<<if $exposed gte 2 and hasSexStat("exhibitionism", 5)>>
-				<<roadicon>><<link [[길을 건너 마을 외곽으로 간다 (0:05)|Lorries Ex Naked]]>><</link>><<if $daily.ex.lorries is undefined>><<exhibitionist5>><</if>>
+				<<roadicon>><<link [[길을 건너 마을 외곽으로 간다 (0:05)|Lorries Ex Naked]]>><</link>><<if $daily.ex.lorries is undefined>><<exhibitionismLabel 5>><</if>>
 				<br>
 			<<elseif $exposed is 1 and hasSexStat("exhibitionism", 3)>>
-				<<roadicon>><<link [[길을 건너 마을 외곽으로 간다 (0:05)|Lorries Ex Undies]]>><</link>><<if $daily.ex.lorries is undefined>><<exhibitionist3>><</if>>
+				<<roadicon>><<link [[길을 건너 마을 외곽으로 간다 (0:05)|Lorries Ex Undies]]>><</link>><<if $daily.ex.lorries is undefined>><<exhibitionismLabel 3>><</if>>
 				<br>
 			<</if>>
 		<<else>>

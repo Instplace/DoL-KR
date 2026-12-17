@@ -1,3 +1,4 @@
+
 :: Fishing Moor Fox Arrive
 <<effects>>
 <<beastNEWinit 1 fox>><<saveNPC 0 "moor_fishing_fox">>
@@ -16,7 +17,7 @@
 <<if $fishingHookedFish.size gte 80>>
 	당신이 <<= setup.foodstuff[$fishingHookedFish.type].name>>【을를】 <<beasttype>> 앞에 던져준다. <<bHe>>【은는】 냄새를 맡고는 물고기를 꽉 물고 황야를 가로질러 끌고 간다.
 <<else>>
-	당신이 <<= setup.foodstuff[$fishingHookedFish.type].name>>【을를】 <<beasttype>>에게 던져준다. <<bHe>>【은는】 물고기를 깔끔하게 낚아채고 헤더 덤불 속으로 달아난다.
+	당신이 <<= setup.foodstuff[$fishingHookedFish.type].name>>【을를】 <<beasttype>>에게 던져준다. <<bHe>>【은는】 물고기를 낚아채고 헤더 덤불 속으로 달아난다.
 <</if>>
 <<set $daily.fishing.fishingMoor.fox.phase to "finished">><<endevent>>
 <<unset $fishingHookedFish>>
@@ -74,7 +75,7 @@
 	<<beastejaculation>>
 	<<beasttype>>【은는】 혼란스러운 듯 당신에게서 떨어져 물러난다. <<bHe>>【은는】 고개를 휘저으며 헤더 덤불 속으로 사라진다.
 	<<if $fishingMoorFoxPhase is 1>>
-		당신은 <<= setup.foodstuff[$fishingHookedFish.type].name>>【을를】 안전하게 보관한다.
+		당신은 <<= setup.foodstuff[$fishingHookedFish.type].name>>【을를】 보관한다.
 		<<tending_give $fishingHookedFish.type 1>>
 		<<unset $fishingHookedFish>>
 	<</if>>
@@ -119,7 +120,7 @@
 	<<beastwound>>
 	<<beasttype>>【은는】 깨갱거리며 다리 사이로 꼬리를 만 채 물러나더니, 돌아서서 헤더 덤불 속으로 달아난다.
 	<<if $fishingMoorFoxPhase is 1>>
-		당신은 <<= setup.foodstuff[$fishingHookedFish.type].name>>【을를】 안전하게 보관한다.
+		당신은 <<= setup.foodstuff[$fishingHookedFish.type].name>>【을를】 보관한다.
 		<<tending_give $fishingHookedFish.type 1>>
 	<</if>>
 	<<set $daily.fishing.fishingMoor.fox.phase to "finished">>
@@ -168,7 +169,7 @@
 <<if animalSexEnabledForType("fox")>>
 	<<link [[다음|Fishing Moor Fox Molestation]]>><<set $molestationstart to 1>><<set $fishingMoorFoxPhase to 2>><<endevent>><</link>>
 <<else>>
-	당신은 뒤로 물러나며, <<bhe>>【이가】 더 공격하기 전에 허둥지둥 쫓아낸다. 간신히 쫓아내긴 하지만 그 과정에서 발톱에 할퀴고 만다.<<beastescape>>
+	당신은 뒤로 물러나며, <<bhe>>【이가】 더 공격하기 전에 허둥지둥 쫓아낸다. 당신이 <<bhim>>【을를】 밀어내는 순간 <<bHis>> 발톱이 당신을 할퀸다.<<beastescape>>
 	<<set $daily.fishing.fishingMoor.fox.phase to "finished">><<endevent>>
 	<br><br>
 
@@ -215,7 +216,7 @@
 
 	<<link [[다음|Fishing Moor Wait]]>><</link>>
 <<else>>
-	당신이 <<= setup.foodstuff[$fishingHookedFish.type].name>>【을를】 물속으로 던지는 것을 <<beasttype>>【이가】 지켜본다. 어깨가 축 처진 채, 슬픈 표정으로 당신을 올려다본다.
+	당신이 <<= setup.foodstuff[$fishingHookedFish.type].name>>【을를】 물속으로 던지는 것을 <<beasttype>>【이가】 지켜본다. 어깨가 축 처진 채, 슬픈 눈으로 당신을 올려다본다.
 	<<unset $fishingHookedFish>>
 	<br><br>
 
@@ -243,7 +244,7 @@
 			<</addinlineevent>>
 		<<elseif $daily.fishing.fishingMoor.fox.closeness lte 7>>
 			<<addinlineevent 1>>
-				<<beasttype>>【이가】 스르륵 다가와 불과 몇 걸음 떨어진 곳에 자리를 잡는다.
+				<<beasttype>>【이가】 스르륵 다가와 몇 걸음 떨어진 곳에 자리를 잡는다.
 			<</addinlineevent>>
 		<<else>>
 			<<addinlineevent 1>>
@@ -261,7 +262,7 @@
 			<</addinlineevent>>
 		<<elseif $daily.fishing.fishingMoor.fox.closeness lte 7>>
 			<<addinlineevent 1>>
-				<<beasttype>>【이가】 몇 걸음 떨어진 곳에 앉아, 완전히 몰입하여 당신을 빤히 바라본다.
+				<<beasttype>>【이가】 몇 걸음 떨어진 곳에 앉아 있다.
 			<</addinlineevent>>
 		<<else>>
 			<<addinlineevent 1>>

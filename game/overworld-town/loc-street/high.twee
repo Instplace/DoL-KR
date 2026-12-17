@@ -1,3 +1,4 @@
+
 :: High Street
 <<set $outside to 1>><<set $location to "town">><<effects>><<set $bus to "high">><<getTarget true>>
 당신은 마을의 상업 활동 중심지인 하이 가에 있다. 이곳에는 새 옷을 살 수 있는 쇼핑센터가 있다.
@@ -49,7 +50,7 @@
 <<streeteffects>>
 <br><br>
 <<if $exposed gte 1>>
-	<<exhibitionism "street">>
+	<<exhibitionismLocation "street">>
 <</if>>
 <<if $arousal gte $arousalmax>>
 	<<orgasmstreet>>
@@ -91,10 +92,10 @@
 			<br>
 		<</if>>
 		<<if Time.dayState is "night" and $exposed gte 2 and hasSexStat("exhibitionism", 4) and $daily.ex.high isnot 1>>
-			<<foodicon "sweets">><<link [[주유소 편의점에서 과자를 산다 (0:05)|Service Naked]]>><<pass 5>><<set $daily.ex.high to 1>><</link>><<exhibitionist4>>
+			<<foodicon "sweets">><<link [[주유소 편의점에서 과자를 산다 (0:05)|Service Naked]]>><<pass 5>><<set $daily.ex.high to 1>><</link>><<exhibitionismLabel 4>>
 			<br>
 		<<elseif Time.dayState is "night" and $exposed gte 1 and hasSexStat("exhibitionism", 2) and $daily.ex.high isnot 1>>
-			<<foodicon "sweets">><<link [[주유소 편의점에서 과자를 산다 (0:05)|Service Undies]]>><<pass 5>><<set $daily.ex.high to 1>><</link>><<exhibitionist2>>
+			<<foodicon "sweets">><<link [[주유소 편의점에서 과자를 산다 (0:05)|Service Undies]]>><<pass 5>><<set $daily.ex.high to 1>><</link>><<exhibitionismLabel 2>>
 			<br>
 		<</if>>
 		<br>

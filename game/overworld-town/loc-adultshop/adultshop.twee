@@ -1,3 +1,4 @@
+
 :: Adult Shop Lock
 <<set $outside to 0>><<effects>><<set $lock to 400>>
 성인용품점이 닫혀 있다. 표지판에는 "영업시간: 평일 <<ampm 16 00>> - <<ampm 21 00>>. 토요일 <<ampm 9 00>> - <<ampm 21 00>>."라고 쓰여 있다.
@@ -353,7 +354,6 @@
 "뭐 필요한 거라도 있어요?"
 <br><br>
 <<sydneyOptions>>
-<<link [[뒤로|Adult Shop]]>><</link>>
 
 :: Adult Shop Approach Sydney Ask
 <<effects>>

@@ -1,7 +1,8 @@
+
 :: Farm Upgrades
 <<effects>>
 <<farm_work_update>>
-<<if $farm_work.alex is "admin" or ($farm_work.alex is "clearing" and $farm_stage is 12)>>
+<<if $alexFarm.workday.alexTask is "admin" or ($alexFarm.workday.alexTask is "clearing" and $alexFarm.stage is 12)>>
 	당신은 알렉스 옆에 앉아 농장을 개선할 방법을 살펴본다.
 	<br><br>
 <<else>>
@@ -12,7 +13,7 @@
 <<farm_upgrades_current>>
 <<farm_upgrades_status>>
 
-<<if ($sexStats.anus.pregnancy.motherStatus gte 1 or $sexStats.vagina.pregnancy.motherStatus gte 1) and !$farm.parasitebarn and $farm.build isnot "parasites 1">>
+<<if ($sexStats.anus.pregnancy.motherStatus gte 1 or $sexStats.vagina.pregnancy.motherStatus gte 1) and !$alexFarm.upgrades.parasiteBarn and $alexFarm.upgrades.buildInProgress isnot "parasites 1">>
 	당신이 낳은 여러 생물들이 머릿속에 떠오른다. 농장에는 그들을 돌보는 데 필요한 모든 것이 있다. <span class="blue">아이디어가 떠오른다.</span>
 	<br>
 	<<ind>><<link [[기생충들을 위한 축사를 짓는다|Farm Upgrades Parasite Barn]]>><</link>>
@@ -40,7 +41,7 @@
 
 당신은 종이를 펼친다. 세부 사항은 줄이 그어져 있지만, 온실 계획서처럼 보인다.
 
-<<if $farm_work.alex is "admin" or ($farm_work.alex is "clearing" and $farm_stage is 12)>>
+<<if $alexFarm.workday.alexTask is "admin" or ($alexFarm.workday.alexTask is "clearing" and $alexFarm.stage is 12)>>
 	<<npc Alex>><<person1>>
 	<<if C.npc.Alex.love gte 80>>
 		알렉스가 그것을 받아들고 한숨을 쉰다. "온실이라면 내가 관리하기 더 쉬울 거라고 생각했어." <<he>>【이가】 말한다. "그냥 취미로 허브랑 꽃을 키우려고. 계획은 다 세웠는데, 시간이 없을 것 같아."
@@ -118,11 +119,11 @@
 <br>
 <br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 200000>>
-	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -200000 "farmUpgrades">><<set $farm.build to "wall 1">><<set $farm.build_timer to 7>><</link>>
+	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -200000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "wall 1">><<set $alexFarm.upgrades.daysUntilBuilt to 7>><</link>>
 	<br>
 <</if>>
 <br>
@@ -157,11 +158,11 @@
 <br>
 <br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 500000>>
-	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -500000 "farmUpgrades">><<set $farm.build to "wall 2">><<set $farm.build_timer to 7>><</link>>
+	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -500000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "wall 2">><<set $alexFarm.upgrades.daysUntilBuilt to 7>><</link>>
 	<br>
 <</if>>
 <br>
@@ -186,11 +187,11 @@
 <br>
 <br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 1500000>>
-	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -1500000 "farmUpgrades">><<set $farm.build to "wall 3">><<set $farm.build_timer to 14>><</link>>
+	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -1500000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "wall 3">><<set $alexFarm.upgrades.daysUntilBuilt to 14>><</link>>
 	<br>
 <</if>>
 <br>
@@ -214,11 +215,11 @@
 <br>
 <br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 300000>>
-	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -300000 "farmUpgrades">><<set $farm.build to "wall 4">><<set $farm.build_timer to 7>><</link>>
+	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -300000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "wall 4">><<set $alexFarm.upgrades.daysUntilBuilt to 7>><</link>>
 	<br>
 <</if>>
 <br>
@@ -247,11 +248,11 @@
 <br>
 <br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 1000000>>
-   <<link [[건설한다 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -1000000 "farmUpgrades">><<set $farm.build to "tower 1">><<set $farm.build_timer to 14>><</link>>
+   <<link [[건설한다 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -1000000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "tower 1">><<set $alexFarm.upgrades.daysUntilBuilt to 14>><</link>>
 	<br>
 <</if>>
 <br>
@@ -278,11 +279,11 @@
 <br>
 <br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 300000>>
-	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -300000 "farmUpgrades">><<set $farm.build to "tower 2">><<set $farm.build_timer to 7>><</link>>
+	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -300000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "tower 2">><<set $alexFarm.upgrades.daysUntilBuilt to 7>><</link>>
 	<br>
 <</if>>
 <br>
@@ -310,11 +311,11 @@
 <br>
 <br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 500000>>
-	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -500000 "farmUpgrades">><<set $farm.build to "woodland 1">><<set $farm.build_timer to 3>><</link>>
+	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -500000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "woodland 1">><<set $alexFarm.upgrades.daysUntilBuilt to 3>><</link>>
 	<br>
 <</if>>
 <br>
@@ -339,11 +340,11 @@
 <br>
 <br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 1000000>>
-   <<link [[건설한다 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -1000000 "farmUpgrades">><<set $farm.build to "woodland 2">><<set $farm.build_timer to 5>><</link>>
+   <<link [[건설한다 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -1000000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "woodland 2">><<set $alexFarm.upgrades.daysUntilBuilt to 5>><</link>>
 	<br>
 <</if>>
 <br>
@@ -372,11 +373,11 @@
 <br>
 <br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 2500000>>
-	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -2500000 "farmUpgrades">><<set $farm.build to "woodland 3">><<set $farm.build_timer to 7>><</link>>
+	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -2500000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "woodland 3">><<set $alexFarm.upgrades.daysUntilBuilt to 7>><</link>>
 	<br>
 <</if>>
 <br>
@@ -407,11 +408,11 @@
 <br>
 <br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 1000000>>
-	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -1000000 "farmUpgrades">><<set $farm.build to "kennel 1">><<set $farm.build_timer to 7>><</link>>
+	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -1000000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "kennel 1">><<set $alexFarm.upgrades.daysUntilBuilt to 7>><</link>>
 	<br>
 <</if>>
 <br>
@@ -435,11 +436,11 @@
 <br>
 <br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 1500000>>
-	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -1500000 "farmUpgrades">><<set $farm.build to "stable 1">><<set $farm.build_timer to 14>><</link>>
+	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -1500000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "stable 1">><<set $alexFarm.upgrades.daysUntilBuilt to 14>><</link>>
 	<br>
 <</if>>
 <br>
@@ -464,11 +465,11 @@
 <br>
 <br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 300000>>
-	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -300000 "farmUpgrades">><<set $farm.build to "barn 1">><<set $farm.build_timer to 2>><</link>>
+	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -300000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "barn 1">><<set $alexFarm.upgrades.daysUntilBuilt to 2>><</link>>
 	<br>
 <</if>>
 <br>
@@ -493,11 +494,11 @@
 <br>
 <br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 1000000>>
-	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -1000000 "farmUpgrades">><<set $farm.build to "barn 2">><<set $farm.build_timer to 10>><</link>>
+	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -1000000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "barn 2">><<set $alexFarm.upgrades.daysUntilBuilt to 10>><</link>>
 	<br>
 <</if>>
 <br>
@@ -521,11 +522,11 @@
 <br>
 <br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 100000>>
-	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -100000 "farmUpgrades">><<set $farm.build to "coop 1">><<set $farm.build_timer to 5>><</link>>
+	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -100000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "coop 1">><<set $alexFarm.upgrades.daysUntilBuilt to 5>><</link>>
 	<br>
 <</if>>
 <br>
@@ -549,11 +550,11 @@
 <br>
 <br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 200000>>
-	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -200000 "farmUpgrades">><<set $farm.build to "coop 2">><<set $farm.build_timer to 7>><</link>>
+	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -200000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "coop 2">><<set $alexFarm.upgrades.daysUntilBuilt to 7>><</link>>
 	<br>
 <</if>>
 <br>
@@ -573,11 +574,11 @@
 <br>
 <span class="blue">프로젝트가 완료될 때까지 농장에 인부들이 있을 것이다.</span>
 <br><br>
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 200000>>
-   <<link [[건설한다 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -200000 "farmUpgrades">><<set $farm.build to "parasites 1">><<set $farm.build_timer to 14>><</link>>
+   <<link [[건설한다 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -200000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "parasites 1">><<set $alexFarm.upgrades.daysUntilBuilt to 14>><</link>>
 	<br>
 <</if>>
 <br>
@@ -597,11 +598,11 @@
 <br>
 <span class="blue">프로젝트가 완료될 때까지 농장에 인부들이 있을 것이다.</span>
 <br><br>
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 1000000>>
-   <<link [[건설한다 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -1000000 "farmUpgrades">><<set $farm.build to "parasites 2">><<set $farm.build_timer to 7>><</link>>
+   <<link [[건설한다 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -1000000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "parasites 2">><<set $alexFarm.upgrades.daysUntilBuilt to 7>><</link>>
 	<br>
 <</if>>
 <br>
@@ -620,11 +621,11 @@
 <br>
 <span class="blue">프로젝트가 완료될 때까지 농장에 인부들이 있을 것이다.</span>
 <br><br>
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 <<elseif $money gte 500000>>
-	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -500000 "farmUpgrades">><<set $farm.build to "irrigation">><<set $farm.build_timer to 3>><</link>>
+	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -500000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "irrigation">><<set $alexFarm.upgrades.daysUntilBuilt to 3>><</link>>
 	<br>
 <</if>>
 <br>
@@ -649,12 +650,12 @@
 <span class="blue">프로젝트가 완료될 때까지 농장에 인부들이 있을 것이다.</span>
 <br><br>
 
-<<if $farm.build>>
+<<if $alexFarm.upgrades.buildInProgress>>
 	<span class="blue">한 번에 하나의 업그레이드만 진행할 수 있다.</span>
 	<br>
 
 <<elseif $money gte 200000>>
-	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -200000 "farmUpgrades">><<set $farm.build to "nursery">><<set $farm.build_timer to 7>><<set $cottage_nursery_prep to 1>><</link>>
+	<<link [[건설 (0:20)|Farm Upgrades Build]]>><<pass 20>><<money -200000 "farmUpgrades">><<set $alexFarm.upgrades.buildInProgress to "nursery">><<set $alexFarm.upgrades.daysUntilBuilt to 7>><</link>>
 	<br>
 
 <</if>>

@@ -1,11 +1,8 @@
+
 :: Widgets Mirror [widget]
 <<widget "mirror">>
 	<div id="mirror">
-		<<if _args[0] isnot undefined>>
-			<<mirrorDisplay _args[0]>>
-		<<else>>
-			<<mirrorDisplay>>
-		<</if>>
+		<<mirrorDisplay _args[0] _args[1]>>
 	</div>
 <</widget>>
 
@@ -17,8 +14,13 @@
 	<</if>>
 <</widget>>
 
-<<widget "postMirror">>
-	<<shopClothingFilterReset>> /* Due to the reusing of shop code */
+<<widget "onMirrorExit">>
+	<<if $mirrorMenu is "locket">>
+		<<neckon>>
+	<</if>>
+	<<unset $mirrorMenu>>
+	<<unset $bodywritingSet>>
+	<<unset $dance.editing>>
 <</widget>>
 
 <<widget "mirrorDisplay">>
@@ -27,20 +29,24 @@
 			<<if playerBellyVisible(true) and !playerAwareTheyArePregnant()>>
 				<<mirrorAppearancePregnancy>>
 			<<else>>
-				<<mirrorAppearance>>
+				<<mirrorAppearance _args[0] _args[1]>>
 			<</if>>
 		<<case "body">>
-			<<visual-settings>>
+			<<visual-settings _args[0] _args[1]>>
 		<<case "skin">>
-			<<mirrorSkin>>
+			<<mirrorSkin _args[0] _args[1]>>
 		<<case "hair">>
-			<<mirrorHair>>
+			<<mirrorHair _args[0] _args[1]>>
 		<<case "makeup">>
-			<<mirrorMakeup>>
+			<<mirrorMakeup _args[0] _args[1]>>
 		<<case "transformation">>
-			<<mirrorTransformation>>
+			<<mirrorTransformation _args[0] _args[1]>>
+		<<case "dance">>
+			<<mirrorDance _args[0] _args[1]>>
+		<<case "locket">>
+			<<mirrorLocket _args[0] _args[1]>>
 		<<default>>
-			<<mirrorMenu _args[0]>>
+			<<mirrorMenu _args[0] _args[1]>>
 	<</switch>>
 	<<calchairlengthstage>>
 	<br><br>
@@ -119,7 +125,7 @@
 		<<= $pain gte 100 ? "울고 있는" : $pain gte 40 ? "눈물이 고인" : $pain gte 1 ? "찡그리고 있는" : "밝은 표정의">> <<girl>>【이가】 
 	<</if>>
 	마주 본다.
-	<<set _wraithMirror to !_wraithMirror && ["haunt", "despair"].includes($wraith.state) and $hallucinations gte 1 and ((random(1, 100) is 1) or ($controlled is 0 and random(1, 100) lte 5))>>
+	<<set _wraithMirror to !_wraithMirror && ["haunt", "despair"].includes($ivoryWraith.state) and $hallucinations gte 1 and ((random(1, 100) is 1) or ($controlled is 0 and random(1, 100) lte 5))>>
 	<<if _wraithMirror>>
 		<span class="fading">뒤에 창백한 형체가 서 있다.</span>
 	<</if>>
@@ -128,47 +134,41 @@
 		그림자 속에서 반쯤 숨은 미소들이 다정하게 당신을 지켜본다.<<lawareness>><<ltrauma>><<awareness -6>><<trauma -6>>
 	<</if>>
 	<br><br>
-	<<crimeicon "mark">><<link "다른 사람들이 당신을 어떻게 보는지 살펴본다">><<set $mirrorMenu to "appearance">><<replace #mirror>><<mirrorDisplay>><</replace>><<numberify "#passages > .passage">><</link>>
-	<br><br>
-	<<if !$simpleMirror>>
-		__외모__
+	<<crimeicon "mark">><<link "다른 사람들이 당신을 어떻게 보는지 살펴본다">><<set $mirrorMenu to "appearance">><<replace #mirror>><<mirrorDisplay _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><</link>>
+	<br>
+	<<if _args[1] isnot "public">>
+		<<investigateicon>><<link "몸을 살펴본다">><<set $mirrorMenu to "skin">><<replace #mirror>><<mirrorDisplay _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><</link>>
 		<br>
-		<<investigateicon>><<link "몸을 살펴본다">><<set $mirrorMenu to "skin">><<replace #mirror>><<mirrorDisplay>><</replace>><<numberify "#passages > .passage">><</link>>
-		<br><br>
 	<</if>>
-	__머리__
+	<<hairdressericon "hairspray">><<link "머리 모양을 바꾼다">><<set $mirrorMenu to "hair">><<replace #mirror>><<mirrorDisplay _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><</link>>
 	<br>
-	<<hairdressericon "hairspray">><<link "머리 모양을 바꾼다">><<set $mirrorMenu to "hair">><<replace #mirror>><<mirrorDisplay>><</replace>><<numberify "#passages > .passage">><</link>>
-	<br><br>
-	__메이크업__
+	<<cosmeticsicon>><<link "화장을 한다">><<set $mirrorMenu to "makeup">><<replace #mirror>><<mirrorDisplay _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><</link>>
 	<br>
-	<<cosmeticsicon>><<link "화장을 한다">><<set $mirrorMenu to "makeup">><<replace #mirror>><<mirrorDisplay>><</replace>><<numberify "#passages > .passage">><</link>>
-	<br><br>
-
+	<<if $dance.tutorial>>
+		<<dancestudioicon>><<link "춤 연습을 한다">><<set $mirrorMenu to "dance">><<replace #mirror>><<mirrorDisplay _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><</link>>
+		<br>
+	<</if>>
 	<<if $worn.neck.name is "love locket">>
-		__로켓__
+		<span @class="'clothes-'+$worn.neck.colour.replace(' ','-')"><<icon "locket.png">></span><<link "로켓 커스터마이즈">><<set $mirrorMenu to "locket">><<replace #mirror>><<mirrorDisplay _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><</link>>
 		<br>
-		<span @class="'clothes-'+$worn.neck.colour.replace(' ','-')"><<icon "locket.png">></span><<link [[로켓 커스터마이즈|Mirror Locket]]>><<set $passage_mirror to $passage>><</link>>
-		<br><br>
 	<</if>>
-
-	<<if !$simpleMirror>>
+	<<if _args[1] isnot "public">>
 		/* only display the tf menu if there's actually some options that can be changed */
 		<<set $_tfs to setup.transformations.filter(tf => tf.parts?.some(part => tf.level >= part.tfRequired))>>
 		<<if $_tfs.length >= 1>>
-			__변신__
-			<br>
 			/* show the icon of the highest levelled transform with parts unlocked */
 			/* assumes maximum of 2 simultaneous transformations */
 			<<set $_icon to ($_tfs[1]?.level gt $_tfs[0].level) ? $_tfs[1].name : $_tfs[0].name>>
 			<<if !$_icon>><<set $_icon to "angel">><</if>>
 			<<tficon $_icon>>
-			<<link "내면을 살펴본다">><<set $mirrorMenu to "transformation">><<replace #mirror>><<mirrorDisplay>><</replace>><<numberify "#passages > .passage">><</link>>
+			<<link "내면을 살펴본다">><<set $mirrorMenu to "transformation">><<replace #mirror>><<mirrorDisplay _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><</link>>
+			<br>
 		<<else>>
+			<br>
 			더 자세히 살펴보려면 이세계의 힘을 얻어야 한다.
+			<br>
 		<</if>>
 	<</if>>
-	<br><br>
 <</widget>>
 
 <<widget "mirrorGender">>
@@ -249,7 +249,7 @@
 <</widget>>
 
 <<widget "mirrorAppearance">>
-	<<mirroricon>><<link "뒤로">><<replace #mirror>><<mirrorMenu>><</replace>><<numberify "#passages > .passage">><<unset $mirrorMenu>><</link>>
+	<<mirroricon>><<link "뒤로">><<replace #mirror>><<mirrorMenu _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><<unset $mirrorMenu>><</link>>
 	<br><br>
 	<span id="mirrorGender">
 		<<mirrorGender>>
@@ -353,8 +353,8 @@
 			<<run _increaseAllure.push(`선정적인 신발 ${"+".repeat(Math.floor($worn.feet.reveal / 200))}`)>>
 			<<run _increaseAttractive.push(`매력적인 신발 ${"+".repeat(Math.floor($worn.feet.reveal / 200))}`)>>
 		<</if>>
-		<<if $rentThug and isBaileyLookingForPlayer()>>
-			<<run _increaseAllure.push(`베일리의 부하들에게 쫓김${$rentThug.anger gte 1 ? " " + "+".repeat($rentThug.anger) : ""}`)>>
+		<<if $bailey.thugs and isBaileyLookingForPlayer()>>
+			<<run _increaseAllure.push(`베일리의 부하들에게 쫓김${$bailey.thugs.anger gte 1 ? " " + "+".repeat($bailey.thugs.anger) : ""}`)>>
 		<</if>>
 		<<if Weather.dayState is "night">>
 			<<run _increaseAllure.push("밤")>>
@@ -574,7 +574,7 @@
 <</widget>>
 
 <<widget "visual-settings">>
-	<<mirroricon>><<link "뒤로">><<replace #mirror>><<mirrorMenu>><</replace>><<numberify "#passages > .passage">><<unset $mirrorMenu>><</link>>
+	<<mirroricon>><<link "뒤로">><<replace #mirror>><<mirrorMenu _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><<unset $mirrorMenu>><</link>>
 <</widget>>
 
 <<widget "faceStyleOptions">>
@@ -617,7 +617,7 @@
 <</widget>>
 
 <<widget "mirrorSkin">>
-	<<mirroricon>><<link "뒤로">><<updatesidebarimg>><<replace #mirror>><<mirrorMenu>><</replace>><<numberify "#passages > .passage">><<unset $mirrorMenu>><</link>>
+	<<mirroricon>><<link "뒤로">><<updatesidebarimg>><<replace #mirror>><<mirrorMenu _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><<unset $mirrorMenu>><</link>>
 	<br><br>
 
 	<div class="settingsGrid">
@@ -1107,7 +1107,7 @@
 	<<if isPossibleLoveInterest("Black Wolf")>>
 		<<set _bodyWritingOptions["Love Interests"]["검은 늑대의 암캐"] to "black_wolfs_bitch">>
 		<<set _bodyWritingOptions["Love Interests"]["내 알파를 위해 전부"] to "all_for_my_alpha">>
-		<<if $wolfpackleader is 1>>
+		<<if $wolfPack.standing.pcLeadsPack>>
 			<<set _bodyWritingOptions["Love Interests"]["무리의 지도자"] to "leader_of_the_pack">>
 		<</if>>
 		<<set _bodyWritingOptions["Love Interests"]["늑대와 함께 달림"] to "runs_with_wolves">>
@@ -1269,6 +1269,105 @@
 	<</if>>
 <</widget>>
 
+<<widget "hairMirrorRefresh">>
+	<<updatesidebarimg>>
+	<<replace #hairDescription>><<hairDescription>><</replace>>
+	<<replace #hairgelLinks>><<hairgelLinks>><</replace>>
+<</widget>>
+
+<<widget "hairGridRefresh">>
+	<<if $("#hairContainerElements").length>>
+		<<replace "#hairContainerElements">><<mirrorhairdisplayElements>><</replace>>
+		<<replace "#hairContainerPages">><<mirrorhairControls>><</replace>>
+	<</if>>
+<</widget>>
+
+<<widget "hairAccessoryPickerRefresh">>
+	<<if $("#hairAccessoryColourPicker").length>>
+		<<replace "#hairAccessoryColourPicker">><<hairAccessoryColourPicker>><</replace>>
+	<</if>>
+<</widget>>
+
+<<widget "hairPositionLinks">>
+	<div class="no-numberify">
+		<<link "무작위 헤어스타일">>
+			<<set _hairType to getVisibleHairStyles(setup.hairstyles.sides).map(style => style.variable)>>
+			<<if _hairType.length gt 0>>
+				<<set $hairtype to _hairType[random(0,_hairType.length - 1)]>>
+			<</if>>
+			<<set _fringeType to getVisibleHairStyles(setup.hairstyles.fringe).map(style => style.variable)>>
+			<<if _fringeType.length gt 0>>
+				<<set $fringetype to _fringeType[random(0,_fringeType.length - 1)]>>
+			<</if>>
+			<<set $hairposition to ["front","back"][random(0,1)]>>
+			<<set $isHairRuffleProof to false>>
+			<<hairMirrorRefresh>>
+			<<hairGridRefresh>>
+		<</link>>
+		|
+		<<switch $hairposition>>
+			<<case "front">>
+				<<link "옆머리를 몸 뒤로 넘긴다">>
+					<<set $hairposition to "back">>
+					<<hairMirrorRefresh>>
+					<<hairGridRefresh>>
+				<</link>>
+			<<case "back">>
+				<<link "옆머리를 몸 앞으로 넘긴다">>
+					<<set $hairposition to "front">>
+					<<hairMirrorRefresh>>
+					<<hairGridRefresh>>
+				<</link>>
+			<<default>>
+				<<link "옆머리를 몸 앞으로 넘긴다">>
+					<<set $hairposition to "front">>
+					<<hairMirrorRefresh>>
+					<<hairGridRefresh>>
+				<</link>>
+		<</switch>>
+		|
+		<<switch $earsposition>>
+			<<case "front">>
+				<<link "옆머리를 귀 앞으로 내린다">>
+					<<set $earsposition to "back">>
+					<<hairMirrorRefresh>>
+					<<hairGridRefresh>>
+				<</link>>
+			<<case "back">>
+				<<link "옆머리를 귀 뒤로 넘긴다">>
+					<<set $earsposition to "front">>
+					<<hairMirrorRefresh>>
+					<<hairGridRefresh>>
+				<</link>>
+			<<default>>
+				<<link "옆머리를 귀 뒤로 넘긴다">>
+					<<set $earsposition to "front">>
+					<<hairMirrorRefresh>>
+					<<hairGridRefresh>>
+				<</link>>
+		<</switch>>
+		|
+		<<switch $browsposition>>
+			<<case "front">>
+				<<link "눈썹을 앞머리에 가려지게 한다">>
+					<<set $browsposition to "back">>
+					<<hairMirrorRefresh>>
+				<</link>>
+			<<case "back">>
+				<<link "눈썹을 앞머리 바깥으로 뺀다">>
+					<<set $browsposition to "front">>
+					<<hairMirrorRefresh>>
+				<</link>>
+			<<default>>
+				<<link "눈썹을 앞머리에 가려지게 한다">>
+					<<set $browsposition to "back">>
+					<<hairMirrorRefresh>>
+				<</link>>
+		<</switch>>
+		<br><br>
+	</div>
+<</widget>>
+
 <<widget "hairDescription">>
 
 <<set _hairTypeKr to setup.hairstyles.sides.find(s => s.variable is $hairtype)?.name || $hairtype>>
@@ -1285,7 +1384,7 @@
 			<span class="gold">귀 앞으로 내려와 있으며</span>,
 	<</if>>
 	현재 상태는
-	<<if $ruffledisable is "t">>
+	<<if $isHairRuffleProof>>
 		<mouse class = "gold tooltip-small" style="border-bottom-color:white">
 			흐트러지지 않게 고정되어 있습니다.
 			<span class="black">당신의 헤어스타일은 망가지지 않습니다. <br> <i class="red">새로운 헤어스타일을 선택하면 다시 머리가 헝클어질 수 있습니다. <<print ($hairgelBottles is 0 ? "헤어 젤은 상점에서 구할 수 있습니다." : "헤어 젤을 다시 발라야 합니다.")>></i></span>
@@ -1296,70 +1395,7 @@
 			<span class="black">특정 상황에서는 당신의 머리가 헝클어질 수 있습니다. <br> <i class="teal">헤어 젤을 바르면 머리가 흐트러지는 것을 방지할 수 있습니다.<<print ($hairgelBottles is 0 ? " 헤어 젤은 상점에서 구할 수 있습니다." : "")>></i> </span>
 		</mouse>
 	<</if>>
-		<div class="no-numberify">
-			<<link [[무작위 헤어스타일|$passage]]>>
-				<<set _hairType to Object.values(_hairTypeByName)>>
-				<<set $hairtype to _hairType[random(0,_hairType.length - 1)]>>
-				<<set _fringeType to Object.values(_fringeTypeByName)>>
-				<<set $fringetype to _fringeType[random(0,_fringeType.length - 1)]>>
-				<<set $hairposition to ["front","back"][random(0,1)]>>
-			<</link>>
-			|
-			<<switch $hairposition>>
-				<<case "front">>
-					<<link "옆머리를 몸 뒤로 넘긴다">>
-						<<run State.setVar("$hairposition", "back")>>
-						<<run Engine.show()>>
-					<</link>>
-				<<case "back">>
-					<<link "옆머리를 몸 앞으로 넘긴다">>
-						<<run State.setVar("$hairposition", "front")>>
-						<<run Engine.show()>>
-					<</link>>
-				<<default>>
-					<<link "옆머리를 몸 앞으로 넘긴다">>
-						<<run State.setVar("$hairposition", "front")>>
-						<<run Engine.show()>>
-					<</link>>
-			<</switch>>
-			|
-			<<switch $earsposition>>
-				<<case "front">>
-					<<link "옆머리를 귀 앞으로 내린다">>
-						<<run State.setVar("$earsposition", "back")>>
-						<<run Engine.show()>>
-					<</link>>
-				<<case "back">>
-					<<link "옆머리를 귀 뒤로 넘긴다">>
-						<<run State.setVar("$earsposition", "front")>>
-						<<run Engine.show()>>
-					<</link>>
-				<<default>>
-					<<link "옆머리를 귀 뒤로 넘긴다">>
-						<<run State.setVar("$earsposition", "front")>>
-						<<run Engine.show()>>
-					<</link>>
-			<</switch>>
-			|
-			<<switch $browsposition>>
-				<<case "front">>
-					<<link "눈썹을 앞머리에 가려지게 한다">>
-						<<run State.setVar("$browsposition", "back")>>
-						<<run Engine.show()>>
-					<</link>>
-				<<case "back">>
-					<<link "눈썹을 앞머리 바깥으로 뺀다">>
-						<<run State.setVar("$browsposition", "front")>>
-						<<run Engine.show()>>
-					<</link>>
-				<<default>>
-					<<link "눈썹을 앞머리에 가려지게 한다">>
-						<<run State.setVar("$browsposition", "back")>>
-						<<run Engine.show()>>
-					<</link>>
-			<</switch>>
-			<br><br>
-		</div>
+		<<hairPositionLinks>>
 	<<else>>
 		<<if $hairtype is "default">>
 			현재, 앞머리는 <span class="gold">_hairTypeKr</span> 스타일입니다. 옆머리는 <span class="gold">자연스럽게</span> 두었으며 몸 <<if $hairposition is "front">>앞으로<<else>>뒤로<</if>> 넘겨져 있습니다.
@@ -1376,7 +1412,7 @@
 				<span class="gold">귀 앞으로 내려와 있으며</span>,
 			<</if>>
 			현재 상태는
-			<<if $ruffledisable is "t">>
+			<<if $isHairRuffleProof>>
 				<mouse class = "gold tooltip-small" style="border-bottom-color:white">
 					흐트러지지 않게 고정되어 있습니다.
 					<span class="black">당신의 헤어스타일은 망가지지 않습니다. <br> <i class="red">새로운 헤어스타일을 선택하면 다시 머리가 헝클어질 수 있습니다. <<print ($hairgelBottles is 0 ? "헤어 젤은 상점에서 구할 수 있습니다." : "헤어 젤을 다시 발라야 합니다.")>></i></span>
@@ -1387,77 +1423,13 @@
 					<span class="black">특정 상황에서는 당신의 머리가 헝클어질 수 있습니다. <br> <i class="teal">헤어 젤을 바르면 머리가 흐트러지는 것을 방지할 수 있습니다.<<print ($hairgelBottles is 0 ? " 헤어 젤은 상점에서 구할 수 있습니다." : "")>></i> </span>
 				</mouse>
 			<</if>>
-		<div class="no-numberify">
-			<<link [[무작위 헤어스타일|$passage]]>>
-				<<set _hairType to Object.values(_hairTypeByName)>>
-				<<set $hairtype to _hairType[random(0,_hairType.length - 1)]>>
-				<<set _fringeType to Object.values(_fringeTypeByName)>>
-				<<set $fringetype to _fringeType[random(0,_fringeType.length - 1)]>>
-				<<set $hairposition to ["front","back"][random(0,1)]>>
-			<</link>>
-			|
-			<<switch $hairposition>>
-				<<case "front">>
-					<<link "옆머리를 몸 뒤로 넘긴다">>
-						<<run State.setVar("$hairposition", "back")>>
-						<<run Engine.show()>>
-					<</link>>
-				<<case "back">>
-					<<link "옆머리를 몸 앞으로 넘긴다">>
-						<<run State.setVar("$hairposition", "front")>>
-						<<run Engine.show()>>
-					<</link>>
-				<<default>>
-					<<link "옆머리를 몸 앞으로 넘긴다">>
-						<<run State.setVar("$hairposition", "front")>>
-						<<run Engine.show()>>
-					<</link>>
-			<</switch>>
-			|
-			<<switch $earsposition>>
-				<<case "front">>
-					<<link "옆머리를 귀 앞으로 내린다">>
-						<<run State.setVar("$earsposition", "back")>>
-						<<run Engine.show()>>
-					<</link>>
-				<<case "back">>
-					<<link "옆머리를 귀 뒤로 넘긴다">>
-						<<run State.setVar("$earsposition", "front")>>
-						<<run Engine.show()>>
-					<</link>>
-				<<default>>
-					<<link "옆머리를 귀 뒤로 넘긴다">>
-						<<run State.setVar("$earsposition", "front")>>
-						<<run Engine.show()>>
-					<</link>>
-			<</switch>>
-			|
-			<<switch $browsposition>>
-				<<case "front">>
-					<<link "눈썹을 앞머리에 가려지게 한다">>
-						<<run State.setVar("$browsposition", "back")>>
-						<<run Engine.show()>>
-					<</link>>
-				<<case "back">>
-					<<link "눈썹을 앞머리 바깥으로 뺀다">>
-						<<run State.setVar("$browsposition", "front")>>
-						<<run Engine.show()>>
-					<</link>>
-				<<default>>
-					<<link "눈썹을 앞머리에 가려지게 한다">>
-						<<run State.setVar("$browsposition", "back")>>
-						<<run Engine.show()>>
-					<</link>>
-			<</switch>>
-		<br><br>
-		</div>
+		<<hairPositionLinks>>
 	<</if>>
 <</widget>>
 
 <<widget "mirrorHair">>
 	<<set _wraithMirror to false>>
-	<<mirroricon>><<link "뒤로">><<updatesidebarimg>><<replace #mirror>><<mirrorMenu>><</replace>><<numberify "#passages > .passage">><<unset $mirrorMenu>><</link>>
-	<<shopClothingFilterSettingsDefault>> /* Due to reusing the traits filtering */
+	<<mirroricon>><<link "뒤로">><<updatesidebarimg>><<replace #mirror>><<mirrorMenu _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><<unset $mirrorMenu>><</link>>
 	<br><br>
 	<div id="hairDescription">
 	<<hairDescription>>
@@ -1469,43 +1441,34 @@
 
 	<br>
 
-	<<set _hairTypeByName to {}>>
 	<<run setup.hairstyles.sides.sort((a, b) => {
 		if (a.name === "natural") return -1;
 		if (b.name === "natural") return 1;
 		return a.name.localeCompare(b.name);
-	}).forEach(style => {
-		if (!V.shopClothingFilter.active || !V.shopClothingFilter.traits.length || style.type.find(type => V.shopClothingFilter.traits.includes(type))) {
-			T.hairTypeByName[style.name] = style.variable;
-		}
 	})>>
-	<<set _fringeTypeByName to {}>>
 	<<run setup.hairstyles.fringe.sort((a, b) => {
 		if (a.name === "natural") return -1;
 		if (b.name === "natural") return 1;
 		return a.name.localeCompare(b.name);
-	}).forEach(style => {
-		if (!V.shopClothingFilter.active || !V.shopClothingFilter.traits.length || style.type.find(type => V.shopClothingFilter.traits.includes(type))) {
-			T.fringeTypeByName[style.name] = style.variable;
-		}
 	})>>
 
 	<div id="hairContainer">
 		<div class="containerHeader" class="no-numberify">
 			<<mirrorhairdisplayLinks "hair">>
 		</div>
-		<<mirrorhairdisplay "$hairtype" "sides">>
+		<<mirrorhairdisplay "sides">>
 	</div>
+
 	<br><br>
 <</widget>>
 
 <<widget "hairgelLinks">>
 	<div class="no-numberify">
-	<<link [["마네킹 " + ($showMannequins ? "숨기기" : "보이기")|$passage]]>><<set $showMannequins to 1 - ($showMannequins or 0)>><</link>>
+	<span id="hairMannequinToggle"><<hairMannequinToggle>></span>
 	<mouse class="tooltip-small linkBlue">(?)<span>헤어스타일 미리보기 이미지를 비활성화합니다. <i class="red">마네킹을 활성화하면 일부 기기에서 성능 문제가 발생할 수 있습니다.</i></span></mouse>
 	<<if $hairgelBottles isnot undefined and $hairgelBottles gte 1>>
 		| <<hairdressericon "gel">>
-		<<if $ruffledisable is "f">>
+		<<if !$isHairRuffleProof>>
 			<<link "헤어젤 바르기">><<replace #hairDescription>><<hairgelApply>><</replace>><<replace #hairgelDesc>><<hairgelDesc>><</replace>><<replace#hairgelLinks>><<hairgelLinks>><</replace>><</link>>
 		|
 		<</if>>
@@ -1516,7 +1479,7 @@
 
 <<widget "hairgelApply">>
 	<<if !pcAreArmsBound("any")>>
-		<<set $ruffledisable to "t">>
+		<<set $isHairRuffleProof to true>>
 		<<set $hairgelBottles += -1>>
 	<</if>>
 	<<hairDescription>>
@@ -1535,87 +1498,53 @@
 <</widget>>
 
 <<widget "mirrorhairdisplay">>
-	<<if _hairCategory isnot _args[0]>>
-		<<set _perPage to $showMannequins ? 14 : 100>>
-		<<set _page to 1>>
-	<</if>>
-	<<set _hairCategory to _args[0]>>
-	<<mirrorhairOptions _args[1]>>
-
+	<<run setHairMirrorCategory(_args[0])>>
 	<div id="hairContainerElements">
-		<<mirrorhairdisplayElements _hairOptions>>
+		<<mirrorhairdisplayElements>>
 	</div>
 	<div id="hairContainerPages" class="no-numberify">
-		<<mirrorhairControls _args[1]>>
+		<<mirrorhairControls>>
 	</div>
+	<<if _args[0] is "sides">>
+		<div id="hairAccessoryColourPicker" class="no-numberify">
+			<<hairAccessoryColourPicker>>
+		</div>
+	<</if>>
 <</widget>>
 
 <<widget "mirrorhairControls">>
+	<<set _hairPage to getHairMirrorPageContents()>>
 	<<if $showMannequins>>
 		<div class="containerFooter">
 			<div class="tab">
-			<<if _page gt 1>>
+			<<if _hairPage.page gt 0>>
 				<<button '<span class="fa-icon fa-left"></span> 이전'>>
-					<<if _page gt 1>><<set _page-->><</if>>
-					<<mirrorhairOptions _args[0]>>
-					<<replace "#hairContainerElements">><<mirrorhairdisplayElements _hairOptions>><</replace>>
-					<<replace "#hairContainerPages">><<mirrorhairControls _args[0]>><</replace>>
+					<<run setHairMirrorPage(_hairPage.page - 1)>>
+					<<hairGridRefresh>>
 				<</button>>
 			<<else>>
 				<button class="link-internal macro-button no-numberify buttonDisabled" disabled>이전</button>
 			<</if>>
 			</div>
 			<div class="tab">
-			<<if _page lt _pageMax>>
+			<<if _hairPage.page lt _hairPage.pageCount - 1>>
 				<<button '다음 <span class="fa-icon fa-right"></span>'>>
-					<<if _page lt _pageMax>><<set _page++>><</if>>
-					<<mirrorhairOptions _args[0]>>
-					<<replace "#hairContainerElements">><<mirrorhairdisplayElements _hairOptions>><</replace>>
-					<<replace "#hairContainerPages">><<mirrorhairControls _args[0]>><</replace>>
+					<<run setHairMirrorPage(_hairPage.page + 1)>>
+					<<hairGridRefresh>>
 				<</button>>
 			<</if>>
 			</div>
 			<div class="tab">
 				<div class="buttonPage">
-					<<button '_page/_pageMax'>>
+					<<button `(_hairPage.page + 1) + "/" + _hairPage.pageCount`>>
 					<</button>>
 				</div>
 			</div>
 		</div>
 	<</if>>
-<</widget>>
-
-<<widget "mirrorhairTraits">>
-	<div id="hairContainerFilter">
-		<div class="tab">
-				<<button "<span class='fa-icon fa-check'></span> 적용">>
-					<<set $shopClothingFilter.active = true>>
-					<<run updateMoment()>>
-				<</button>>
-				<<button "<span class='fa-icon fa-reset'></span> 필터 초기화">>
-					<<shopClothingFilterReset>>
-					<<replace "#hairContainerTraits">><<mirrorHairTraitList>><</replace>>
-					<<run updateMoment()>>
-				<</button>>
-				<<button "<span class='fa-icon fa-selected'></span> 전체 선택/해제">>
-					<<run toggleAllHairTraitsFilter()>>
-				<</button>>
-		</div>
-	</div>
-<</widget>>
-
-<<widget "mirrorhairOptions">>
-	<<set _hairOptions to {}>>
-	<<run setup.hairstyles[_args[0]].forEach(style => {
-		if (!V.shopClothingFilter.active || !V.shopClothingFilter.traits.length || style.type.find(type => V.shopClothingFilter.traits.includes(type))) T.hairOptions[style.name] = style.variable;
-	})>>
-	<<set _pageMax to Math.ceil(Object.keys(_hairOptions).length / _perPage)>>
-
-	<<run Object.keys(_hairOptions).forEach((key, index) => {
-	if (!between(index, T.perPage * (T.page - 1), (T.perPage * T.page) - 1)) {
-			delete T.hairOptions[key];
-		}
-	})>>
+	<<if _hairPage.shown lt _hairPage.total>>
+		<span class="hairShownCount grey"><<print "헤어스타일 " + _hairPage.total + "개 중 " + _hairPage.shown + "개 표시 중">></span>
+	<</if>>
 <</widget>>
 
 <<widget "mirrorhairdisplayLinks">>
@@ -1626,7 +1555,7 @@
 					<div class="containerHeader" class="no-numberify">
 						<<mirrorhairdisplayLinks "hair">>
 					</div>
-					<<mirrorhairdisplay "$hairtype" "sides">>
+					<<mirrorhairdisplay "sides">>
 				<</replace>>
 			<</button>>
 		</span>
@@ -1638,7 +1567,7 @@
 					<div class="containerHeader" class="no-numberify">
 						<<mirrorhairdisplayLinks "fringe">>
 					</div>
-					<<mirrorhairdisplay "$fringetype" "fringe">>
+					<<mirrorhairdisplay "fringe">>
 				<</replace>>
 			<</button>>
 		</span>
@@ -1658,24 +1587,15 @@
 		</span>
 	</div>
 	<div class="tab">
-		<span @class="_args[0] is 'filter' ? 'tab-selected' : ''">
-			<<button "필터">>
-				<<replace "#hairContainer">>
-					<div class="containerHeader" class="no-numberify">
-						<<mirrorhairdisplayLinks "filter">>
-					</div>
-					<<mirrorhairdisplayFilter>>
-				<</replace>>
-			<</button>>
-		</span>
+		<<hairTraitsDropdown>>
 	</div>
 <</widget>>
 
 <<widget "mirrorhairdisplayElements">>
-	<div id="hairGridSides" class="no-numberify hairGrid">
-		<<for _label, _hairName range _args[0]>>
-			<<capture _hairCategory, _hairName>>
-				<div @id="'hairGrid-' + _hairCategory.replace('$','') + '-' + _hairName.replace(/ /g,'')" @class="'gridItem' + (_hairName is V[_hairCategory.replace('$','')] ? ' selectedHair' : '')" @onclick="`wikifier('mirrorhairdisplayClick', '${T.hairCategory.replace('$','')}', '${T.hairName.replace(/ /g,'_')}');`">
+	<div id="hairGrid" class="no-numberify hairGrid">
+		<<for _mirrorHairStyle range getHairMirrorPageContents().items>>
+			<<capture _mirrorHairStyle>>
+				<div @class="'gridItem' + (_mirrorHairStyle.variable is getWornHairStyle() ? ' selectedHair' : '')" @data-hair-style="_mirrorHairStyle.variable">
 					<<if $options.images is 1 and $showMannequins is 1>>
 						<<selectmodel "main">>
 						<<set _modeloptions.tanningEnabled to false>>
@@ -1696,37 +1616,140 @@
 						<<set _modeloptions.hair_sides_length to $hairlengthstage>>
 						<<set _modeloptions.hair_sides_position to $hairposition>>
 						<<set _modeloptions.hair_fringe_length to $fringelengthstage>>
-						<<if _hairCategory is "$hairtype">>
-							<<set _modeloptions.hair_sides_type to _hairName>>
+						<<if getHairMirrorView().category is "sides">>
+							<<set _modeloptions.hair_sides_type to _mirrorHairStyle.variable>>
 							<<set _modeloptions.hair_fringe_type to $fringetype>>
 						<<else>>
-							<<set _modeloptions.hair_fringe_type to _hairName>>
+							<<set _modeloptions.hair_fringe_type to _mirrorHairStyle.variable>>
 							<<set _modeloptions.hair_sides_type to $hairtype>>
+						<</if>>
+						<<if setup.hairAccessoryTypes[_modeloptions.hair_sides_type]>>
+							<<if $hairAccessoryColour is "custom">>
+								<<set _modeloptions.sides_accessory to { colour: "custom", colourCustom: V.hairAccessoryColourCustom, variable: _modeloptions.hair_sides_type }>>
+							<<else>>
+								<<set _modeloptions.sides_accessory to { colour: $hairAccessoryColour, variable: _modeloptions.hair_sides_type }>>
+							<</if>>
 						<</if>>
 						<<set _modeloptions.ears_position to $earsposition>>
 						<<rendermodel "hairstyleMannequin">>
 						<br>
 					<</if>>
-					<<print toTitleCase(_label)>>
+					<<print toTitleCase(_mirrorHairStyle.name)>>
 				</div>
 			<</capture>>
 		<</for>>
 	</div>
 <</widget>>
 
-<<widget "mirrorhairdisplayClick">>
-	<<if _args[0] and _args[1]>>
-		<<if Object.values(_hairOptions).includes(V[_args[0]])>>
-			<<set _id to "#hairGrid-" + _args[0] + "-" + V[_args[0]].replace(/ /g,"")>>
-			<<removeclass _id "selectedHair">>
-		<</if>>
-		<<set V[_args[0]] to _args[1].replace(/_/g," ")>>
-		<<set _id2 to "#hairGrid-" + _args[0] + "-" + _args[1].replace(/_/g,"")>>
-		<<set $ruffledisable to "f">>
-		<<addclass _id2 "selectedHair">>
-		<<updatesidebarimg>>
-		<<replace #hairDescription>><<hairDescription>><</replace>>
-		<<replace #hairgelLinks>><<hairgelLinks>><</replace>>
+<<widget "hairAccessoryPresetRow">>
+	<div class="custom-colour-presets no-numberify preset-colour-options hair-accessory">
+		<<hairAccessoryPresetRowInner>>
+	</div>
+<</widget>>
+
+<<widget "hairAccessoryPresetRowInner">>
+	<div id="hairAccessoryPresetRowContainer">
+		<div class="presets-dropdown">
+			<select id="hairAccessoryPresetSelect"></select>
+			<<run setTimeout(rebuildPresetOptions, 0)>>
+			<<set _delDisabled = V.customColors.presets[T.hairAccessoryPresetChoice] ? "" : "disabled">>
+			<div @class="'delete-preset div-link ' + _delDisabled">
+				<<if $options.images is 1>><img src="img/ui/delete.png"><<else>>Del<</if>>
+				<<link "">>
+					<<if T.hairAccessoryPresetChoice and $customColors.presets[T.hairAccessoryPresetChoice] and confirm('Delete preset "' + T.hairAccessoryPresetChoice + '"?')>>
+						<<run delete $customColors.presets[T.hairAccessoryPresetChoice]>>
+						<<set T.hairAccessoryPresetChoice to undefined>>
+						<<run rebuildPresetOptions()>>
+						<<run refreshHairAccessoryPresetRowState()>>
+					<</if>>
+				<</link>>
+			</div>
+		</div>
+		<div class="save-preset div-link">
+			<<if $options.images is 1>><img src="img/ui/save.png"><<else>>Save<</if>>
+			<<link "">>
+				<<set _newPreset to saveHairAccessoryColourPreset()>>
+				<<if _newPreset>>
+					<<set T.hairAccessoryPresetChoice to _newPreset>>
+					<<run rebuildPresetOptions()>>
+					<<run refreshHairAccessoryPresetRowState()>>
+				<</if>>
+			<</link>>
+		</div>
+		<div class="import-export-buttons">
+			<div class="colour-button div-link">
+				<div>
+					<img src="img/ui/import-preset-colour.png">
+					<span class="capitalize colour-name-span">import</span>
+					<<link "">>
+						<<run importHairAccessoryColourPreset()>>
+						<<run updateMoment()>>
+					<</link>>
+				</div>
+			</div>
+			<div class="colour-button div-link active">
+				<div class="bg-custom-export">
+					<img src="img/ui/export-preset-colour.png">
+					<span class="capitalize colour-name-span">export</span>
+					<<link "">>
+						<<run exportHairAccessoryColourPreset()>>
+					<</link>>
+				</div>
+			</div>
+		</div>
+		<div id="export-custom-colour-box"></div>
+	</div>
+<</widget>>
+
+<<widget "hairAccessoryColourPicker">>
+	<<if hasHairAccessory() and getHairMirrorView().category is "sides">>
+		<<set _highContrast = $shopDefaults.highContrastEnabled ? "colour-name-span-highcontrast" : "colour-name-span">>
+		<br>
+		<span class="gold bold">머리 장식 색상:</span>
+		<div class="colour-options-div hair-accessory">
+			<<for _colour range setup.hairAccessoryTypes[$hairtype].colours>>
+				<<capture _colour>>
+					<div @id="'hairAccessoryColour-' + _colour.replace(/ /g, '')" @class="'colour-button div-link ' + (_colour is V.hairAccessoryColour ? 'active' : '')">
+						<div @class="'bg-' + _colour.replace(/ /g, '-')">
+							<<if _colour is "custom">>
+								<<if $options.images is 1>>
+									<img src="img/ui/custom.png">
+								<</if>>
+							<</if>>
+							<span @class="'capitalize ' + _highContrast">
+								<<if _colour is "custom">>
+									사용자 지정
+								<<else>>
+									<<print setup.colourName(_colour)>>
+								<</if>>
+							</span>
+							<<link "">>
+								<<if setHairAccessoryColour(_colour)>>
+									<<if _colour is "custom">>
+										<<removeclass ".custom-colour.hair-accessory" "hidden">>
+										<<run setHairAccessoryColourPickerToCurrentCustomColour()>>
+									<<else>>
+										<<addclass ".custom-colour.hair-accessory" "hidden">>
+									<</if>>
+									<<run $('.colour-options-div.hair-accessory > .colour-button').removeClass('active').find('.bg-' + _colour.replace(/ /g, '-')).parent().addClass('active')>>
+									<<updatesidebarimg>>
+									<<run refreshHairGridAccessoryColour()>>
+								<</if>>
+							<</link>>
+						</div>
+					</div>
+				<</capture>>
+			<</for>>
+		</div>
+		<<set _hidden = V.hairAccessoryColour is "custom" ? "" : "hidden">>
+		<div @class="'pt-1-em pc-c fw-wrap custom-colour hair-accessory ' + _hidden">
+			<div class="custom-colour-sliders hair-accessory">
+				<<hairAccessoryCustomColourPicker>>
+			</div>
+			<<hairAccessoryPresetRow>>
+		</div>
+		<<run linkifyDivs('#hairAccessoryColourPicker')>>
+		<<run attachHairAccessoryPresetHooks()>>
 	<</if>>
 <</widget>>
 
@@ -1742,7 +1765,7 @@
 <<widget "mirrorHairSaveOptions">>
 		<<if !$savedHairStyles>>
 			<<set $savedHairStyles to {
-				기본값: { hairtype:$hairtype, fringetype:$fringetype, hairposition:$hairposition }
+				기본값: { hairtype:$hairtype, fringetype:$fringetype, hairposition:$hairposition, hairAccessoryColour:$hairAccessoryColour, hairAccessoryColourCustom:($hairAccessoryColour is "custom" ? V.hairAccessoryColourCustom : undefined) }
 			}>>
 		<</if>>
 		<div class="no-numberify saveHair">
@@ -1765,91 +1788,6 @@
 		</div>
 <</widget>>
 
-
-<<widget "mirrorhairdisplayFilter">>
-	<div id="hairContainerTraits" class="no-numberify">
-		<<mirrorHairTraitList>>
-	</div>
-	<div id="hairContainerFilter">
-		<<mirrorhairTraits>>
-	</div>
-<</widget>>
-
-<<widget "mirrorHairTraitList">>
-	<<set _shopLocation to "mirrorhair">>
-	<div class="hairGridTraits">
-		<div class="traitCategory">
-			<<set _textureTraits to ["curly", "sleek", "wavy", "textured"]>>
-			<span class="gold" style="padding-left:5px">질감:</span>
-				<<for _trait range _textureTraits.sort()>>
-					<<silently>><< _trait>><</silently>>
-					<<set _traitObj to setup.hairDetails[_trait]>>
-					<div class="filters-trait-row">
-						<label>
-							<<set _checked = $shopClothingFilter.traits.includes(_trait) ? 'checked="checked"' : ''>>
-							<<clothingtrait _trait 'display_normal'>>
-							<<print '<input type="checkbox" @id="_trait" @value="_trait" ' + _checked + ' onclick="window.shopClothingFilterToggleTrait(this.value)">'>>
-							<<if !_traitObj.desc>>
-								<<print _traitObj.name>>
-							<<else>>
-								<mouse class = "tooltip-small">
-									<<print _traitObj.name>>
-									<span class="black"><<print _traitObj.desc>></span>
-								</mouse>
-							<</if>>
-						</label>
-					</div>
-				<</for>>
-		</div>
-		<div class="traitCategory">
-			<span class="gold" style="padding-left:5px">스타일:</span>
-			<<set _styleTraits to ["braids", "buns", "pigtails", "ponytail"]>>
-				<<for _trait range _styleTraits.sort()>>
-					<<silently>><< _trait>><</silently>>
-					<<set _traitObj to setup.hairDetails[_trait]>>
-					<div class="filters-trait-row">
-						<label>
-							<<set _checked = $shopClothingFilter.traits.includes(_trait) ? 'checked="checked"' : ''>>
-							<<clothingtrait _trait 'display_normal'>>
-							<<print '<input type="checkbox" @id="_trait" @value="_trait" ' + _checked + ' onclick="window.shopClothingFilterToggleTrait(this.value)">'>>
-							<<if !_traitObj.desc>>
-								<<print _traitObj.name>>
-							<<else>>
-								<mouse class = "tooltip-small">
-									<<print _traitObj.name>>
-									<span class="black"><<print _traitObj.desc>></span>
-								</mouse>
-							<</if>>
-						</label>
-					</div>
-				<</for>>
-		</div>
-		<div class="traitCategory">
-			<span class="gold" style="padding-left:5px">기타</span>
-			<<set _otherTraits to ["loose","short"]>>
-				<<for _trait range _otherTraits.sort()>>
-					<<silently>><< _trait>><</silently>>
-					<<set _traitObj to setup.hairDetails[_trait]>>
-					<div class="filters-trait-row">
-						<label>
-							<<set _checked = $shopClothingFilter.traits.includes(_trait) ? 'checked="checked"' : ''>>
-							<<clothingtrait _trait 'display_normal'>>
-							<<print '<input type="checkbox" @id="_trait" @value="_trait" ' + _checked + ' onclick="window.shopClothingFilterToggleTrait(this.value)">'>>
-							<<if !_traitObj.desc>>
-								<<print _traitObj.name>>
-							<<else>>
-								<mouse class = "tooltip-small">
-									<<print _traitObj.name>>
-									<span class="black"><<print _traitObj.desc>></span>
-								</mouse>
-							<</if>>
-						</label>
-					</div>
-				<</for>>
-		</div>
-	</div>
-<</widget>>
-
 <<widget "mirrorHairSave">>
 	<div class="hairContainerSave">
 	<<if _savedHairStylesKeys.length gt 0>>
@@ -1858,13 +1796,27 @@
 			<<set $hairtype to $savedHairStyles[_selectedSavedHairStyle].hairtype>>
 			<<set $fringetype to $savedHairStyles[_selectedSavedHairStyle].fringetype>>
 			<<set $hairposition to $savedHairStyles[_selectedSavedHairStyle].hairposition>>
-			<<set $ruffledisable to "f">>
-			<<updatesidebarimg>>
+			<<set _savedAccessoryColour to $savedHairStyles[_selectedSavedHairStyle].hairAccessoryColour>>
+			<<if typeof _savedAccessoryColour is "string">>
+				<<if setHairAccessoryColour(_savedAccessoryColour)>>
+					<<if _savedAccessoryColour is "custom">>
+						<<set _savedAccessoryCustom to $savedHairStyles[_selectedSavedHairStyle].hairAccessoryColourCustom>>
+						<<if typeof _savedAccessoryCustom is "string">>
+							<<set V.hairAccessoryColourCustom to _savedAccessoryCustom>>
+						<</if>>
+					<</if>>
+				<</if>>
+			<</if>>
+			<<set $isHairRuffleProof to false>>
+			<<hairMirrorRefresh>>
+			<<run applyWornHairstyleAccessoryRefresh()>>
 		<</button>>
 		<<button '<span class="fa-icon fa-overwrite"></span> 덮어쓰기'>>
 			<<set $savedHairStyles[_selectedSavedHairStyle].hairtype to $hairtype>>
 			<<set $savedHairStyles[_selectedSavedHairStyle].fringetype to $fringetype>>
 			<<set $savedHairStyles[_selectedSavedHairStyle].hairposition to $hairposition>>
+			<<set $savedHairStyles[_selectedSavedHairStyle].hairAccessoryColour to $hairAccessoryColour>>
+			<<set $savedHairStyles[_selectedSavedHairStyle].hairAccessoryColourCustom to ($hairAccessoryColour is "custom" ? V.hairAccessoryColourCustom : undefined)>>
 			<<updatesidebarimg>>
 		<</button>>
 		<<button '<span class="fa-icon fa-delete"></span> 삭제'>>
@@ -1885,7 +1837,7 @@
 			<<else>>
 				<<replace "#textbox-error">><</replace>>
 				<<set _hairStyleName to _hairStyleName.replace(/[^a-zA-Z\u4e00-\u9fa5\u3131-\u318E\uAC00-\uD7A30-9_-]+/g,"").substring(0,30)>>
-				<<set $savedHairStyles[_hairStyleName] to { hairtype:$hairtype, fringetype:$fringetype, hairposition:$hairposition }>>
+				<<set $savedHairStyles[_hairStyleName] to { hairtype:$hairtype, fringetype:$fringetype, hairposition:$hairposition, hairAccessoryColour:$hairAccessoryColour, hairAccessoryColourCustom:($hairAccessoryColour is "custom" ? V.hairAccessoryColourCustom : undefined) }>>
 				<<replace #hairContainerHairstyle>><<mirrorHairSaveOptions>><</replace>>
 			<</if>>
 		<</button>>
@@ -1898,7 +1850,7 @@
 			<<else>>
 				<<replace "#textbox-error">><</replace>>
 				<<set _hairStyleName to _hairStyleName.replace(/[^a-zA-Z\u4e00-\u9fa5\u3131-\u318E\uAC00-\uD7A30-9_-]+/g,"").substring(0,30)>>
-				<<set $savedHairStyles[_hairStyleName] to { hairtype:$hairtype, fringetype:$fringetype, hairposition:$hairposition }>>
+				<<set $savedHairStyles[_hairStyleName] to { hairtype:$hairtype, fringetype:$fringetype, hairposition:$hairposition, hairAccessoryColour:$hairAccessoryColour, hairAccessoryColourCustom:($hairAccessoryColour is "custom" ? V.hairAccessoryColourCustom : undefined) }>>
 				<<replace #hairContainerHairstyle>><<mirrorHairSaveOptions>><</replace>>
 			<</if>>
 		<</button>>
@@ -1969,7 +1921,7 @@
 									<<wearProp _itemType>>
 								<</if>>
 								<<updatesidebarimg>>
-								<<mirrorDisplay>>
+								<<mirrorDisplay _args[1] _args[2]>>
 							<</replace>>
 						<</button>>
 					<</capture>>
@@ -1980,7 +1932,7 @@
 <</widget>>
 
 <<widget "mirrorMakeup">>
-	<<mirroricon>><<link "뒤로">><<replace #mirror>><<mirrorMenu>><</replace>><<numberify "#passages > .passage">><<unset $mirrorMenu>><</link>>
+	<<mirroricon>><<link "뒤로">><<replace #mirror>><<mirrorMenu _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><<unset $mirrorMenu>><</link>>
 	<br><br>
 	<div class="settingsGrid">
 		<div class="settingsHeader">메이크업</div>
@@ -2099,16 +2051,16 @@
 			<</if>>
 		</div>
 		<div class="settingsToggleItem">
-			<<mirrorMakeupPart "lipstick">>
+			<<mirrorMakeupPart "lipstick" _args[0] _args[1]>>
 		</div>
 		<div class="settingsToggleItem">
-			<<mirrorMakeupPart "eyeshadow">>
+			<<mirrorMakeupPart "eyeshadow" _args[0] _args[1]>>
 		</div>
 		<div class="settingsToggleItem">
-			<<mirrorMakeupPart "mascara">>
+			<<mirrorMakeupPart "mascara" _args[0] _args[1]>>
 		</div>
 		<div class="settingsToggleItem">
-			<<mirrorMakeupPart "blusher">>
+			<<mirrorMakeupPart "blusher" _args[0] _args[1]>>
 		</div>
 		<div class="settingsToggleItemWide">
 			<span class="gold bold">새 메이크업 프리셋</span>
@@ -2129,7 +2081,7 @@
 				}>>
 			<</link>>
 		</div>
-		<<if !$simpleMirror>>
+		<<if _args[1] isnot "public">>
 			<div class="settingsToggleItemWide">
 				<<cosmeticsicon "contacts">>
 				<<if $makeup.owned.eyelenses.length == 0 and $makeup.owned.custom_eyelenses.length == 0>>
@@ -2142,11 +2094,12 @@
 								<<set $makeup.eyelenses = { left: 0, right: 0 }>>
 									<<replace #mirror>>
 										<<updatesidebarimg>>
-										<<mirrorDisplay>>
+										<<mirrorDisplay _args[0] _args[1]>>
 									<</replace>>
 								<</link>>
 						</span>
 						<br>
+						<<set _lensName to colour => setup.colours.eyes_map[colour]?.name ?? colour>>
 						당신은
 						<<if $makeup.eyelenses.left is $makeup.eyelenses.right>>
 							<<set _leftLensName to setup.colours.eyes_map[$makeup.eyelenses.left]?.name || setup.colourName($makeup.eyelenses.left)>>
@@ -2196,7 +2149,7 @@
 										<</if>>
 										<<replace #mirror>>
 											<<updatesidebarimg>>
-											<<mirrorDisplay>>
+											<<mirrorDisplay _args[0] _args[1]>>
 										<</replace>>
 									<</button>>
 								<</capture>>
@@ -2228,7 +2181,7 @@
 										<</if>>
 										<<replace #mirror>>
 											<<updatesidebarimg>>
-											<<mirrorDisplay>>
+											<<mirrorDisplay _args[0] _args[1]>>
 										<</replace>>
 									<</button>>
 								<</capture>>
@@ -2269,12 +2222,8 @@
 		<<for _makeupName range _makeupNames>>
 			<<set _preset to _presetChosen[_makeupName]>>
 			<<if _makeupName is "eyelenses">>
-				<<if _preset.left is 0 and _preset.right is 0>>
-					<<set $makeup.eyelenses to { left:0, right:0 }>>
-				<<elseif $makeup.owned.eyelenses.includes(_preset.left) and $makeup.owned.eyelenses.includes(_preset.right)>>
-					<<set $makeup.eyelenses to _preset>>
-				<<elseif $makeup.owned.custom_eyelenses.includes(_preset.left) and $makeup.owned.custom_eyelenses.includes(_preset.right)>>
-					<<set $makeup.eyelenses to _preset>>
+				<<if [_preset.left, _preset.right].every(lens => [$makeup.owned.eyelenses, $makeup.owned.custom_eyelenses, 0, "None"].flat().includes(lens))>>
+					<<set $makeup.eyelenses to { left: _preset.left is "None" ? 0 : _preset.left, right: _preset.right is "None" ? 0 : _preset.right }>>
 				<</if>>
 			<<elseif _preset is 0 and _makeupName is "hairdye">>
 				/*Do Nothing*/
@@ -2303,10 +2252,11 @@
 			없음
 		<<else>>
 			<<if _args[0] is "eyelenses">>
+				<<set _lensName to colour => setup.colours.eyes_map[colour]?.name || setup.colourName(colour)>>
 				<<if _args[1].left == 0 && _args[1].right == 0>>
 					없음
 				<<elseif _args[1].left == _args[1].right>>
-					<span class="green"><<print setup.colourName(_args[1].left)>> (보유 중)</span>
+					<span class="green"><<print _lensName(_args[1].left)>> (보유 중)</span>
 				<<else>>
 					<<if _args[1].left == 0>>
 						<<set _args[1].left to "없음">>
@@ -2314,7 +2264,7 @@
 					<<if _args[1].right == 0>>
 						<<set _args[1].right to "없음">>
 					<</if>>
-					<span class="green"><<print setup.colourName(_args[1].left) + " (좌), " + setup.colourName(_args[1].right)+" (우)">></span>
+					<span class="green"><<print _lensName(_args[1].left) + " (좌), " + _lensName(_args[1].right) + " (우)">></span>
 				<</if>>
 			<<else>>
 				<<for $_i to 0; $_i lt $makeup.owned[_args[0]].length; $_i++>>
@@ -2345,7 +2295,7 @@
 <</widget>>
 
 <<widget "mirrorTransformation">>
-	<<mirroricon>><<link "뒤로">><<replace #mirror>><<mirrorMenu>><</replace>><<numberify "#passages > .passage">><<unset $mirrorMenu>><</link>>
+	<<mirroricon>><<link "뒤로">><<replace #mirror>><<mirrorMenu _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><<unset $mirrorMenu>><</link>>
 	<<set _angel to $transformationParts.angel>>
 	<<set _fallen to $transformationParts.fallenAngel>>
 	<<set _demon to $transformationParts.demon>>
@@ -2378,6 +2328,7 @@
 								<<option "기본" "default">>
 								<<option "천상" "celestial">>
 								<<option "전통" "traditional">>
+								<<option "금빛" "gold">>
 							<</listbox>>
 						</div>
 					<</if>>
@@ -2389,6 +2340,9 @@
 								<<option "기본" "default">>
 								<<option "케루브" "cherub">>
 								<<option "클래식" "classic">>
+								<<option "천상 대천사" "celestial-archangel">>
+								<<option "천상 케루브" "celestial-cherub">>
+								<<option "천상 세라프" "celestial-seraph">>
 							<</listbox>>
 						</div>
 					<</if>>
@@ -2404,6 +2358,7 @@
 									<<option "어두운 천상" "celestial-black">>
 									<<option "푸른 천상" "celestial-fallenplus">>
 									<<option "전통" "traditional">>
+									<<option "금빛" "gold">>
 								<</listbox>>
 							<<else>>
 								<<listbox "_fallen.halo" autoselect>>
@@ -2412,6 +2367,7 @@
 									<<option "천상" "celestial">>
 									<<option "어두운 천상" "celestial-black">>
 									<<option "전통" "traditional">>
+									<<option "금빛" "gold">>
 								<</listbox>>
 							<</if>>
 						</div>
@@ -2430,6 +2386,12 @@
 									<<option "깃털" "fallenplus">>
 									<<option "클래식 깃털" "classic-fallenplus">>
 									<<option "클래식" "classic">>
+									<<option "천상 대천사" "celestial-archangel">>
+									<<option "천상 케루브" "celestial-cherub">>
+									<<option "천상 세라프" "celestial-seraph">>
+									<<option "깃털 천상 대천사" "celestial-archangel-fallenplus">>
+									<<option "깃털 천상 케루브" "celestial-cherub-fallenplus">>
+									<<option "깃털 천상 세라프" "celestial-seraph-fallenplus">>
 								<</listbox>>
 							<<else>>
 								<<listbox "_fallen.wings" autoselect>>
@@ -2439,6 +2401,9 @@
 									<<option "케루브" "cherub">>
 									<<option "어두운 케루브" "cherub-black">>
 									<<option "클래식" "classic">>
+									<<option "천상 대천사" "celestial-archangel">>
+									<<option "천상 케루브" "celestial-cherub">>
+									<<option "천상 세라프" "celestial-seraph">>
 								<</listbox>>
 							<</if>>
 						</div>
@@ -2451,7 +2416,8 @@
 								<<option "숨김" "hidden">>
 								<<option "기본" "default">>
 								<<option "클래식" "classic">>
-								<<option "서큐버스" "succubus">>
+								<<option "서큐버스" "succubus">>~
+								<<option "대악마" "archdemon">>
 							<</listbox>>
 							<<gencolourselector "_demon.horns_colour">>
 						</div>
@@ -2464,6 +2430,7 @@
 								<<option "기본" "default">>
 								<<option "임프" "imp">>
 								<<option "서큐버스" "succubus">>
+								<<option "대악마" "archdemon">>
 							<</listbox>>
 							<<gencolourselector "_demon.wings_colour">>
 						</div>
@@ -2477,6 +2444,7 @@
 								<<option "임프" "imp">>
 								<<option "클래식" "classic">>
 								<<option "서큐버스" "succubus">>
+								<<option "대악마" "archdemon">>
 							<</listbox>>
 							<<gencolourselector "_demon.tail_colour">>
 						</div>
@@ -2927,4 +2895,390 @@
 			Wikifier.wikifyEval('<<updatesidebarimg true>>');
 		});
 	<</script>>
+<</widget>>
+
+<<widget "hairTraitsDropdown">>
+	<details class="clothingFilterDropdown hairTraitsDropdown no-numberify">
+		<summary>
+			필터
+			<mouse class="tooltip-small linkBlue" onclick="event.preventDefault()">(?)<span>같은 그룹 안에서 필터링하면 고른 항목 중 하나라도 해당하는 헤어가 표시됩니다. 여러 그룹에 걸쳐 필터링하면 모든 항목에 해당하는 헤어만 표시됩니다.</span></mouse>
+		</summary>
+		<div class="clothingFilterMenu">
+			<<for _traitGroup range hairTraitGroups>>
+				<div class="hairTraitGroupHeading">_traitGroup.heading</div>
+				<<for _trait range _traitGroup.traits>>
+					<<set _hairTraitTooltip to '<span class="black">' + setup.hairDetails[_trait].desc + '</span>'>>
+					<label>
+						<<print '<input type="checkbox" class="hairTraitOption" value="' + _trait + '"' + (getHairMirrorView().traitFilters.includes(_trait) ? ' checked' : '') + '>'>>
+						<span class="noDivider" @tooltip-title="_trait.toUpperFirst()" @tooltip="_hairTraitTooltip" tooltip-settings="{delay: 0}"><span class="tooltip-anchor"><<print _trait.toUpperFirst()>></span></span>
+					</label>
+				<</for>>
+			<</for>>
+		</div>
+	</details>
+<</widget>>
+
+<<widget "hairMannequinToggle">>
+	<<link `"마네킹 " + ($showMannequins ? "숨기기" : "보이기")`>>
+		<<set $showMannequins to 1 - ($showMannequins or 0)>>
+		<<replace "#hairMannequinToggle">><<hairMannequinToggle>><</replace>>
+		<<hairGridRefresh>>
+	<</link>>
+<</widget>>
+
+<<widget "mirrorDance">>
+	<<mirroricon>><<link "뒤로">><<unset $dance.editing>><<replace #mirror>><<mirrorMenu _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><<unset $mirrorMenu>><</link>>
+	<br><br>
+
+	<<danceUpdateTF>>
+	<<if $dance.editing isnot undefined>>
+		/* Swap / Select */
+		<div class="settingsGrid">
+			<div class="settingsHeader">
+				<<if $dance.editing gte 0>>
+					<<= $dance.editing + 1 >>번 슬롯의 춤 교체
+				<<else>>
+					춤 추가
+				<</if>>
+			</div>
+			<div class="settingsToggleItemWide">
+				<<link "취소한다">><<unset $dance.editing>><<replace #mirror>><<mirrorDance _args[0] _args[1]>><</replace>><</link>>
+				<<if $dance.editing gte 0 and $dance.selected.length gte 2>>
+					|
+					<<link "이 춤을 뺀다">><<run $dance.selected.splice($dance.editing, 1)>><<unset $dance.editing>><<replace #mirror>><<mirrorDance _args[0] _args[1]>><</replace>><</link>>
+				<</if>>
+			</div>
+		</div>
+		<hr>
+
+		<div class="settingsGrid">
+			<div class="settingsHeader">선택 가능한 춤</div>
+			<div class="settingsToggleItemWide">
+				<<for _key, _data range setup.dance.normal>>
+					<<set _isKnown to $dance.known.includes(_key)>>
+					<<set _isSelected to $dance.selected.includes(_key)>>
+					<<set _isCurrent to ($dance.editing gte 0 and $dance.selected[$dance.editing] is _key)>>
+
+					<<if !_isKnown>>
+						/* Unknown */
+						<span class="small-description">아직 모르는 춤:</span>
+						<<danceHint _key>>
+					<<elseif _isSelected and !_isCurrent>>
+						/* Already selected AND not being replaced */
+						<<danceIcon _key>><<print '<span class="' + _data.span + '">' + _data.name + '</span>'>>:
+						<<danceDescription _key _data.span>>
+					<<else>>
+						/* Known + (unselected OR the one currently being replaced) -> selectable */
+						<<danceIcon _key>>
+						<<capture _key>>
+							<span class="no-numberify">
+								<<link "선택한다">>
+									<<if $dance.editing gte 0>>
+										<<set $dance.selected[$dance.editing] to _key>>
+									<<else>>
+										<<run $dance.selected.push(_key)>>
+									<</if>>
+									<<unset $dance.editing>>
+									<<replace #mirror>><<mirrorDance _args[0] _args[1]>><</replace>>
+								<</link>>
+							</span>
+						<</capture>>
+						<<print '<span class="' + _data.span + '">' + _data.name + '</span>'>>:
+						<<danceDescription _key _data.span>>
+					<</if>>
+					<br><br>
+				<</for>>
+
+				/* Active transformation dances (always available, shown for reference) */
+				<<if $dance.transformation.length gt 0>>
+					<span class="gold bold">특수한 춤:</span>
+					<br><br>
+					<<for _key range $dance.transformation>>
+						<<set _data to setup.dance.special[_key]>>
+						<<tficon _data.tf>><<print '<span class="' + (_data.span || "") + '">' + _data.name + '</span>'>>:
+						<<danceDescription _key>>
+						<br><br>
+					<</for>>
+				<</if>>
+			</div>
+		</div>
+	<<else>>
+		/* Normal dances */
+		<div class="settingsGrid">
+			<div class="settingsHeader">선택한 춤</div>
+			<div class="settingsToggleItemWide">
+				춤은 최대 네 가지까지 선택할 수 있습니다.
+				<br><br>
+				<<for _i to 0; _i lt $dance.selected.length; _i++>>
+					<<set _key to $dance.selected[_i]>>
+					<<set _data to setup.dance.normal[_key]>>
+					<span class="gold bold">슬롯 <<= _i + 1 >>:</span>
+					<<print '<span class="' + _data.span + '">' + _data.name + '</span>'>>
+					<<capture _i>>
+						<<link "바꾼다">>
+							<<set $dance.editing to _i>>
+							<<replace #mirror>><<mirrorDance _args[0] _args[1]>><</replace>>
+						<</link>>
+					<</capture>>
+					<br>
+				<</for>>
+
+				<<if $dance.selected.length lt 4>>
+					<br>
+					<<link "춤을 추가한다">>
+						<<set $dance.editing to -1>> /* special value = append */
+						<<replace #mirror>><<mirrorDance _args[0] _args[1]>><</replace>>
+					<</link>>
+				<</if>>
+			</div>
+		</div>
+		<hr>
+
+		/* Transformation dances */
+		<<if $dance.transformation.length gt 0>>
+			<div class="settingsGrid">
+				<div class="settingsHeader">변신 춤</div>
+				<div class="settingsToggleItemWide">
+					이 춤들은 언제든 쓸 수 있습니다.
+					<br><br>
+					<<for _i to 0; _i lt $dance.transformation.length; _i++>>
+						<<set _key to $dance.transformation[_i]>>
+						<<set _data to setup.dance.special[_key]>>
+						<span class="gold bold">슬롯 <<= $dance.selected.length + _i + 1 >>:</span>
+						<<print '<span class="' + (_data.span || "") + '">' + _data.name + '</span>'>>
+						<br>
+					<</for>>
+
+					<<if $dance.transformation.length is 2>>
+						<br>
+						<span class="no-numberify">
+							<<link "순서를 뒤집는다">>
+								<<set $dance.transformation to [$dance.transformation[1], $dance.transformation[0]]>>
+								<<replace #mirror>><<mirrorDance _args[0] _args[1]>><</replace>>
+							<</link>>
+						</span>
+					<</if>>
+				</div>
+			</div>
+			<hr>
+		<</if>>
+
+		/* Presets */
+		<div class="settingsGrid">
+			<div class="settingsHeader">춤 프리셋</div>
+			<<for _p to 0; _p lt 4; _p++>>
+				<div class="settingsToggleItem">
+					<span class="gold bold">프리셋 <<= _p + 1 >>:</span>
+					<br>
+					<<if !$dance.presets[_p] or $dance.presets[_p].length is 0>>
+						<em>비어 있음</em>
+					<<else>>
+						<<for _k range $dance.presets[_p]>>
+							<<= setup.dance.normal[_k].name >><<= _k isnot $dance.presets[_p].last() ? ", " : "">>
+						<</for>>
+					<</if>>
+					<br>
+					<<capture _p>>
+						<span class="no-numberify">
+							<<link "현재 구성을 저장한다">>
+								<<set $dance.presets[_p] to clone($dance.selected)>>
+								<<replace #mirror>><<mirrorDance _args[0] _args[1]>><</replace>>
+							<</link>>
+						</span>
+						|
+						<<if $dance.presets[_p] and $dance.presets[_p].length gt 0>>
+							<span class="no-numberify">
+								<<link "불러온다">>
+									<<set $dance.selected to clone($dance.presets[_p])>>
+									<<replace #mirror>><<mirrorDance _args[0] _args[1]>><</replace>>
+								<</link>>
+							</span>
+							|
+							<span class="no-numberify">
+								<<link "비운다">>
+									<<set $dance.presets[_p] to []>>
+									<<replace #mirror>><<mirrorDance _args[0] _args[1]>><</replace>>
+								<</link>>
+							</span>
+						<</if>>
+					<</capture>>
+				</div>
+			<</for>>
+		</div>
+	<</if>>
+<</widget>>
+
+
+<<widget "danceHint">>
+	<<if _args[0] and setup.dance.normal[_args[0]] and setup.dance.normal[_args[0]].hint>>
+		<span class="small-description"><i><<= setup.dance.normal[_args[0]].hint >></i></span>
+	<</if>>
+<</widget>>
+
+
+<<widget "danceDescription">>
+	<<if _args[1] is "" or _args[1]>>
+		<<danceType _args[1]>>
+		<br>
+	<</if>>
+
+	<<if _args[0]>>
+		<<set _key to _args[0]>>
+		<<if setup.dance.normal[_key]>>
+			/* Normal dance */
+			<<= setup.dance.normal[_key].details>>
+		<<elseif setup.dance.special[_key]>>
+			/* Special / transformation dance */
+			<<set _data to setup.dance.special[_key]>>
+			<span class="grey"><<= _data.desc>></span>
+			<br>
+			<<= _data.details >>
+		<</if>>
+	<</if>>
+<</widget>>
+
+
+<<widget "danceType">>
+	<<if _args[0] is "" or _args[0]>>
+		<<switch _args[0]>>
+			<<case "">>
+				<span class="grey">믿음직한 춤.</span>
+			<<case "sub">>
+				<span class="grey">마무리용 춤.</span>
+			<<case "brat">>
+				<span class="grey">상황에 맞춰 쓰는 춤.</span>
+			<<case "meek">>
+				<span class="grey">시작용 춤.</span>
+		<</switch>>
+	<</if>>
+<</widget>>
+
+<<widget "mirrorLocket">>
+	<<mirroricon>><<link "뒤로">><<neckon>><<unset _prop>><<updatesidebarimg>><<replace #mirror>><<mirrorMenu _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><<unset $mirrorMenu>><</link>>
+	<br><br>
+	<<neckstrip>><<set _colour to $carried.neck.colour>>
+	<<wearProp "love locket" _colour>>
+	<<updatesidebarimg>>
+	당신은 목에 걸린 로켓을 연다.
+	<br><br>
+	<<switch $carried.neck.photo>>
+		<<case "Robin">>
+			<<set _locket_text to "로빈의 사진이 미소로 화답한다.">>
+		<<case "Whitney">>
+			<<set _locket_text to "휘트니의 사진이 씩 웃어 보인다.">>
+		<<case "Kylar">>
+			<<set _locket_text to "카일라의 사진이 마주 바라본다.">>
+		<<case "Eden">>
+			<<set _locket_text to "에덴의 엄한 표정이 당신을 맞이한다.">>
+		<<case "Avery">>
+			<<set _locket_text to "사진 속 에이버리는 고개를 살짝 든 채 옆을 바라보고 있다.">>
+		<<case "Alex">>
+			<<set _locket_text to "말에 탄 알렉스의 사진이 당신을 맞이한다.">>
+		<<case "Sydney">>
+			<<set _locket_text to "기도에 깊이 잠긴 시드니의 사진이 당신을 맞이한다.">>
+		<<case "Black Wolf">>
+			<<set _locket_text to "안에는 평화롭게 잠든 검은 늑대의 사진이 들어있다.">>
+		<<case "Great Hawk">>
+			<<set _locket_text to "안에는 조각상처럼 근엄한 모습의 거대 매 사진이 들어있다.">>
+		<<case "Gwylan">>
+			<<if $gwylan?.timer?.nobody gte Time.date.timeStamp>>
+				<<set _locket_text to "안의 사진은 일그러져 알아볼 수 없다.">>
+			<<elseif $hypnosis_traits.devotion gte 4>>
+				<<set _locket_text to "그윌란의 매혹적인 미소가 당신을 맞이한다. 사진은 거의 빛나는 것처럼 보인다.">>
+			<<else>>
+				<<set _locket_text to "그윌란의 밝은 미소가 당신을 맞이한다. <<nnpc_his 'Gwylan'>> 얼굴의 나머지 부분은 흐릿하지만.">>
+			<</if>>
+		<<default>>
+			<<set _locket_text to "비어 있지만, 사진 한 장을 넣을 공간이 있다.">><<set _noLocketPhoto to true>>
+	<</switch>>
+
+	<<if $options.images>>
+		<div class="img-txt">
+			<<if $carried.neck.photo>>
+				<div id="locket">
+					<span>
+						<img class="icon infront" @src="'img/ui/locket-'+$carried.neck.colour.replace(' ', '-')+'-photo.png'" style="height:128px; width:128px">
+						<img class="icon" @src="'img/ui/locket/'+$carried.neck.photo?.replace(' ', '-').toLowerCase()+'.png'" onerror="this.onerror=null; this.src='img/ui/locket-empty.png';" style="height:128px; width:128px">
+					</span>
+				</div>
+			<<else>>
+				<div id="locket">
+					<span>
+						<img class="icon" @src="'img/ui/locket-'+$carried.neck.colour.replace(' ', '-')+'.png'" style="height:128px; width:128px">
+					</span>
+				</div>
+			<</if>>
+			<div id="locket-txt">
+				<<if !_noLocketPhoto and C.npc["Ivory Wraith"].love gte 10 and (["haunt", "despair"].includes($ivoryWraith.state) or C.npc["Ivory Wraith"].lust gt 10) and $hallucinations gte 1 and ((random(1, 100) is 1) or ($controlled is 0 and random(1, 100) lte 5))>>
+					<<fadeText "<span class='wraith'>창백한 형체의 <<wraithEyes>> 시선이 당신을 꿰뚫는다.</span>" "<<print _locket_text>>">>
+				<<else>>
+					<<print _locket_text>>
+				<</if>>
+				<br><br>
+			</div>
+		</div>
+	<<else>>
+		<<if !_noLocketPhoto and C.npc["Ivory Wraith"].love gte 10 and (["haunt", "despair"].includes($ivoryWraith.state) or C.npc["Ivory Wraith"].lust gt 10) and $hallucinations gte 1 and ((random(1, 100) is 1) or ($controlled is 0 and random(1, 100) lte 5))>>
+			<<fadeText "<span class='wraith'>창백한 형체의 <<wraithEyes>> 시선이 당신을 꿰뚫는다.</span>" "<<print _locket_text>>">>
+		<<else>>
+			<<print _locket_text>>
+		<</if>>
+		<br><br>
+	<</if>>
+
+	<<for _npc range setup.NPCNameList>>
+		<<capture _npc>>
+			<<if $carried.neck.photo != _npc and (isLoveInterest(_npc))>>
+				<span @class="'clothes-'+$carried.neck.colour.replace(' ', '-')"><<icon "locket.png">></span>
+				<<if $carried.neck.photo>>
+					<<link `(["Black Wolf", "Great Hawk"].includes(_npc) ? "그 " : "") + window.KR.gatPersonNameDictKR(_npc) + "의 사진으로 교체한다"`>><<set $carried.neck.photo to _npc>><<replace #mirror>><<mirrorLocketPhotoChanged _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><</link>>
+					<br>
+				<<else>>
+					<<link `(["Black Wolf", "Great Hawk"].includes(_npc) ? "그 " : "") + window.KR.gatPersonNameDictKR(_npc) + "의 사진을 넣는다"`>><<set $carried.neck.photo to _npc>><<replace #mirror>><<mirrorLocketPhotoChanged _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><</link>>
+					<br>
+				<</if>>
+			<</if>>
+		<</capture>>
+	<</for>>
+	<<if $carried.neck.photo>>
+		<span @class="'clothes-'+$carried.neck.colour.replace(' ', '-')"><<icon "locket.png">></span><<link "사진을 뺀다">><<set _removedPhoto to $carried.neck.photo>><<unset $carried.neck.photo>><<replace #mirror>><<mirrorLocketPhotoChanged _args[0] _args[1] _removedPhoto>><</replace>><<numberify "#passages > .passage">><</link>>
+		<br>
+	<</if>>
+	<br>
+<</widget>>
+
+<<widget "mirrorLocketPhotoChanged">>
+	<<switch $carried.neck.photo>>
+		<<case "Robin">>
+			당신은 행복하게 웃고 있는 로빈의 작은 사진을 넣는다.
+		<<case "Whitney">>
+			당신은 사악하게 웃고 있는 휘트니의 작은 사진을 넣는다.
+		<<case "Kylar">>
+			당신은 집착 어린 시선으로 바라보는 카일라의 작은 사진을 넣는다.
+		<<case "Eden">>
+			당신은 엄하게 찡그린 에덴의 작은 사진을 넣는다.
+		<<case "Avery">>
+			당신은 무심한 표정의 에이버리의 작은 사진을 넣는다.
+		<<case "Alex">>
+			당신은 말을 타고 있는 알렉스의 작은 사진을 넣는다.
+		<<case "Sydney">>
+			당신은 기도하듯 손을 모은 시드니의 작은 사진을 넣는다.
+		<<case "Black Wolf">>
+			당신은 평화롭게 잠든 검은 늑대의 작은 사진을 넣는다.
+		<<case "Great Hawk">>
+			당신은 조각상 같은 자세를 취하고 있는 거대 매의 작은 사진을 넣는다.
+		<<case "Gwylan">>
+			<<if $gwylan?.timer?.nobody gte Time.date.timeStamp>>
+				당신은 아무도 없는 작은 사진을 넣는다.
+			<<elseif $hypnosis_traits.devotion gte 4>>
+				당신은 <<nnpc_his "Gwylan">> 손에 벨트 달린 목걸이를 들고 유혹적으로 미소 짓는 그윌란의 작은 사진을 넣는다.
+			<<else>>
+				당신은 활기차게 손을 흔들며 미소 짓는 그윌란의 작은 사진을 넣는다.
+			<</if>>
+		<<default>>
+			<<if ["Black Wolf", "Great Hawk"].includes(_args[2])>>그 <</if>><<= window.KR.gatPersonNameDictKR(_args[2])>>의 작은 사진을 빼내자 로켓은 다시 비어 버린다.
+	<</switch>>
+	<br><br>
+
+	<<link "다음">><<endevent>><<neckon>><<replace #mirror>><<mirrorDisplay _args[0] _args[1]>><</replace>><<numberify "#passages > .passage">><</link>>
 <</widget>>

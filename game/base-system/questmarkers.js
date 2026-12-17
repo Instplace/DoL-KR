@@ -75,11 +75,11 @@ const events = [
 	{
 		name: "하퍼 진료",
 		condition() {
-			return (V.harper_appointments.enabled || V.schoolPsych === 1) && Time.weekDay === 6 && V.daily.harperVisit !== 1;
+			return V.harper.appointments.status !== undefined && Time.weekDay === 6 && V.daily.harper.pcVisitedOffice !== true;
 		},
 		priority: 2,
-		text: "오늘 병원에서 하퍼 의사<<print $harper_appointments.enabled ? '와 진료 예약이 잡혀 있습니다' : '의 진료 예약을 잡을 수 있을지도 모릅니다'>>.",
-		failuretext: "하퍼 의사의 진료 <<print $harper_appointments.enabled ? '예약' : '예약 기회'>>【을를】 놓쳤습니다.",
+		text: "오늘 병원에서 하퍼 의사<<print $harper.appointments.status is 'weekly' ? '와 진료 예약이 잡혀 있습니다' : '의 진료 예약을 잡을 수 있을지도 모릅니다'>>.",
+		failuretext: "하퍼 의사의 진료 <<print $harper.appointments.status is 'weekly' ? '예약' : '예약 기회'>>【을를】 놓쳤습니다.",
 	},
 	{
 		name: "창관 쇼",
@@ -110,7 +110,7 @@ const events = [
 	{
 		name: "렌의 강탈",
 		condition() {
-			return V.wrenHeist === true && V.wrenHeistDance.attended !== true;
+			return V.wren.heist.tonight !== undefined && V.wren.heist.tonight.pcArrived !== true;
 		},
 		starthour: 19,
 		endhour: 20,
@@ -130,7 +130,7 @@ const events = [
 	{
 		name: "레미의 공격",
 		condition() {
-			return V.farm_stage >= 7 && V.farm_attack_timer === 0;
+			return V.alexFarm.stage >= 7 && V.alexFarm.assault.daysUntilNext === 0;
 		},
 		starthour: 21,
 		endhour: 24,
@@ -253,6 +253,7 @@ Macro.add("questmarker", {
 		// pick a random event from highest priority ones
 		const pick = importants.filter(ev => ev.priority === topprio).random();
 		const div = document.createElement("div");
+		if (V.options.highlightReminders) div.classList.add("gold");
 		div.append(Wikifier.wikifyEval(pick.text));
 		this.output.append(div);
 		br();
