@@ -69,7 +69,7 @@ jobs:
       - name: HTML 컴파일
         run: |
           chmod +x compile.sh devTools/tweego/tweego_linux64
-          FORCE_VERSION="$VERSION" ./compile.sh
+          FORCE_VERSION="$VERSION" ./compile.sh --skip-package-update-check
           test -s "Degrees of Lewdity $VERSION.html"
 
       - name: PC용 zip
@@ -114,7 +114,7 @@ jobs:
         run: |
           sed -i 's/enableLinkNumberify: true/enableLinkNumberify: false/' game/01-config/sugarcubeConfig.js
           grep -q 'enableLinkNumberify: false' game/01-config/sugarcubeConfig.js
-          FORCE_VERSION="$VERSION" ./compile.sh
+          FORCE_VERSION="$VERSION" ./compile.sh --skip-package-update-check
           test -s "Degrees of Lewdity.html"
 
       - name: 앱 이름과 패키지
