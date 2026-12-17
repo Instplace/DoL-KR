@@ -2175,7 +2175,7 @@ setup.feats = {
 		hint: "힌트: 시간과 노력.",
 	},
 	Quietus: {
-		title: "Quietus",
+		title: "콰이어터스",
 		desc: "빚이 청산되는 순간을 목격했습니다.",
 		difficulty: 3,
 		series: "",

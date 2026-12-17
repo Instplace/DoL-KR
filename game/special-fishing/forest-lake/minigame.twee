@@ -78,7 +78,7 @@
 
 	<<if V.debug>>
 		<br><br>
-		Debug
+		디버그
 		<br>
 		<<link [[줄 끊김|Fishing Forest Lake Snapped]]>><</link>>
 		<br>

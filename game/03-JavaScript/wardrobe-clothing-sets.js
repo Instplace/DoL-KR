@@ -22,7 +22,7 @@ window.getClothingSetIndexesInWardrobe = getClothingSetIndexesInWardrobe;
  * @returns {string}
  */
 function sanitiseClothingSetName(name) {
-	return name.replace(/[^a-zA-Z一-龥 0-9.!()]+/g, "").slice(0, 30);
+	return name.replace(/[^a-zA-Z一-龥가-힣ㄱ-ㅎㅏ-ㅣ 0-9.!()]+/g, "").slice(0, 30);
 }
 window.sanitiseClothingSetName = sanitiseClothingSetName;
 

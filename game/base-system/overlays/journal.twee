@@ -5,7 +5,7 @@
 	<<print getFormattedDate(Time.date) + "입니다.">>
 	<ul class="journal">
 	<<if $quietusRunning>>
-		<li>It is <<print Time.season>>.</li>
+		<li>지금은 <<print ({spring: "봄", summer: "여름", autumn: "가을", winter: "겨울"})[Time.season] || Time.season>>입니다.</li>
 		<li><<schoolterm>></li>
 	<<elseif Time.days lt 0>>
 		<<if Time.days lt -365>>
@@ -88,7 +88,7 @@
 	<</if>>
 	<<if $quietusRunning>>
 		<hr>
-		<h1 class="header gold bold">Time-Sensitive</h1>
+		<h1 class="header gold bold">중요 알림</h1>
 		<ul class="journal">
 			<<quietusJournal>>
 		</ul>
@@ -1455,8 +1455,7 @@
 				박물관에 <span class="gold"><<= $_antiquesFound>></span>점의 골동품과 <span class="gold"><<= $_paintingsFound>></span>점의 그림이 있습니다.
 				박물관에 줄 <span class="green">모든</span> 아이템을 찾았습니다.
 			<<else>>
-				박물관에 기증할 골동품 <span class="gold"><<= $_antiquesFound>></span>점<<if $museum_paintings_intro>>【와과】 그림 <span class="gold"><<= $_paintingsFound>></span>점<</if>>을 찾았습니다.
-				<<if Memories.Winter.has("askedPcToFindPaintings")>>and <span class="gold"><<= $_paintingsFound>></span> <<pluralise $_paintingsFound "painting">><</if>>
+				박물관에 기증할 골동품 <span class="gold"><<= $_antiquesFound>></span>점<<if Memories.Winter.has("askedPcToFindPaintings")>>【와과】 그림 <span class="gold"><<= $_paintingsFound>></span>점<</if>>을 찾았습니다.
 				<<set _antiquesMissing to $museumAntiques.maxCount - $_antiquesFound>>
 				<<set _paintingsMissing to Object.values($museumAntiques.paintings).length - $_paintingsFound>>
 				<<if $_antiquesFound is $museumAntiques.maxCount>>
@@ -1465,8 +1464,7 @@
 					그림은 <span class="green">모두</span> 찾았지만,
 						<span class="gold"><<= _antiquesMissing>></span>개의 골동품을 발견하지 못했습니다.
 				<<else>>
-					골동품 <span class="gold"><<= _antiquesMissing>></span>점<<if $museum_paintings_intro>>【와과】 그림 <span class="gold"><<= _paintingsMissing>></span>점<</if>>을 찾지 못했습니다.
-					<span class="gold"><<= _antiquesMissing>></span> <<pluralise _antiquesMissing "antique">><<if Memories.Winter.has("askedPcToFindPaintings")>> and <span class="gold"><<= _paintingsMissing>></span> <<pluralise _paintingsMissing "painting">><</if>>.
+					골동품 <span class="gold"><<= _antiquesMissing>></span>점<<if Memories.Winter.has("askedPcToFindPaintings")>>【와과】 그림 <span class="gold"><<= _paintingsMissing>></span>점<</if>>을 찾지 못했습니다.
 				<</if>>
 			<</if>>
 			<br><br>

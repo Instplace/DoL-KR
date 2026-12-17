@@ -698,14 +698,13 @@
 				<</if>>
 			<<case "remy">>
 				<<if $outside is 1>>
-					A
 					<<if victimsAlwaysMonsterForType("cow") or monsterCanAppearForType("cow")>>
 						<<set $monster to 1>>
-						<<if $settings.maleVictimChance lt random(1, 100)>>cowgirl<<else>>bullboy<</if>>
+						<<if $settings.maleVictimChance lt random(1, 100)>>카우걸<<else>>불보이<</if>>
 					<<else>>
-						cow
+						소
 					<</if>>
-					당신의 허벅지를 찌르며 음매 하고 운다. 아래를 내려다보니 맑은 액체가 다리에 흐르고 있고 이내 하복부에 짧은 통증이 번진다. 산기가 다가오고 있다.
+					한 마리가 당신의 허벅지를 찌르며 음매 하고 운다. 아래를 내려다보니 맑은 액체가 다리에 흐르고 있고 이내 하복부에 짧은 통증이 번진다. 산기가 다가오고 있다.
 					<br><br>
 
 					숨을 헐떡이며 당신은 천천히 주저앉는다. 더 많은 <<livestock_cows>>【이가】 소란에 호기심을 느끼고 몰려든다.
@@ -1992,7 +1991,6 @@
 				<<default>><<set $_text_output += " " + $_genders.h>>
 			<</switch>>
 			<<if $_genders.h gt 1>><<set $_text_output += " 명의 당신과 같은 성기를 가진 아이들">><<else>><<set $_text_output += " 명의 당신과 같은 성기를 가진 아이">><</if>>
-			<<set $_text_output += " with genitals like your own">>
 		<</if>>
 		<<set $_text_output += "이다.">>
 	<</if>>

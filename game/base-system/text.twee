@@ -2347,34 +2347,34 @@
 		<<if $player.penisExist>>
 			<<if _args[0] isnot 1 and _args[0] isnot 2>>
 				<<if $worn.genitals.name is "chastity parasite">>
-					<<set _text_output += "sealed ">>
+					<<set _text_output += "봉인된 ">>
 				<<elseif playerChastity("cage")>>
-					<<set _text_output += "caged ">>
+					<<set _text_output += "구속된 ">>
 				<</if>>
 			<</if>>
 			<<if $player.virginity.penile is true and _args[0] isnot 2>>
-				<<set _text_output += "virgin ">>
+				<<set _text_output += "순결한 ">>
 			<</if>>
 			<<if $player.sex is "f" and $parasite.clit.name is "parasite" and _args[0] isnot 2>>
-				<<set _text_output += "parasitic ">>
+				<<set _text_output += "기생하는 ">>
 			<</if>>
 			/* _args[0] is a flag to prevent .pluck() from altering state random when calling from overlays */
 			<<set _text_output += penisNames().pluck(_args[0])>>
 		<</if>>
 		<<if $player.vaginaExist>>
 			<<if $player.penisExist>>
-				<<set _text_output += " and ">>
+				<<set _text_output += "【와과】 ">>
 			<</if>>
 			<<if _args[0] isnot 2>>
 				<<if $vaginaWetness gte 75 and $settings.pubicHairEnabled and $pblevel gte 8>>
-					<<set _text_output += $player.penisExist ? "visibly aroused, bushy " : "visibly aroused and bushy ">>
+					<<set _text_output += $player.penisExist ? "눈에 띄게 흥분하고 덥수룩한 " : "눈에 띄게 흥분한 덥수룩한 ">>
 				<<elseif $vaginaWetness gte 75>>
-					<<set _text_output += "visibly aroused ">>
+					<<set _text_output += "눈에 띄게 흥분한 ">>
 				<<elseif $settings.pubicHairEnabled and $pblevel gte 8>>
-					<<set _text_output += "bushy ">>
+					<<set _text_output += "덥수룩한 ">>
 				<</if>>
 			<</if>>
-			<<set _text_output += "vulva">>
+			<<set _text_output += "음부">>
 		<</if>>
 	<</if>>
 <</silently>><<print _text_output>><</widget>>
@@ -2907,11 +2907,8 @@
 <</silently>>_text_output<</widget>>
 
 <<widget "boundBodyParts">><<silently>>
-	<<set _boundparts to (pcAreArmsBound("any") ? "팔" : "")>>
-	<<set _boundparts += ($feetuse is "bound" ? (_boundparts isnot "" ? "과 다리" : "다리") : "")>>
-	<<set _boundParts to (pcAreArmsBound("any") ? "arm" : "")>>
-	<<set _boundParts += (pcAreArmsBound("both") ? "s" : "")>>
-	<<set _boundParts += ($feetuse is "bound" ? (_boundParts isnot "" ? " and legs" : "legs") : "")>>
+	<<set _boundParts to (pcAreArmsBound("any") ? "팔" : "")>>
+	<<set _boundParts += ($feetuse is "bound" ? (_boundParts isnot "" ? "과 다리" : "다리") : "")>>
 	<<set _text_output to _boundParts>>
 <</silently>>_text_output<</widget>>
 

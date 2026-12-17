@@ -68,7 +68,9 @@ function isInClothingSet(name, clothingSetIndex) {
 function isClothingEntryMatch(entry, filters) {
 	if (filters.search) {
 		const searchText = filters.search.toLowerCase();
-		if (![entry.name, ...entry.patterns].some(name => name.toLowerCase().includes(searchText))) return false;
+		// 한국어판: 화면에 보이는 한국어 이름으로도 찾는다.
+		const shown = name => (window.KR && typeof window.KR.lookup === "function" && window.KR.lookup(name)) || "";
+		if (![entry.name, ...entry.patterns].some(name => name.toLowerCase().includes(searchText) || shown(name).toLowerCase().includes(searchText))) return false;
 	}
 	if (filters.colours.length && !entry.colours.some(colour => filters.colours.includes(colour))) return false;
 	if (filters.traits.length) {

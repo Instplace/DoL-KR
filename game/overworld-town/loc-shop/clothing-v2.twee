@@ -434,7 +434,6 @@
 		<<else>>
 			<<integrity $clothes_choice_integrity>>
 		<</if>> 내구성에 <<reveal $clothes_choice_reveal>> 디자인이며, 가격은 <<printmoney `getClothingCost(_temp_choice,$clothingShopSlot)`>>입니다.
-		<<print _temp_choice.description>> Costs <<printmoney `getClothingCost(_temp_choice,$shopItemSlot)`>>.
 		<br>
 		<<set _truewarmth = getTrueWarmth(_temp_choice)>>
 		<<print setup.WeatherDescriptions.clothingWarmth(_truewarmth)>>

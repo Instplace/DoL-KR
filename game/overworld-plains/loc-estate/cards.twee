@@ -2457,11 +2457,11 @@
 
 :: Estate Cards Oral Penis Cumslut
 <<effects>><<set $outside to 0>>
-<<set _penisdesc to $NPCList[($estate.cards.oral - 1)].penisdesc>>
+<<set _penisdesc to window.KR.getPenisDescKr($NPCList[($estate.cards.oral - 1)].penisdesc)>>
 <<if $NPCList[($estate.cards.oral - 1)].penissize lte 1>>
 	당신은 <<persons>> _penisdesc【을를】 <<oraltext>> 빤다.
 	<<if $player.virginity.oral is true>>
-		<<set _target to $NPCList[($estate.cards.oral - 1)].fullDescription>>
+		<<set _target to window.KR.getDescriptionKr($NPCList[($estate.cards.oral - 1)].fullDescription)>>
 		<<takeVirginity _target "oral">>
 		<span class="red">이상한 맛이 난다.</span>
 	<</if>>
@@ -2481,7 +2481,7 @@
 		<<case 2>>
 			당신은 _penisdesc【을를】 입으로 삼킨다. 그것이 단단해지는 동안 <<oraltext>> 목구멍 깊숙이 넣는다.
 			<<if $player.virginity.oral is true>>
-				<<set _target to $NPCList[($estate.cards.oral - 1)].fullDescription>>
+				<<set _target to window.KR.getDescriptionKr($NPCList[($estate.cards.oral - 1)].fullDescription)>>
 				<<takeVirginity _target "oral">>
 				<span class="red">이상한 맛이 난다.</span>
 			<</if>>
@@ -2510,7 +2510,7 @@
 		<<case 3>>
 			두 번째 건달, <<person>>【은는】 이미 발기한 채 준비를 마쳤다. 당신이 <<him>>【을를】 마주하자마자 기다리고 있었다. 그들이 카드 게임을 시작하는 동안, 당신은 입으로 _penisdesc【을를】 <<oraltext>> 애무한다.
 			<<if $player.virginity.oral is true>>
-				<<set _target to $NPCList[($estate.cards.oral - 1)].fullDescription>>
+				<<set _target to window.KR.getDescriptionKr($NPCList[($estate.cards.oral - 1)].fullDescription)>>
 				<<takeVirginity _target "oral">>
 				<span class="red">이상한 맛이 난다.</span>
 			<</if>>
@@ -2545,7 +2545,7 @@
 		<<case 4>>
 			당신은 <<persons>> _penisdesc【을를】 빨기 시작한다.
 			<<if $player.virginity.oral is true>>
-				<<set _target to $NPCList[($estate.cards.oral - 1)].fullDescription>>
+				<<set _target to window.KR.getDescriptionKr($NPCList[($estate.cards.oral - 1)].fullDescription)>>
 				<<takeVirginity _target "oral">>
 				<span class="red">이상한 맛이 난다.</span>
 			<</if>>
@@ -2580,7 +2580,7 @@
 		<<case 6>>
 			당신은 <<persons>> _penisdesc【을를】 빤다.
 			<<if $player.virginity.oral is true>>
-				<<set _target to $NPCList[($estate.cards.oral - 1)].fullDescription>>
+				<<set _target to window.KR.getDescriptionKr($NPCList[($estate.cards.oral - 1)].fullDescription)>>
 				<<takeVirginity _target "oral">>
 				<span class="red">이상한 맛이 난다.</span>
 			<</if>>

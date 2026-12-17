@@ -564,7 +564,7 @@
 <<set $nextPassageCheck to "Starfish Street">>
 <span class="nextLink"><<link [[걷는다|Starfish Street]]>><</link>></span>
 <br>
-<<link [[Try to stay still|Beach]]>><</link>>
+<<link [[가만히 있으려 애쓴다|Beach]]>><</link>>
 <br>
 
 :: Wraith Resisted

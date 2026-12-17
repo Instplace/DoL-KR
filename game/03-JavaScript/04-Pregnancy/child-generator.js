@@ -301,7 +301,7 @@ window.generateChildren = generateChildren;
  */
 function generateBabyName(name, gender, childId) {
 	if (!!name && name !== "Unnamed") {
-		const allowedName = name.replace(/[^a-zA-ZÀ-ÿ\u4e00-\u9fa5 ]+/g, "").substring(0, 30);
+		const allowedName = name.replace(/[^a-zA-ZÀ-ÿ\u4e00-\u9fa5\uac00-\ud7a3\u3131-\u318e ]+/g, "").substring(0, 30);
 		if (allowedName.trim()) return allowedName;
 	}
 	const usedNames = new Set();

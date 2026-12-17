@@ -9708,7 +9708,7 @@
 	<<set _exposing to "노출">>
 
 	<<if $flaunt_type is "skirt">>
-		<<set _flaunt to "치마를 들어 올려">>
+		<<set _flaunt to "치마를 들어 올리">>
 
 		<<if $flaunt_part is "genitals">>
 			<<fameexhibitionism 50>> <<if !$earSlime.forcedExposure>><<exhibitionismMessage 5>><</if>><<arousal 300>>
@@ -9728,6 +9728,7 @@
 			<</if>>
 			<<set _flaunt += " $worn.lower.name">>
 		<</if>>
+		<<set _flaunt += "【을를】 내리">>
 		<<if $flaunt_part is "bottom">>
 			<<fameexhibitionism 30>> <<if !$earSlime.forcedExposure>><<exhibitionismMessage 5>><</if>><<arousal 300>>
 		<<elseif $flaunt_part is "chastity">>
@@ -9736,16 +9737,17 @@
 			<<fameexhibitionism 5>> <<if !$earSlime.forcedExposure>><<exhibitionismMessage 2>><</if>><<arousal 50>>
 		<</if>>
 	<<elseif $flaunt_type is "top">>
-		<<set _flaunt to "pull aside your">>
+		<<set _flaunt to "">>
 		<<if $worn.over_upper.name isnot "naked">>
-			<<set _flaunt += " $worn.over_upper.name">>
+			<<set _flaunt += "$worn.over_upper.name">>
 		<</if>>
 		<<if $worn.upper.name isnot "naked">>
 			<<if $worn.over_upper.name isnot "naked">>
-				<<set _flaunt += "【와과】">>
+				<<set _flaunt += "【와과】 ">>
 			<</if>>
-			<<set _flaunt += " $worn.upper.name">>
+			<<set _flaunt += "$worn.upper.name">>
 		<</if>>
+		<<set _flaunt += "【을를】 옆으로 젖히">>
 		<<set _exposing to "플래시">>
 
 		<<if $flaunt_part is "breasts">>
@@ -9767,19 +9769,19 @@
 	<</silently>>
 
 	<<if $phase is 1>>
-		당신은 _flaunt하며, 그들에게 당신의 _revealed_thing【을를】 잠깐 보여준다.
+		당신은 _flaunt며, 그들에게 당신의 _revealed_thing【을를】 잠깐 보여준다.
 	<<elseif $phase is 2>>
-		당신은 _flaunt하며, <<person1>><<person>>【와과】 길거리의 다른 모든 사람들에게 당신의 _revealed_thing【을를】 슬쩍 보여준다.
+		당신은 _flaunt며, <<person1>><<person>>【와과】 길거리의 다른 모든 사람들에게 당신의 _revealed_thing【을를】 슬쩍 보여준다.
 	<<elseif $phase is 3>>
-		당신은 미소 지으며 대답한다. "네, 저 맞아요... 보세요!" 당신은 _flaunt하며, <<him>>에게 당신의 _revealed_thing【을를】 제대로 보여준다.
+		당신은 미소 지으며 대답한다. "네, 저 맞아요... 보세요!" 당신은 _flaunt며, <<him>>에게 당신의 _revealed_thing【을를】 제대로 보여준다.
 	<<elseif $phase is 4>>
-		당신은 미소 지으며, 무리가 있는 방향으로 잠깐 _flaunt하며, 당신의 _revealed_thing【을를】 _exposing한다.
+		당신은 미소 지으며, 무리가 있는 방향으로 잠깐 _flaunt며, 당신의 _revealed_thing【을를】 _exposing한다.
 	<<elseif $phase is 5>>
-		당신은 <<person>>에게 미소 지으며 <<fameSalute>>하고, _flaunt <<person1>><<person>>【와과】 길거리의 다른 모든 사람들에게 당신의 _revealed_thing【을를】 한가득 보여준다.
+		당신은 <<person>>에게 미소 지으며 <<fameSalute>>하고, _flaunt며 <<person1>><<person>>【와과】 길거리의 다른 모든 사람들에게 당신의 _revealed_thing【을를】 한가득 보여준다.
 	<<elseif $phase is 6>>
-		당신은 돌아서서 씩 웃으며 _flaunt하고, 두 사람과 그들 뒤에 있는 다른 사람들에게 당신의 _revealed_thing【을를】 제대로 보여준다.
+		당신은 돌아서서 씩 웃으며 _flaunt고, 두 사람과 그들 뒤에 있는 다른 사람들에게 당신의 _revealed_thing【을를】 제대로 보여준다.
 	<<else>>
-		당신은 잠깐 _flaunt하며, 당신의 _revealed_thing【을를】 _exposing한다.
+		당신은 잠깐 _flaunt며, 당신의 _revealed_thing【을를】 _exposing한다.
 	<</if>>
 	<<garousal>>
 <</if>>

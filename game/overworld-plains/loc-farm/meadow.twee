@@ -1179,7 +1179,7 @@
 			<<if $monster is 1>> 
 				"내가 도와줬으니까, 이번엔 네가 날 도와야지!"
 			<<else>> 
-				<<bHe>> yips happily.
+				<<bHe>>【은는】 신나게 캥캥 짖는다.
 			<</if>> 
 		<<else>>
 			당신은 <<beasttype>>【이가】 위에 올라타 있는 것을 느끼며 깨어난다.
@@ -1188,7 +1188,7 @@
 			<<if $monster is 1>> 
 				"몸이 추워 보이길래!"
 			<<else>> 
-				<<bHe>> yips proudly.
+				<<bHe>>【은는】 뿌듯한 듯 캥캥 짖는다.
 			<</if>> 
 		<</if>>
 		<br><br>

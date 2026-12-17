@@ -1028,7 +1028,7 @@ function specialClothesUnlockText(toUnlock, group) {
 						output += '<span class="gold">숲속 상점에 </span><span class="brown">깃털 장신구</span><span class="gold">가 해금되었습니다!</span><br><br>';
 						break;
 					case "cabaret":
-						output += '<span class="purple">Cabaret costumes</span> <span class="gold">are now available at the forest shop!</span><br><br>';
+						output += '<span class="gold">숲속 상점에 </span><span class="purple">카바레 의상</span><span class="gold">이 해금되었습니다!</span><br><br>';
 						break;
 					default:
 						output +=

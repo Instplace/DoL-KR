@@ -560,6 +560,7 @@
 				<<if _liq is "goo">>
 					<<set _liq to "slime">>
 				<</if>>
+				<<set _liqKr to window.KR.getFluidKr(_liq is "slime" ? "goo" : _liq)>>
 				당신은 몸단장을 한다,
 				<<switch _part>>
 					<<case "leftarm">>

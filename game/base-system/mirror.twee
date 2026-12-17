@@ -1654,7 +1654,7 @@
 			<<run setTimeout(rebuildPresetOptions, 0)>>
 			<<set _delDisabled = V.customColors.presets[T.hairAccessoryPresetChoice] ? "" : "disabled">>
 			<div @class="'delete-preset div-link ' + _delDisabled">
-				<<if $options.images is 1>><img src="img/ui/delete.png"><<else>>Del<</if>>
+				<<if $options.images is 1>><img src="img/ui/delete.png"><<else>>삭제<</if>>
 				<<link "">>
 					<<if T.hairAccessoryPresetChoice and $customColors.presets[T.hairAccessoryPresetChoice] and confirm('Delete preset "' + T.hairAccessoryPresetChoice + '"?')>>
 						<<run delete $customColors.presets[T.hairAccessoryPresetChoice]>>
@@ -1666,7 +1666,7 @@
 			</div>
 		</div>
 		<div class="save-preset div-link">
-			<<if $options.images is 1>><img src="img/ui/save.png"><<else>>Save<</if>>
+			<<if $options.images is 1>><img src="img/ui/save.png"><<else>>저장<</if>>
 			<<link "">>
 				<<set _newPreset to saveHairAccessoryColourPreset()>>
 				<<if _newPreset>>
@@ -1680,7 +1680,7 @@
 			<div class="colour-button div-link">
 				<div>
 					<img src="img/ui/import-preset-colour.png">
-					<span class="capitalize colour-name-span">import</span>
+					<span class="capitalize colour-name-span">가져오기</span>
 					<<link "">>
 						<<run importHairAccessoryColourPreset()>>
 						<<run updateMoment()>>
@@ -1690,7 +1690,7 @@
 			<div class="colour-button div-link active">
 				<div class="bg-custom-export">
 					<img src="img/ui/export-preset-colour.png">
-					<span class="capitalize colour-name-span">export</span>
+					<span class="capitalize colour-name-span">내보내기</span>
 					<<link "">>
 						<<run exportHairAccessoryColourPreset()>>
 					<</link>>
@@ -2910,7 +2910,7 @@
 					<<set _hairTraitTooltip to '<span class="black">' + setup.hairDetails[_trait].desc + '</span>'>>
 					<label>
 						<<print '<input type="checkbox" class="hairTraitOption" value="' + _trait + '"' + (getHairMirrorView().traitFilters.includes(_trait) ? ' checked' : '') + '>'>>
-						<span class="noDivider" @tooltip-title="_trait.toUpperFirst()" @tooltip="_hairTraitTooltip" tooltip-settings="{delay: 0}"><span class="tooltip-anchor"><<print _trait.toUpperFirst()>></span></span>
+						<span class="noDivider" @tooltip-title="setup.hairDetails[_trait].name" @tooltip="_hairTraitTooltip" tooltip-settings="{delay: 0}"><span class="tooltip-anchor"><<print setup.hairDetails[_trait].name>></span></span>
 					</label>
 				<</for>>
 			<</for>>

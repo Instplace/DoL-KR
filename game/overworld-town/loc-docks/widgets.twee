@@ -202,7 +202,7 @@
 		<<if $docks.status gte 20>>
 			<<gcool>>
 		<<else>>
-			<span class="green">+ Status?</span>
+			<span class="green">+ 지위?</span>
 		<</if>>
 		<br>
 		<<if Time.minute < 50>>

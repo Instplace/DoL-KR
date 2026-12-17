@@ -1541,10 +1541,10 @@
 			<<destinationeventend>>
 			<<endevent>><<if _args[0]>><<set $phase2 to 1>><</if>>
 		<<case "beach">>
-			<<link [[Next|Beach]]>><<endevent>><<set $eventskip to 1>><<if _args[0]>><<set $phase2 to 1>><</if>><</link>>
+			<<link [[다음|Beach]]>><<endevent>><<set $eventskip to 1>><<if _args[0]>><<set $phase2 to 1>><</if>><</link>>
 			<br>
 		<<case "pier">>
-			<<link [[Next|Sea Docks]]>><<endevent>><<set $eventskip to 1>><<if _args[0]>><<set $phase2 to 1>><</if>><</link>>
+			<<link [[다음|Sea Docks]]>><<endevent>><<set $eventskip to 1>><<if _args[0]>><<set $phase2 to 1>><</if>><</link>>
 			<br>
 		<<case "forest">>
 			<<link [[다음|Forest]]>><<endevent>><<set $eventskip to 1>><<if _args[0]>><<set $phase2 to 1>><</if>><</link>>

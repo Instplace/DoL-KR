@@ -300,7 +300,6 @@
 
 <<set $museumAntiques.paintings.paintingsnake to "museum">>
 
-<<link [[다음|Museum]]>><<unset $hcChallenge>><<set $daily.winterStoryTime to false>><<endevent>><</link>>
 <<link [[다음|Museum]]>><<unset $hcChallenge>><<set $daily.museum.toldPaintingStory to false>><<endevent>><</link>>
 
 /* Event start */

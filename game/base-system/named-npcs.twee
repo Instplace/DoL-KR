@@ -1815,7 +1815,7 @@ Zohar
 						당신에게 <span class="red">실망했다</span>.
 					<</if>>
 				<<elseif C.npc.Gwylan.dom gte 150>>
-					<span class="witch">loves you</span>.
+					당신을 <span class="witch">사랑한다</span>.
 				<<elseif C.npc.Gwylan.dom gte 140>>
 					당신 생각을 <span class="forest-green">멈추지 못한다</span>.
 				<<elseif C.npc.Gwylan.dom gte 110>>

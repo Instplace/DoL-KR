@@ -1420,7 +1420,7 @@
 	"진심이야? 뭐, 요즘 좀 꽉 찬 느낌이긴 해서, 안 될 건 없겠지." <<he>>【은는】 말한다.
 	<br><br>
 
-	<<He>>【은는】 바닥에 앉아 당신에게 더 가까이 오라고 손짓한다. 알렉스는 당신의 머리를 <<his>> 무릎에 뉘이고, 당신의 얼굴을 <<his>> <<print C.npc.Alex.breastsdesc>> 가까이로 가져간다. 당신은 재빨리 <<his>> 유두를 입에 물고 빨기 시작한다.<<ggarousal>><<arousal 600>>
+	<<He>>【은는】 바닥에 앉아 당신에게 더 가까이 오라고 손짓한다. 알렉스는 당신의 머리를 <<his>> 무릎에 뉘이고, 당신의 얼굴을 <<his>> <<print window.KR.getBreastSizeKr(C.npc.Alex.breastsdesc)>> 가까이로 가져간다. 당신은 재빨리 <<his>> 유두를 입에 물고 빨기 시작한다.<<ggarousal>><<arousal 600>>
 	<br><br>
 
 	<<He>>【은는】 <<his>> 손으로 당신의 머리카락을 쓰다듬고, 그 사이 <span class="lewd">달콤하고 크리미한 젖이 당신의 입안으로 흘러 들어온다.</span> 당신이 <<his>> 다른 쪽 가슴으로 옮겨가자 알렉스가 신음한다.<<gglust>><<npcincr Alex lust 5>>
@@ -1442,7 +1442,7 @@
 :: Alex Children Interactions Breastfeed 3
 <<effects>>
 
-몇 분 후, 젖이 더는 나오지 않자 당신은 <<his>> <<print C.npc.Alex.breastsdesc>>에서 입을 뗀다. 알렉스는 숨을 헐떡이고 있다.
+몇 분 후, 젖이 더는 나오지 않자 당신은 <<his>> <<print window.KR.getBreastSizeKr(C.npc.Alex.breastsdesc)>>에서 입을 뗀다. 알렉스는 숨을 헐떡이고 있다.
 <br><br>
 
 "이봐, '젖소 <<girl>>'【이】라는 말을 너무 진지하게 받아들이는 거 아니야?" <<he>>【은는】 웃는다. <<He>>【은는】 일어나 옷을 바로잡고 아기 방을 나선다.
