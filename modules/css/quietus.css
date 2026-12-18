@@ -24,7 +24,7 @@
 }
 
 .quietus-bcrush::before {
-	content: "Ophel";
+	content: "오펠";
 }
 
 .quietus-faded {
@@ -32,7 +32,7 @@
 }
 
 .quietus-faded-name::before {
-	content: "Motherfox";
+	content: "어미여우";
 }
 
 .quietus-name[data-word]::before {

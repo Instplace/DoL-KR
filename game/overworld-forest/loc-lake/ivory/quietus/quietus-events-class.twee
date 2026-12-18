@@ -1,137 +1,136 @@
-
 :: Quietus Maths River Intro
-You enter the maths classroom and take an empty seat as students file in.
+당신은 수학 교실에 들어가 학생들이 줄지어 들어오는 가운데 빈자리에 앉는다.
 <br><br>
 
-River teaches both maths and housekeeping. <<nnpc_His "River">> piercing blue eyes scrutinise every corner of the room. <<if C.npc.River.pronoun is "m">>Short brown hair frames <<nnpc_his "River">> sharp features<<else>>Long brown hair falls past <<nnpc_his "River">> shoulders<</if>> as <<nnpc_he "River">> arranges stacks of paper at the front desk.
+리버는 수학과 가사를 모두 가르친다. <<nnpc_His "River">> 날카로운 푸른 눈이 교실 구석구석을 훑는다. <<if C.npc.River.pronoun is "m">>짧은 갈색 머리가 <<nnpc_his "River">> 날카로운 이목구비를 감싸고 있다<<else>>긴 갈색 머리가 <<nnpc_his "River">> 어깨 너머로 드리워져 있다<</if>>. <<nnpc_he "River">>【은는】 앞쪽 책상 위에서 종이 뭉치를 정리하고 있다.
 <br><br>
 
-Few students dare misbehave under River's watch. Silence settles over the room before <<nnpc_he "River">> even speaks.
+리버의 눈앞에서 감히 소란을 피우는 학생은 거의 없다. <<nnpc_he "River">>【이가】 입을 열기도 전에 교실에 정적이 내려앉는다.
 <br><br>
 
-"Notebooks out," River says, picking up a piece of chalk. "We have practice problems to get through."
+"공책 꺼내." 리버가 분필을 집어 들며 말한다. "풀어야 할 연습 문제가 있다."
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Enter
-You enter the maths classroom and take a seat<<if $quietus.company.bailey>> next to <<theFlinty>><</if>> as students file in.<<if !$quietus.company.bailey>> <<TheFlinty>>'s seat is empty.<</if>>
+당신은 수학 교실에 들어가<<if $quietus.company.bailey>> <<theFlinty>> 옆에<</if>> 학생들이 줄지어 들어오는 가운데 자리에 앉는다.<<if !$quietus.company.bailey>> <<TheFlinty>>의 자리는 비어 있다.<</if>>
 <br><br>
 
 <<= either(
-	`River stands at the front desk, sorting through neat stacks of paper while <<nnpc_his "River">> sharp gaze sweeps the rows. Murmurs fade across the room before <<nnpc_he "River">> picks up a piece of chalk.
+	`리버는 앞쪽 책상에서 가지런한 종이 뭉치를 분류하고 있고, <<nnpc_his "River">> 날카로운 시선이 줄줄이 앉은 학생들을 훑는다. <<nnpc_he "River">>【이가】 분필을 집어 들자 교실 곳곳의 웅성거림이 잦아든다.
 	<br><br>
-	River turns to the blackboard and starts writing out the first problem.`,
-	`River is already at the blackboard, halfway through writing out the first problem. The room falls quiet without being told.`,
-	`River waits by the door until the last student is seated, then closes it. <<nnpc_He "River">> picks up a piece of chalk.`
+	리버가 칠판 쪽으로 돌아서서 첫 번째 문제를 적어 내려가기 시작한다.`,
+	`리버는 벌써 칠판 앞에서 첫 번째 문제를 반쯤 적어 놓았다. 아무도 시키지 않았는데 교실이 조용해진다.`,
+	`리버는 마지막 학생이 자리에 앉을 때까지 문가에서 기다렸다가 문을 닫는다. <<nnpc_He "River">>【은는】 분필을 집어 든다.`
 )>>
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Calculus Proof
-River draws a curve across the blackboard and marks two points along it. "Differentiation tells us how fast something changes," <<nnpc_he "River">> explains. "Copy the diagram."
+리버가 칠판에 곡선을 하나 긋고 그 위에 점 두 개를 찍는다. "미분은 어떤 것이 얼마나 빨리 변하는지를 알려준다." <<nnpc_he "River">>【이가】 설명한다. "도형 베껴라."
 <br><br>
 
-You sketch the diagram into your notebook, labelling each axis.
+당신은 공책에 도형을 옮겨 그리고 각 축에 이름을 붙인다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths River Tease
 <<generates1>>
 
-Setting the chalk on the ledge, River folds <<nnpc_his "River">> arms and scans the room. "Does anyone have questions?"
+리버가 분필을 받침대에 내려놓고 팔짱을 낀 채 교실을 둘러본다. "질문 있는 사람?"
 <br><br>
 
-A <<person1>><<person>> raises a hand from the back. "Yes, have you ever got laid with that attitude?"
+<<person1>><<person>>【이가】 뒷자리에서 손을 든다. "네, 선생님은 그런 성격으로 섹스는 해보신 적 있어요?"
 <br><br>
 
-Silence drops over the classroom. Colour floods River's neck and cheeks until <<nnpc_his "River">> face turns bright red.
+교실에 정적이 내려앉는다. 리버의 목과 뺨에 핏기가 몰리더니 얼굴이 새빨개진다.
 <br><br>
 
-"Detention," River snaps, pointing a finger towards the door. "The head's office. Now."
+"방과 후 벌이다." 리버가 문 쪽을 가리키며 쏘아붙인다. "교장실로 가. 지금 당장."
 <br><br>
 
-Muffled giggles break out across the rows while the <<person1>><<person>> gathers <<person1>><<his>> bag and strolls out into the corridor.
+줄줄이 앉은 학생들 사이에서 낮은 웃음소리가 터져 나오는 가운데, <<person1>><<person>>【은는】 <<person1>><<his>> 가방을 챙겨 느긋하게 복도로 걸어 나간다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Geometry Sketch
-Compasses click open across the classroom as River draws a diagram in crisp white lines. "Be precise," River warns, pacing past the desks. "Rough freehand sketches will not be accepted."
+교실 곳곳에서 컴퍼스 여닫는 소리가 딸깍거리는 가운데, 리버가 선명한 하얀 선으로 도형을 그린다. "정확하게 해라." 리버가 책상 사이를 오가며 경고한다. "대충 손으로 그린 스케치는 받지 않는다."
 <br><br>
 
-You steady your compass point on the paper and draw clean arcs across the page.<<if $quietus.company.bailey>> Beside you, <<theFlinty>> draws <<nnpc_his "Bailey">> own with precise movements.<</if>>
+당신은 컴퍼스 바늘을 종이에 단단히 고정하고 깔끔한 호를 그려 나간다.<<if $quietus.company.bailey>> 옆에서 <<theFlinty>>【은는】 정확한 손놀림으로 <<nnpc_his "Bailey">> 도형을 그린다.<</if>>
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Quadratic Formula
-Chalk taps against the blackboard as River writes out an equation. "Work through the steps and solve for x," <<nnpc_he "River">> says. "Copy the method into your notebooks before attempting the exercise."
+리버가 칠판에 분필을 톡톡 두드리며 방정식을 적는다. "단계를 차례로 밟아서 x를 구해라." <<nnpc_he "River">>【이가】 말한다. "문제를 풀기 전에 풀이법부터 공책에 베껴."
 <br><br>
 
-Scratching pens fill the quiet room as you work.
+조용한 교실에 펜 긁는 소리가 가득한 가운데 당신은 문제를 푼다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Worksheet Handout
-Walking down the aisles, River places a double-sided exercise sheet onto each desk.
+리버가 통로를 따라 걸으며 책상마다 양면 연습지를 한 장씩 내려놓는다.
 <br><br>
 
-"Complete sections A and B before the end of the lesson," <<nnpc_he "River">> instructs from the front of the room. "Show every line of work. Answers without method receive zero marks."
+"수업이 끝나기 전에 A와 B 영역을 끝내라." <<nnpc_he "River">>【이가】 교실 앞쪽에서 지시한다. "풀이 과정은 한 줄도 빼놓지 말고 써. 풀이 없는 답은 0점이다."
 <br><br>
 
-Rows of problems crowd the page. You keep your head down until the final line.
+종이에는 문제가 빽빽하게 들어차 있다. 당신은 마지막 줄까지 고개를 숙이고 있다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Bottom Pinch
 <<generates1>>
 
-While River writes out an equation on the board, fingers reach beneath your desk and pinch your bottom.<<pain 1>><<stress 6>><<gpain>><<gstress>>
+리버가 칠판에 방정식을 적는 사이, 책상 밑으로 손가락이 뻗어와 당신의 엉덩이를 꼬집는다.<<pain 1>><<stress 6>><<gpain>><<gstress>>
 <br><br>
 
-A <<person1>><<person>> stifles a snicker beside you, watching for your reaction.<<if $quietus.company.bailey>> <<TheFlinty>> doesn't seem to notice.<</if>>
+옆자리의 <<person1>><<person>>【이가】 킥킥거리는 웃음을 참으며 당신의 반응을 지켜본다.<<if $quietus.company.bailey>> <<TheFlinty>>【은는】 눈치채지 못한 듯하다.<</if>>
 <br><br>
 
-<<link [[Swat the hand away|Quietus Maths Pinch Swat]]>><</link>>
+<<link [[손을 쳐낸다|Quietus Maths Pinch Swat]]>><</link>>
 <br>
-<<link [[Endure it in silence|Quietus Maths Pinch Endure]]>><</link>>
+<<link [[말없이 참는다|Quietus Maths Pinch Endure]]>><</link>>
 <br>
 
 
 :: Quietus Maths Pinch Swat
 <<set _thermoDisable to true>><<effects>>
 
-You slap <<person1>><<his>> wrist under the table.<<control 10>><<gcontrol>>
+당신은 책상 밑에서 <<person1>><<his>> 손목을 찰싹 때린다.<<control 10>><<gcontrol>>
 <br><br>
 
-Wincing, the <<person1>><<person>> jerks <<person1>><<his>> hand back and stares straight ahead as River turns around.
+<<person1>><<person>>【은는】 움찔하며 손을 홱 거두고, 리버가 돌아서는 동안 정면만 바라본다.
 <br><br>
 
 <<if $quietus.company.bailey>>
-	<<TheFlinty>> looks up from <<nnpc_his "Bailey">> notebook. For a moment, you think you see a small smile on <<nnpc_his "Bailey">> face.
+	<<TheFlinty>>【이가】 <<nnpc_his "Bailey">> 공책에서 고개를 든다. 잠깐, <<nnpc_his "Bailey">> 얼굴에 옅은 미소가 스친 것 같다.
 	<br><br>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
@@ -139,154 +138,154 @@ Wincing, the <<person1>><<person>> jerks <<person1>><<his>> hand back and stares
 <<set _thermoDisable to true>><<effects>>
 
 <<if $quietus.company.bailey>>
-	You try to endure it. <<TheFlinty>> looks up before whacking the <<person1>><<person>> with <<nnpc_his "Bailey">> notebook, sneering. The <<person1>><<person>> looks away, rubbing <<his>> nose.<<stress -3>><<lstress>>
+	당신은 참아 보려 한다. <<TheFlinty>>【이가】 고개를 들더니 <<nnpc_his "Bailey">> 공책으로 <<person1>><<person>>【을를】 후려치며 비웃는다. <<person1>><<person>>【은는】 코를 문지르며 시선을 피한다.<<stress -3>><<lstress>>
 	<br><br>
 
-	River turns around. "Settle down!"
+	리버가 돌아선다. "조용히 해!"
 	<br><br>
 <<else>>
-	Biting your lip, you keep your posture stiff. The <<person1>><<person>> grows bored and pulls back with a quiet smirk.<<control -10>><<trauma 6>><<lcontrol>><<gtrauma>>
+	당신은 입술을 깨물고 몸을 뻣뻣하게 굳힌다. <<person1>><<person>>【은는】 흥미가 식었는지 조용히 비웃음을 흘리며 손을 거둔다.<<control -10>><<trauma 6>><<lcontrol>><<gtrauma>>
 	<br><br>
 <</if>>
-The rest of the lesson passes peacefully.
+남은 수업은 별 탈 없이 지나간다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Marked Homework
-River moves between the desks, returning marked assignments face-down.
+리버가 책상 사이를 오가며 채점한 과제를 뒤집어 놓은 채 돌려준다.
 <br><br>
 
-"Several of you made careless mistakes," River remarks, voice tinged with disapproval. "Review my red-ink notes and rewrite any incorrect answers."
+"몇 명은 부주의한 실수를 했더군." 리버가 못마땅한 기색을 담아 말한다. "내가 빨간 펜으로 적은 걸 살펴보고, 틀린 답은 다시 써 와라."
 <br><br>
 
-Your sheet lands on the desk with neat corrections down the margin.
+여백마다 깔끔한 정정이 적힌 당신의 과제지가 책상 위에 놓인다.
 <br><br>
 
 <<rng 3>>
 <<switch $rng>>
 	<<case 1>>
-		You feel like you could have done better.
+		조금 더 잘할 수 있었을 것 같다.
 		<br><br>
 	<<case 2>>
-		You feel good about the results.<<stress -3>><<lstress>>
+		결과가 만족스럽다.<<stress -3>><<lstress>>
 		<br><br>
 	<<case 3>>
-		Red ink covers your sheet, making your stomach turn.<<stress 3>><<gstress>>
+		과제지가 온통 빨간 잉크투성이라 속이 울렁거린다.<<stress 3>><<gstress>>
 		<br><br>
 <</switch>>
 
 <<if $quietus.company.bailey>>
-	You peek at <<theFlinty>>'s score. It looks like <<nnpc_he "Bailey">> got an <span class="teal">A</span>.
+	당신은 <<theFlinty>>의 점수를 슬쩍 훔쳐본다. <<nnpc_he "Bailey">>【은는】 <span class="teal">A</span>를 받은 모양이다.
 	<br><br>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Textbook Practice
-"Open your textbooks to page forty," River commands. "Work through the odd-numbered questions in silence."
+"교과서 사십 쪽을 펴라." 리버가 명령한다. "홀수 번호 문제를 조용히 풀어."
 <br><br>
 
-You spend the rest of the lesson working through the questions one by one.
+당신은 남은 수업 시간 동안 문제를 하나씩 풀어 나간다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Pop Quiz
-"Clear your desks of everything except a pen and a blank sheet of paper," River announces. "Ten questions. Begin."
+"책상 위는 펜과 빈 종이 한 장만 남기고 전부 치워라." 리버가 공표한다. "열 문제다. 시작."
 <br><br>
 
-Groans die in students' throats the instant River's gaze sweeps the room. You keep your head down and tackle each question in order.
+리버의 시선이 교실을 훑는 순간, 학생들의 신음이 목구멍에서 사그라든다. 당신은 고개를 숙이고 문제를 순서대로 푼다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Neighbour Check
 <<generates1>>
 
-"Swap notebooks with your neighbour," River instructs. "I'll read out the answers. Mark their work."
+"옆 사람과 공책을 바꿔라." 리버가 지시한다. "내가 정답을 불러 주겠다. 상대의 풀이를 채점해."
 <br><br>
 
-A <<person1>><<person>> slides <<person1>><<his>> notebook over to you while scanning yours.
+<<person1>><<person>>【이가】 당신의 공책을 훑어보며 <<person1>><<his>> 공책을 당신 쪽으로 밀어 준다.
 <br><br>
 
-You trade papers back once every line is ticked off.
+모든 줄에 채점 표시를 마치고 나서 당신은 공책을 서로 돌려준다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Pen Poke
 <<generates1>>
 
-While River explains a problem at the board, a sharp pen tip jabs into your shoulder blade from behind. Turning your head, you catch a <<person1>><<person>> stifling a laugh behind <<person1>><<his>> textbook.<<stress 3>><<gstress>>
+리버가 칠판 앞에서 문제 하나를 설명하는 동안, 뒤에서 뾰족한 펜 끝이 당신의 견갑골을 쿡 찌른다. 고개를 돌리자 <<person1>><<person>>【이가】 교과서 뒤에서 웃음을 참고 있다.<<stress 3>><<gstress>>
 <br><br>
 
 <<if $quietus.company.bailey>>
-	<<TheFlinty>> twists around in <<nnpc_his "Bailey">> seat, eyes narrowing at the <<person1>><<person>>.
+	<<TheFlinty>>【이가】 자리에서 몸을 틀어 <<person1>><<person>>【을를】 매섭게 노려본다.
 	<br><br>
 <</if>>
 
-"Sit upright," River calls out without looking away from the blackboard. "Eyes forward."
+"똑바로 앉아." 리버가 칠판에서 눈을 떼지 않은 채 소리친다. "시선은 앞으로."
 <br><br>
 
-You face the front again, shoulders tense.
+당신은 다시 앞을 보고 어깨를 굳힌다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Board Ask
-River sets the chalk down and scans the room.
+리버가 분필을 내려놓고 교실을 둘러본다.
 <br><br>
 
-"We need someone at the board to factorise this expression," <<nnpc_he "River">> says, tapping the blackboard. "Raise your hand if you can solve it."
+"이 식을 인수분해할 사람이 칠판 앞에 나와야 한다." <<nnpc_he "River">>【이가】 칠판을 톡톡 두드리며 말한다. "풀 수 있는 사람은 손 들어."
 <br><br>
 
-<<link [[Volunteer|Quietus Maths Board Volunteer]]>><</link>>
+<<link [[자원한다|Quietus Maths Board Volunteer]]>><</link>>
 <br>
-<<link [[Keep your head down|Quietus Maths Board Hide]]>><</link>>
+<<link [[고개를 숙인다|Quietus Maths Board Hide]]>><</link>>
 <br>
 
 
 :: Quietus Maths Board Volunteer
 <<set _thermoDisable to true>><<effects>>
 
-You raise your hand. River nods. "Alright, come forward."
+당신은 손을 든다. 리버가 고개를 끄덕인다. "좋아, 앞으로 나와."
 <br><br>
 
-Standing up, you walk to the front and take the chalk.
+당신은 일어나 앞으로 걸어가 분필을 쥔다.
 <br><br>
 
 <<rng 2>>
 <<switch $rng>>
 	<<case 1>>
-		Ignoring the stares at your back, you work through the steps and write them out in neat lines.
+		등에 꽂히는 시선을 무시하고, 당신은 단계를 차근차근 밟아 반듯한 줄로 적어 낸다.
 		<br><br>
 
-		River inspects your working with a brief nod. "Acceptable. Return to your seat."<<stress -3>><<lstress>>
+		리버가 당신의 풀이를 살피고 짧게 고개를 끄덕인다. "괜찮군. 자리로 돌아가."<<stress -3>><<lstress>>
 		<br><br>
 
-		<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+		<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 		<br>
 	<<case 2>>
-		You rush through the brackets, dropping a minus sign on the second line.
+		당신은 괄호를 서둘러 풀다가 둘째 줄에서 마이너스 부호를 빠뜨린다.
 		<br><br>
 
-		River clicks <<nnpc_his "River">> tongue. "One wrong sign ruins the entire factorisation. Sit down and copy the correction."<<stress 3>><<gstress>>
+		리버가 혀를 찬다. "부호 하나가 틀리면 인수분해 전체가 틀어진다. 앉아서 정정한 걸 베껴."<<stress 3>><<gstress>>
 		<br><br>
 
-		<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+		<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 		<br>
 <</switch>>
 
@@ -294,1080 +293,1080 @@ Standing up, you walk to the front and take the chalk.
 :: Quietus Maths Board Hide
 <<set _thermoDisable to true>><<effects>>
 
-You stare down at your desk, keeping your shoulders low.
+당신은 어깨를 낮춘 채 책상만 내려다본다.
 <br><br>
 
 <<if $quietus.company.bailey>>
-	River's gaze passes over you and lands on <<theFlinty>> instead. "Come up."
+	리버의 시선이 당신을 지나 <<theFlinty>>에게 멈춘다. "나와."
 	<br><br>
 
-	<<TheFlinty>> walks up to the board and works through the steps without pause. River gives a nod, announces it's correct, and sends <<nnpc_him "Bailey">> back to <<nnpc_his "Bailey">> seat.
+	<<TheFlinty>>【은는】 칠판 앞으로 걸어 나가 막힘없이 풀이를 이어 간다. 리버는 고개를 끄덕이며 정답이라고 알린 뒤 <<nnpc_him "Bailey">>【을를】 자리로 돌려보낸다.
 	<br><br>
 <<else>>
-	River's gaze passes over you and lands on another student instead. "You there. Come up."
+	리버의 시선이 당신을 지나 다른 학생에게 멈춘다. "거기 너. 나와."
 	<br><br>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Collect Work
-"Pass your work to the front," River instructs, stepping between the desks. "Make sure your name is at the top."
+"과제를 앞으로 넘겨라." 리버가 책상 사이를 오가며 지시한다. "맨 위에 이름을 적었는지 확인해."
 <br><br>
 
-Papers shuffle down each row. You add yours to the stack<<if $quietus.company.bailey>>, on top of <<theFlinty>>'s,<</if>> and watch River square the pile against the desk.
+종이들이 줄줄이 뒤로부터 앞으로 넘어간다. 당신은 <<if $quietus.company.bailey>><<theFlinty>>의 것 위에 <</if>>당신 것을 얹고, 리버가 책상에 대고 종이 뭉치를 톡톡 가지런히 맞추는 모습을 바라본다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Whisper Warning
 <<generates1>>
 
-Low whispers drift from the row behind you. A <<person1>><<person>> leans towards <<person1>><<his>> neighbour, trading murmurs behind a raised notebook.
+뒷줄에서 낮은 속삭임이 새어 나온다. <<person1>><<person>>【이가】 세워 든 공책 뒤에서 <<person1>><<his>> 짝에게 몸을 기울이고 소곤거리고 있다.
 <br><br>
 
-"Something to share?" River asks, turning from the board. The room goes still. "Then share it with all of us."
+"할 말이라도 있나?" 리버가 칠판에서 돌아서며 묻는다. 교실이 조용해진다. "그럼 우리 모두에게 말해 봐."
 <br><br>
 
-The <<person1>><<person>> shakes <<person1>><<his>> head, cheeks colouring, and stares down at the desk.
+<<person1>><<person>>【은는】 뺨을 붉히며 고개를 젓고 책상만 내려다본다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Error Check
-River steps back from the blackboard, dusting chalk off <<nnpc_his "River">> fingers.
+리버가 칠판에서 물러서며 손가락에 묻은 분필 가루를 턴다.
 <br><br>
 
-"Look at the third line," River says, folding <<nnpc_his "River">> arms. "There is a deliberate mistake in my working. Find it."
+"세 번째 줄을 봐라." 리버가 팔짱을 끼며 말한다. "내 풀이에 일부러 넣은 실수가 있다. 찾아내."
 <br><br>
 
-Eyes narrow across the room as students scan the blackboard line by line.
+학생들이 칠판을 한 줄씩 훑으며 눈을 가늘게 뜬다.
 <br><br>
 
-You spot the flipped sign near the middle and jot the correction into your margin.
+당신은 중간쯤에서 뒤바뀐 부호를 발견하고 여백에 정정한 내용을 적어 둔다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Leighton Intro
-You enter the English classroom and take an empty seat as students file in. Both <<theFlinty>> and <<theStoic>> take desks next to yours, setting their books down without a word.
+당신은 영어 교실에 들어가 학생들이 줄지어 들어오는 가운데 빈자리에 앉는다. <<theFlinty>>【와과】 <<theStoic>>【이가】 모두 당신 옆자리를 잡고 아무 말 없이 책을 내려놓는다.
 <br><br>
 
-Leighton teaches English at school. Tall and stately, <<nnpc_he "Leighton">> watches the room with green eyes beneath well-kept black hair, holding a firm stance towards every student in <<nnpc_his "Leighton">> care.
+레이튼은 학교에서 영어를 가르친다. 키가 크고 위엄 있는 <<nnpc_he "Leighton">>【은는】 단정한 검은 머리 아래 녹색 눈으로 교실을 지켜보며, <<nnpc_his "Leighton">> 책임 아래 있는 모든 학생에게 단호한 태도를 유지한다.
 <br><br>
 
-Standing at the front desk, Leighton taps a stack of papers against the wood. Chatter dies down across the rows before <<nnpc_he "Leighton">> even raises <<nnpc_his "Leighton">> voice.
+레이튼이 앞쪽 책상에 서서 종이 뭉치를 나무 상판에 톡톡 두드린다. <<nnpc_he "Leighton">>【이가】 목소리를 높이기도 전에 줄줄이 앉은 학생들의 수다가 잦아든다.
 <br><br>
 
-"Books open," Leighton commands.
+"책 펴라." 레이튼이 명령한다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Enter
-You enter the English classroom and take an empty seat as students file in.
+당신은 영어 교실에 들어가 학생들이 줄지어 들어오는 가운데 빈자리에 앉는다.
 <br><br>
 
 <<if $quietus.company.bailey and $quietus.company.eden>>
-	Next to you, both <<theFlinty>> and <<theStoic>> drop into their seats and pull out their notebooks.
+	옆에서는 <<theFlinty>>【와과】 <<theStoic>>【이가】 모두 자리에 털썩 앉아 공책을 꺼낸다.
 	<br><br>
 <<elseif $quietus.company.eden and !$quietus.company.bailey>>
-	One desk over, <<theStoic>> sits upright with <<nnpc_his "Eden">> notebook open<<if $quietus.edenDissociating>>, staring at it blankly<</if>>.
+	한 책상 건너에서 <<theStoic>>【이가】 <<nnpc_his "Eden">> 공책을 펼치고 반듯하게 앉아 있다<<if $quietus.edenDissociating>>. 멍하니 공책을 바라볼 뿐이다<</if>>.
 	<br><br>
 <<else>>
-	Around you, your classmates settle into the empty desks. <<TheFlinty>> and <<theStoic>>'s desks are empty.
+	당신 주위로 반 친구들이 빈 책상에 자리를 잡는다. <<TheFlinty>>【와과】 <<theStoic>>의 책상은 비어 있다.
 	<br><br>
 <</if>>
 
 <<= either(
-	`Standing at the front desk, Leighton taps a stack of papers against the wood, watching the rows.
+	`레이튼이 앞쪽 책상에 서서 종이 뭉치를 나무 상판에 톡톡 두드리며 줄줄이 앉은 학생들을 지켜본다.
 	<br><br>
-	"Where did we leave off?" Leighton asks. Nobody answers. <<nnpc_He "Leighton">> sighs. "Alright, books open."`,
-	`Leighton is perched on the edge of <<nnpc_his "Leighton">> desk, flicking through someone's homework with a pained look.
+	"어디까지 했지?" 레이튼이 묻는다. 아무도 대답하지 않는다. <<nnpc_He "Leighton">>【은는】 한숨을 쉰다. "좋아, 책 펴라."`,
+	`레이튼은 책상 모서리에 걸터앉아 누군가의 과제를 괴로운 표정으로 넘겨 보고 있다.
 	<br><br>
-	"Books open," <<nnpc_he "Leighton">> says, without looking up.`,
-	`Leighton writes the date on the board. "Settle down," <<nnpc_he "Leighton">> says. "We'll start reading from the front row."`
+	"책 펴라." <<nnpc_he "Leighton">>【이가】 고개도 들지 않고 말한다.`,
+	`레이튼이 칠판에 날짜를 적는다. "조용히 해라." <<nnpc_he "Leighton">>【이가】 말한다. "앞줄부터 차례로 읽겠다."`
 )>>
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Anthology Reading
-Leighton paces between the rows with an open anthology, reading aloud.
+레이튼이 시선집을 펼쳐 든 채 책상 사이를 오가며 소리 내어 읽는다.
 <br><br>
 
-"Note the shift in tone at the turn," <<nnpc_he "Leighton">> says, stopping by the window. "Annotate the imagery."
+"전환점에서 어조가 바뀌는 것에 주목해라." <<nnpc_he "Leighton">>【이가】 창가에 멈춰 서서 말한다. "이미지에 주석을 달도록."
 <br><br>
 
 <<if $quietus.company.bailey and $quietus.company.eden>>
-	Beside you, <<theFlinty>> taps a pencil against <<nnpc_his "Bailey">> page while <<theStoic>> copies the stanza in neat print.
+	옆에서 <<theFlinty>>【은는】 연필로 <<nnpc_his "Bailey">> 책장을 톡톡 두드리고, <<theStoic>>【은는】 시의 한 연을 반듯한 글씨로 베껴 쓴다.
 	<br><br>
 <<elseif $quietus.company.eden and !$quietus.company.bailey>>
-	Beside you, <<theStoic>> stares past <<nnpc_his "Eden">> open book at the wall until you nudge <<nnpc_his "Eden">> shoulder.
+	옆에서 <<theStoic>>【은는】 펼쳐 놓은 책 너머 벽을 멍하니 바라보다가, 당신이 어깨를 툭 칠 때에야 정신을 차린다.
 	<br><br>
 <<else>>
-	Pens scratch across paper as students underline the verse.
+	학생들이 시구에 밑줄을 긋는 동안 종이 위로 펜 긁는 소리가 이어진다.
 	<br><br>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Essay Planning
-Leighton writes an essay prompt across the blackboard in crisp strokes. "Thesis, three points, conclusion. Draft a skeleton plan in ten minutes."
+레이튼이 칠판에 또렷한 필체로 에세이 주제를 적는다. "논지, 근거 세 가지, 결론. 십 분 안에 뼈대 구성안을 짜 봐라."
 <br><br>
 
 <<if $quietus.company.bailey and $quietus.company.eden>>
-	Beside you, <<theFlinty>> jots three bullet points down and leans back while <<theStoic>> fills <<nnpc_his "Eden">> margin with neat notes.
+	옆에서 <<theFlinty>>【은는】 요점 세 개를 적어 놓고 뒤로 기대앉고, <<theStoic>>【은는】 <<nnpc_his "Eden">> 여백을 깔끔한 메모로 채운다.
 	<br><br>
 <<elseif $quietus.company.eden and !$quietus.company.bailey>>
-	One desk over, <<theStoic>> sits rigid with <<nnpc_his "Eden">> pen poised above an empty page, staring at the blackboard.
+	한 책상 건너에서 <<theStoic>>【은는】 <<nnpc_his "Eden">> 펜을 빈 종이 위에 든 채 칠판만 바라보며 뻣뻣하게 앉아 있다.
 	<br><br>
 <<else>>
-	Pages rustle across the rows as students outline their arguments.
+	학생들이 논거를 개요로 짜는 동안 줄줄이 종이 넘기는 소리가 바스락거린다.
 	<br><br>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Struggle Answer
-Leighton pauses beside your desk and gestures towards you with a piece of chalk. "Summarise the main conflict in the reading."
+레이튼이 당신 책상 옆에 멈춰 서서 분필로 당신을 가리킨다. "읽은 글의 핵심 갈등을 요약해 봐라."
 <br><br>
 
-You open your mouth, but the passage has vanished from your mind.
+당신은 입을 열지만, 그 글의 내용이 머릿속에서 감쪽같이 사라졌다.
 <br><br>
 
 <<if $quietus.company.bailey and $quietus.company.eden>>
-	Before the silence can stretch, <<theFlinty>> starts talking from the next desk. Eyes still on <<nnpc_his "Bailey">> notebook, <<nnpc_he "Bailey">> lays out the conflict in a few even sentences: who wants what, what stands in the way, why neither side will yield.
+	침묵이 길어지기 전에, 옆자리에서 <<theFlinty>>【이가】 말을 꺼낸다. 시선은 여전히 <<nnpc_his "Bailey">> 공책에 둔 채, <<nnpc_he "Bailey">>【은는】 누가 무엇을 원하는지, 무엇이 앞을 가로막는지, 어느 쪽도 왜 물러서지 않는지를 담담한 몇 문장으로 정리해 준다.
 	<br><br>
 
-	Leighton's head snaps towards <<nnpc_him "Bailey">>, chalk still pointed at you. "I did not ask you."
+	레이튼이 분필을 여전히 당신에게 겨눈 채 <<nnpc_him "Bailey">> 쪽으로 홱 고개를 돌린다. "너한테 묻지 않았다."
 	<br><br>
 
-	"Sorry, I thought you were pointing at me, <<if C.npc.Leighton.pronoun is "m">>sir<<else>>miss<</if>>," <<theFlinty>> replies.
+	"죄송해요, 저를 가리키시는 줄 알았어요, <<if C.npc.Leighton.pronoun is "m">>선생님<<else>>선생님<</if>>." <<theFlinty>>【이가】 대꾸한다.
 	<br><br>
 
-	Leighton clicks <<nnpc_his "Leighton">> tongue and moves on down the aisle. You let out a slow breath.
+	레이튼이 혀를 차고는 통로를 따라 다음으로 넘어간다. 당신은 숨을 길게 내쉰다.
 	<br><br>
 
 <<elseif $quietus.company.eden and !$quietus.company.bailey>>
-	Beside you, <<theStoic>> keeps <<nnpc_his "Eden">> head down, staring at <<nnpc_his "Eden">> empty desk without noticing your predicament.
+	옆에서 <<theStoic>>【은는】 고개를 숙인 채 <<nnpc_his "Eden">> 빈 책상만 바라볼 뿐, 당신이 처한 곤경을 알아채지 못한다.
 	<br><br>
 
-	Leighton's gaze hardens as the silence drags on. You mutter an apology for being unable to answer before <<nnpc_he "Leighton">> moves down the aisle.<<stress 3>><<gstress>>
+	침묵이 이어지자 레이튼의 눈빛이 굳어진다. 당신이 대답하지 못해 죄송하다고 중얼거리자 <<nnpc_he "Leighton">>【은는】 통로를 따라 다음으로 넘어간다.<<stress 3>><<gstress>>
 	<br><br>
 
 <<else>>
-	Leighton's gaze hardens as the silence drags on. You mutter an apology for being unable to answer before <<nnpc_he "Leighton">> moves down the aisle.<<stress 3>><<gstress>>
+	침묵이 이어지자 레이튼의 눈빛이 굳어진다. 당신이 대답하지 못해 죄송하다고 중얼거리자 <<nnpc_he "Leighton">>【은는】 통로를 따라 다음으로 넘어간다.<<stress 3>><<gstress>>
 	<br><br>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Confession Note
-While Leighton writes across the blackboard, a folded square of lined paper lands on the corner of your desk from the row behind.
+레이튼이 칠판 가득 글을 적는 동안, 뒷줄에서 줄 쳐진 종이를 네모나게 접은 쪽지가 당신 책상 모서리에 툭 떨어진다.
 <br><br>
 
-Unfolding the slip beneath the tabletop, you find handwriting confessing a crush, left unsigned at the bottom.
+당신이 책상 밑에서 쪽지를 펼쳐 보니, 연정을 고백하는 글씨가 적혀 있고 맨 아래에는 서명이 없다.
 <br><br>
 
 <<rng 2>>
 <<switch $rng>>
 	<<case 1>>
 		<<if $quietus.company.bailey and $quietus.company.eden>>
-			Beside you, <<theFlinty>> leans over <<nnpc_his "Bailey">> desk to catch a glimpse of the page. <<nnpc_His "Bailey">> jaw tightens as <<nnpc_he "Bailey">> reads the line.
+			옆에서 <<theFlinty>>【이가】 책상 너머로 몸을 숙여 쪽지를 훔쳐본다. 글귀를 읽던 <<nnpc_His "Bailey">> 턱이 굳어진다.
 			<br><br>
 
-			Before you can fold it back up, <<nnpc_he "Bailey">> snatches the paper out of your hand and crumples it into a tight ball. "Someone is playing a prank on you."
+			당신이 쪽지를 다시 접기도 전에, <<nnpc_he "Bailey">>【이가】 당신 손에서 종이를 낚아채 꾹꾹 구겨 작은 공으로 만든다. "누가 너한테 장난치는 거야."
 			<br><br>
 
-			<<nnpc_He "Bailey">> drops the crumpled note into <<nnpc_his "Bailey">> bag and turns back to <<nnpc_his "Bailey">> textbook while <<theStoic>> watches in silence.
+			<<nnpc_He "Bailey">>【은는】 구겨진 쪽지를 <<nnpc_his "Bailey">> 가방에 던져 넣고 다시 교과서로 고개를 돌린다. <<theStoic>>【은는】 말없이 그 모습을 지켜본다.
 			<br><br>
 
 		<<elseif $quietus.company.eden and !$quietus.company.bailey>>
-			One desk over, <<theStoic>> stares ahead at the blackboard. You fold the note away and tuck it into your pocket before Leighton turns around.
+			한 책상 건너에서 <<theStoic>>【은는】 칠판만 바라본다. 당신은 레이튼이 돌아서기 전에 쪽지를 접어 주머니에 넣는다.
 			<br><br>
 
 		<<else>>
-			You glance over your shoulder to see who passed it, find only bowed heads, and pocket the note before Leighton turns around.
+			당신은 누가 건넸는지 어깨 너머로 힐끗 살피지만, 고개를 숙인 머리들만 보인다. 레이튼이 돌아서기 전에 당신은 쪽지를 주머니에 넣는다.
 			<br><br>
 		<</if>>
 	<<case 2>>
 
-		A hand reaches over and snatches the note out of your fingers.
+		손 하나가 뻗어 와 당신의 손가락에서 쪽지를 낚아챈다.
 		<br><br>
 
-		Looking up, you meet <<theSly>>'s gaze from the desk in front. "Oh no, that one's for me, darling," <<nnpc_he "Briar">> says, winking before turning back in <<nnpc_his "Briar">> seat.
+		고개를 들자 앞자리의 <<theSly>>【와과】 눈이 마주친다. "아이, 그건 내 거야, 자기야." <<nnpc_he "Briar">>【이가】 윙크하고는 <<nnpc_his "Briar">> 자리에서 다시 몸을 돌린다.
 		<br><br>
 
 <</switch>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Foot Tap
 
-While Leighton writes notes across the blackboard, a soft scuff sounds beneath the desks beside you.
+레이튼이 칠판에 필기를 적는 동안, 옆쪽 책상 아래에서 가벼운 쓸리는 소리가 난다.
 <br><br>
 
-Glancing down, you spot <<theFlinty>> and <<theStoic>> trading light kicks with the toes of their shoes under the cover of the tabletop.
+아래를 내려다보니 <<theFlinty>>【와과】 <<theStoic>>【이가】 책상 덮개 뒤에 숨어 신발 앞코로 서로를 가볍게 걷어차고 있다.
 <br><br>
 
-<<link [[Join in|Quietus English Foot Tap Join]]>><</link>>
+<<link [[끼어든다|Quietus English Foot Tap Join]]>><</link>>
 <br>
-<<link [[Leave them to it|Quietus English Foot Tap Ignore]]>><</link>>
+<<link [[내버려 둔다|Quietus English Foot Tap Ignore]]>><</link>>
 <br>
 
 
 :: Quietus English Foot Tap Join
 <<set _thermoDisable to true>><<effects>>
 
-Stretching your foot across the gap, you tap the side of <<theFlinty>>'s shoe.
+당신은 틈 너머로 발을 뻗어 <<theFlinty>>의 신발 옆을 톡 친다.
 <br><br>
 
-<<nnpc_He "Bailey">> freezes, glances once at you, then pulls <<nnpc_his "Bailey">> legs back and sets both feet flat on the floorboards, eyes fixed on the blackboard. Beside <<nnpc_him "Bailey">>, <<theStoic>> stills as well, clearing <<nnpc_his "Eden">> throat.
+<<nnpc_He "Bailey">>【은는】 얼어붙더니 당신을 한 번 힐끗 보고는 다리를 거둬 두 발을 마룻바닥에 반듯이 내려놓은 채 칠판만 쳐다본다. <<nnpc_him "Bailey">> 옆에서 <<theStoic>>도 잠잠해지며 목을 가다듬는다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Foot Tap Ignore
 <<set _thermoDisable to true>><<effects>>
 
-You keep your feet tucked under your chair and copy the lines from the board. Beneath the neighbouring desks, the quiet tapping fades out before Leighton turns back towards the rows.
+당신은 발을 의자 밑에 넣어 두고 칠판의 글을 베껴 쓴다. 레이튼이 줄지어 앉은 학생들 쪽으로 돌아서기 전에, 옆 책상들 아래의 조용한 발장난은 잦아든다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Vocabulary Drill
-Leighton taps a list of critical terms on the blackboard. "Define each term in your own words and provide one example from your reading."
+레이튼이 칠판에 비평 용어 목록을 톡톡 짚는다. "각 용어를 자기 말로 정의하고, 읽은 글에서 예를 하나씩 들어라."
 <br><br>
 
-You work down the column in silence, keeping your definitions brief and exact.
+당신은 정의를 짧고 정확하게 적으며 말없이 목록을 따라 내려간다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Vocabulary Test
-"Clear your desks," Leighton announces, picking up a stack of narrow test slips. "Twenty definitions. Ten minutes."
+"책상 위를 치워라." 레이튼이 길쭉한 시험지 뭉치를 집어 들며 공표한다. "정의 스무 개. 십 분."
 <br><br>
 
-<<nnpc_He "Leighton">> walks down the aisles, placing a slip face-down in front of each seat. You turn yours over at Leighton's nod and begin writing.
+<<nnpc_He "Leighton">>【은는】 통로를 따라 걸으며 자리마다 시험지를 뒤집어 놓는다. 레이튼이 고개를 끄덕이자 당신은 시험지를 뒤집고 쓰기 시작한다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Marked Essays
-Leighton walks the aisles, dropping a marked essay onto each desk.
+레이튼이 통로를 걸으며 채점한 에세이를 책상마다 내려놓는다.
 <br><br>
 
-"Read my comments," <<nnpc_he "Leighton">> says. "I expect you to take them to heart."
+"내가 적은 평을 읽어라." <<nnpc_he "Leighton">>【이가】 말한다. "마음에 새기길 바란다."
 <br><br>
 
-You turn yours over.
+당신은 에세이를 뒤집어 본다.
 <br><br>
 
 <<rng 3>>
 <<switch $rng>>
 	<<case 1>>
-		There's a <span class="lblue">B</span> at the top.
+		맨 위에 <span class="lblue">B</span>가 적혀 있다.
 		<br><br>
 	<<case 2>>
-		There's an <span class="teal">A</span> at the top.<<stress -3>><<lstress>>
+		맨 위에 <span class="teal">A</span>가 적혀 있다.<<stress -3>><<lstress>>
 		<br><br>
 	<<case 3>>
-		There's a <span class="purple">D</span> at the top, and red ink down both margins.<<stress 3>><<gstress>>
+		맨 위에 <span class="purple">D</span>가 적혀 있고, 양쪽 여백에 빨간 잉크가 줄줄이 달려 있다.<<stress 3>><<gstress>>
 		<br><br>
 <</switch>>
 
-"What did you get?" <<theFlinty>> asks <<theStoic>>, leaning over.
+"넌 뭐 받았어?" <<theFlinty>>【이가】 몸을 기울여 <<theStoic>>에게 묻는다.
 <br><br>
 
 <<if $quietus.edenDissociating>>
-	<<TheStoic>> slides the essay across the desk without looking at it. There's a <span class="blue">C</span> at the top.
+	<<TheStoic>>【은는】 에세이를 쳐다보지도 않고 책상 너머로 밀어 준다. 맨 위에 <span class="blue">C</span>가 적혀 있다.
 	<br><br>
 
-	<<TheFlinty>> gives <<nnpc_him "Eden">> a look. "You normally do better than that."
+	<<TheFlinty>>【이가】 <<nnpc_him "Eden">>【을를】 쳐다본다. "넌 보통 이것보단 잘 받잖아."
 	<br><br>
 <<else>>
-	<<TheStoic>> turns the essay round to show <<nnpc_him "Bailey">>. There's an <span class="teal">A</span> at the top.
+	<<TheStoic>>【은는】 에세이를 돌려 <<nnpc_him "Bailey">>에게 보여 준다. 맨 위에 <span class="teal">A</span>가 적혀 있다.
 	<br><br>
 
-	<<TheFlinty>> sneers and pushes <<nnpc_his "Bailey">> own essay into <<nnpc_his "Bailey">> bag. You catch the <span class="lblue">B</span> on it first.
+	<<TheFlinty>>【은는】 코웃음을 치며 <<nnpc_his "Bailey">> 에세이를 <<nnpc_his "Bailey">> 가방에 쑤셔 넣는다. 당신은 그 위에 적힌 <span class="lblue">B</span>를 먼저 봤다.
 	<br><br>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Sonnet
-"Sonnets," Leighton announces, writing the word across the blackboard. "Fourteen lines with a strict rhyme. There should be a turn near the end, where the poet questions everything that came before." <<nnpc_He "Leighton">> sets down the chalk. "Copy the example into your notebooks."
+"소네트다." 레이튼이 칠판에 그 단어를 적으며 공표한다. "엄격한 운율을 지닌 열네 줄이다. 끝부분 가까이에 전환이 있어야 하지. 시인이 그전까지의 모든 것에 의문을 던지는 지점이다." <<nnpc_He "Leighton">>【은는】 분필을 내려놓는다. "예시를 공책에 베껴라."
 <br><br>
 
-Someone behind you groans. "Who even reads these?"
+뒤에서 누군가 끙 앓는 소리를 낸다. "이런 걸 대체 누가 읽는대?"
 <br><br>
 
-"I think they're lovely," you say.
+"난 예쁘다고 생각하는데." 당신이 말한다.
 <br><br>
 
-You glance over at <<theFlinty>>. <<nnpc_Hes "Bailey">> bent over <<nnpc_his "Bailey">> notebook, jotting down neat notes.
+당신은 <<theFlinty>> 쪽을 힐끗 본다. <<nnpc_Hes "Bailey">> <<nnpc_his "Bailey">> 공책에 고개를 박고 깔끔하게 필기하고 있다.
 <br><br>
 
-On your other side, <<theStoic>> has a different book propped open inside <<nnpc_his "Eden">> textbook. <<nnpc_He "Eden">> turns a page without looking up.
+반대편 옆자리의 <<theStoic>>【은는】 교과서 안에 다른 책을 펼쳐 세워 놓았다. <<nnpc_He "Eden">>【은는】 고개도 들지 않고 책장을 넘긴다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Board Passage
-Leighton writes a dense extract across the blackboard, underlining three phrases in white chalk.
+레이튼이 칠판에 빽빽한 발췌문을 적고 하얀 분필로 구절 세 곳에 밑줄을 긋는다.
 <br><br>
 
-"Analyse the imagery in the underlined sections," Leighton instructs, dusting chalk from <<nnpc_his "Leighton">> fingers. "Three paragraphs minimum before the bell."
+"밑줄 친 부분의 이미지를 분석해라." 레이튼이 손가락에 묻은 분필 가루를 털며 지시한다. "종 치기 전까지 최소 세 단락이다."
 <br><br>
 
-You copy the lines into your notebook and begin drafting your points.
+당신은 문장들을 공책에 옮겨 적고 요지를 초안으로 쓰기 시작한다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Round Reading
-"We read the scene as a class," Leighton announces, eyes sweeping the rows. "Start from the window and switch at every speech."
+"이 장면은 반 전체가 읽겠다." 레이튼이 줄줄이 앉은 학생들을 훑으며 공표한다. "창가부터 시작해서 대사가 바뀔 때마다 넘겨라."
 <br><br>
 
-Voices rise and fall across the room as students read through the dialogue.
+학생들이 대사를 읽어 나가며 교실 안에 목소리가 오르내린다.
 <br><br>
 
 <<if $quietus.company.bailey and $quietus.company.eden>>
-	When the turn reaches your row, <<theFlinty>> reads <<nnpc_his "Bailey">> lines at a steady pace. <<TheStoic>> follows afterwards in a flat monotone.
+	순서가 당신이 앉은 줄에 이르자 <<theFlinty>>【이가】 <<nnpc_his "Bailey">> 대사를 일정한 속도로 읽는다. 이어서 <<TheStoic>>【이가】 평탄한 어조로 읽는다.
 	<br><br>
 <<elseif $quietus.company.eden and !$quietus.company.bailey>>
-	When the turn reaches <<theStoic>>, <<nnpc_he "Eden">> remains frozen in <<nnpc_his "Eden">> seat until Leighton skips past <<nnpc_him "Eden">> with a frown.
+	순서가 <<theStoic>>에게 이르자, <<nnpc_he "Eden">>【은는】 레이튼이 눈살을 찌푸리며 <<nnpc_him "Eden">>【을를】 건너뛸 때까지 자리에 굳어 있다.
 	<br><br>
 <</if>>
 
-You take the next speech, reading your lines out clearly before passing the turn along.
+당신은 다음 대사를 이어받아 또렷하게 읽고는 순서를 넘긴다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Thesis Check
-Leighton stops beside your desk, eyes scanning the opening sentence of your draft.
+레이튼이 당신 책상 옆에 멈춰 서서 초안의 첫 문장을 훑어본다.
 <br><br>
 
-"Cut the first three words," <<nnpc_he "Leighton">> instructs, tapping a fingernail against the line. "Start with the claim, not the preamble."
+"첫 세 단어는 지워라." <<nnpc_he "Leighton">>【이가】 손톱으로 그 줄을 두드리며 지시한다. "서두 말고 주장으로 시작해라."
 <br><br>
 
-You draw a neat stroke through the filler and rewrite the opening.
+당신은 군더더기에 깔끔하게 줄을 긋고 첫 문장을 다시 쓴다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Swap Notebooks
-"Swap introductions with the person beside you," Leighton instructs. "Mark whether their opening line answers the question."
+"옆 사람과 서론을 바꿔라." 레이튼이 지시한다. "첫 문장이 질문에 답하고 있는지 표시해."
 <br><br>
 
 <<if $quietus.company.bailey and $quietus.company.eden>>
-	You trade notebooks with <<theFlinty>>, who scribbles a blunt "decent" in your margin before checking over <<theStoic>>'s page as well.
+	당신은 <<theFlinty>>【와과】 공책을 바꾼다. <<nnpc_He "Bailey">>【은는】 당신 여백에 퉁명스럽게 "무난함"이라고 휘갈기고, <<theStoic>>의 쪽도 마저 확인한다.
 	<br><br>
 <<elseif $quietus.company.eden and !$quietus.company.bailey>>
-	You reach towards <<theStoic>>'s desk, though <<nnpc_his "Eden">> page remains blank and <<nnpc_his "Eden">> gaze stays locked on the window.
+	당신은 <<theStoic>>의 책상 쪽으로 손을 뻗지만, <<nnpc_his "Eden">> 종이는 백지이고 <<nnpc_his "Eden">> 시선은 창가에 붙박여 있다.
 	<br><br>
 <<else>>
 	<<generates1>>
-	A <<person1>><<person>> beside you swaps pages, underlining your thesis statement with a brief nod before handing it back.
+	옆자리의 <<person1>><<person>>【이가】 종이를 바꿔 들고 당신의 논제 문장에 밑줄을 긋더니, 짧게 고개를 끄덕이고 돌려준다.
 	<br><br>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Eden Daydream
 
-Leighton stops by the window and points towards <<theStoic>>'s desk. "Break down the contrast in the final stanza."
+레이튼이 창가에 멈춰 서서 <<theStoic>>의 책상을 가리킨다. "마지막 연의 대비를 분석해 봐라."
 <br><br>
 
-Across the aisle, <<theStoic>> stares out through the glass without a flicker of movement.<<stress 3>><<gstress>>
+통로 건너편에서 <<theStoic>>【은는】 미동도 없이 유리창 너머만 바라본다.<<stress 3>><<gstress>>
 <br><br>
 
 <<if $quietus.company.bailey and $quietus.company.eden>>
-	Beside <<nnpc_him "Eden">>, <<theFlinty>> nudges <<theStoic>>'s elbow with <<nnpc_his "Bailey">> pen. Blinking once, <<theStoic>> looks down at <<nnpc_his "Eden">> open book and answers.
+	<<nnpc_him "Eden">> 옆에서 <<theFlinty>>【이가】 <<nnpc_his "Bailey">> 펜으로 <<theStoic>>의 팔꿈치를 쿡 찌른다. 한 번 눈을 깜박인 <<theStoic>>【은는】 <<nnpc_his "Eden">> 펼친 책을 내려다보며 답한다.
 	<br><br>
 
-	Leighton gives a curt nod. "Good. Carry on."
+	레이튼이 짧게 고개를 끄덕인다. "좋다. 계속해라."
 	<br><br>
 <<elseif $quietus.company.eden and !$quietus.company.bailey>>
-	<<TheStoic>> stays locked on the window until you reach across the aisle and nudge <<nnpc_his "Eden">> shoulder.
+	<<TheStoic>>【은는】 당신이 통로 건너로 손을 뻗어 <<nnpc_his "Eden">> 어깨를 툭 칠 때까지 창가에서 눈을 떼지 못한다.
 	<br><br>
 
-	Startled, <<nnpc_he "Eden">> blinks down at <<nnpc_his "Eden">> open book and gives a flat but accurate answer. Leighton gives a brief nod before moving down the row.
+	화들짝 놀란 <<nnpc_he "Eden">>【은는】 눈을 깜박이며 <<nnpc_his "Eden">> 펼친 책을 내려다보고는 무덤덤하지만 정확하게 답한다. 레이튼은 짧게 고개를 끄덕이고 다음 줄로 넘어간다.
 	<br><br>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Absent Eden
 <<generates1>>
-Stuck on the third question of your worksheet, you stare at the lines until the words blur together.
+세 번째 문제에서 막힌 당신은 글자가 뒤섞여 흐려질 때까지 줄만 바라본다.
 <br><br>
 
-You turn towards the neighbouring desk to ask <<theStoic>> for help, only to stop short. A <<person1>><<person>> sits in <<nnpc_his "Eden">> place, pen scratching across <<person1>><<his>> page, while the desk beside <<person1>><<him>> remains empty.
+옆 책상에 있는 <<theStoic>>에게 도움을 청하려고 고개를 돌렸다가, 당신은 멈칫한다. <<nnpc_his "Eden">> 자리에는 <<person1>><<person>>【이가】 앉아 펜으로 <<person1>><<his>> 종이를 긁적이고 있고, <<person1>><<him>> 옆 책상은 비어 있다.
 <br><br>
 
-Facing forward again, you stare down at your unanswered question.<<stress 6>><<gstress>>
+다시 앞을 향한 당신은 답을 쓰지 못한 문제를 내려다본다.<<stress 6>><<gstress>>
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Pair Discussion
-"Get into pairs and discuss your interpretations of the scene," Leighton commands from the front desk. "Five minutes."
+"둘씩 짝을 지어 이 장면에 대한 각자의 해석을 토론해라." 레이튼이 앞쪽 책상에서 명령한다. "오 분이다."
 <br><br>
 
-Beside you, <<theFlinty>> starts to turn towards your desk, then snaps <<nnpc_his "Bailey">> head back around and tugs <<theStoic>> by the sleeve. "Hey, pair up with me."
+옆에서 <<theFlinty>>【이가】 당신 책상 쪽으로 몸을 돌리려다가 <<nnpc_his "Bailey">> 고개를 홱 돌리고는 <<theStoic>>의 소매를 잡아당긴다. "야, 나랑 짝해."
 <br><br>
 
-Chuckling at the display, <<theSweet>> tilts <<nnpc_his "Doren">> chair towards yours and smiles across the aisle. "You okay with discussing with me?"
+그 모습에 웃음을 터뜨리며, <<theSweet>>【이가】 <<nnpc_his "Doren">> 의자를 당신 쪽으로 기울이고 통로 너머로 미소 짓는다. "나랑 같이 얘기해도 괜찮겠어?"
 <br><br>
 
-"Yes, sure," you reply, angling your notebook towards <<nnpc_him "Doren">>.
+"응, 좋아." 당신은 대답하며 <<nnpc_him "Doren">> 쪽으로 공책을 돌려 놓는다.
 <br><br>
 
-As you trade thoughts on the passage, you catch <<theFlinty>> glancing over every few seconds while flicking <<theStoic>>'s cheek.
+글에 대한 생각을 주고받는 동안, <<theFlinty>>【이가】 <<theStoic>>의 볼을 쿡쿡 찌르면서도 몇 초마다 이쪽을 힐끗거리는 것이 눈에 띈다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Lonely
 
-"Pair up and compare your notes on the character's motive," Leighton commands from the front desk.
+"짝을 지어 등장인물의 동기에 대한 필기를 비교해 봐라." 레이튼이 앞쪽 책상에서 명령한다.
 <br><br>
 
-With both neighbouring desks empty, your head hangs low, the teacher's words fading into a dull hum.
+양옆의 책상이 모두 비어 있어, 당신은 고개를 푹 숙인다. 선생님의 말이 둔탁한 웅웅거림으로 잦아든다.
 <br><br>
 
 <<rng 2>>
 <<switch $rng>>
 	<<case 1>>
 
-		A hand rests on your shoulder, making you flinch and snap your head up to meet <<theSweet>>'s understanding gaze.
+		누군가의 손이 어깨에 얹힌다. 당신은 움찔하며 고개를 번쩍 든다. <<theSweet>>의 이해심 어린 눈길이 마주친다.
 		<br><br>
 
-		"Hey, you doing okay? No need to feel down. I'll partner up with you, okay?"
+		"저기, 괜찮아? 기죽을 거 없어. 내가 너랑 짝할게, 알겠지?"
 		<br><br>
 
-		You give a quiet nod. As you compare notes, <<nnpc_he "Doren">> slips a few light-hearted topics into the conversation between questions.<<stress -6>><<trauma -6>><<lstress>><<ltrauma>>
+		당신은 조용히 고개를 끄덕인다. 필기를 비교하는 동안 <<nnpc_he "Doren">>【은는】 질문 사이사이에 가벼운 이야깃거리를 슬쩍슬쩍 끼워 넣는다.<<stress -6>><<trauma -6>><<lstress>><<ltrauma>>
 		<br><br>
 
 	<<case 2>>
 
-		A notebook taps the crown of your head. "Wake up, darling. I've chosen you as my partner."
+		공책이 당신의 정수리를 톡 두드린다. "일어나, 자기야. 내 짝으로 널 골랐거든."
 		<br><br>
 
-		Your head whips up as <<theSly>> tilts <<nnpc_his "Briar">> head, patting your cheek once. "What's with the long face? Hey, your day can't be that bad. Now scoot over."
+		당신이 고개를 번쩍 들자 <<theSly>>【이가】 <<nnpc_his "Briar">> 고개를 갸웃하며 당신의 뺨을 한 번 토닥인다. "표정이 왜 그래? 야, 오늘이 그렇게까지 나쁠 리는 없잖아. 자, 좀 비켜 봐."
 		<br><br>
 
-		You nod and pull your chair closer. Between notes on the passage, <<nnpc_he "Briar">> talks through <<nnpc_his "Briar">> plans for the week, pulling your mind off the empty desks.
+		당신은 고개를 끄덕이고 의자를 가까이 당긴다. 글에 대한 필기를 하는 틈틈이 <<nnpc_he "Briar">>【이가】 이번 주 계획을 줄줄 늘어놓는 덕에, 당신의 머릿속에서 빈 책상들이 잠시 밀려난다.
 		<br><br>
 <</switch>>
-The thought of the approaching weekend terrifies you.<<stress 6>><<gstress>>
+다가오는 주말을 떠올리면 겁이 난다.<<stress 6>><<gstress>>
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Eden Shutdown
 
-"Work in pairs to break down the final verse," Leighton instructs, tapping <<nnpc_his "Leighton">> desk. "Ten minutes."
+"둘씩 짝을 지어 마지막 시구를 분석해라." 레이튼이 <<nnpc_his "Leighton">> 책상을 톡톡 두드리며 지시한다. "십 분이다."
 <br><br>
 
-Turning towards the neighbouring seat, you find <<theStoic>> staring blankly at <<nnpc_his "Eden">> empty desk, showing no sign of having heard the teacher's voice.
+옆자리로 고개를 돌리자 <<theStoic>>【이가】 <<nnpc_his "Eden">> 빈 책상만 멍하니 바라보고 있다. 선생님의 목소리를 들은 기척조차 없다.
 <br><br>
 
-You reach over and rub <<nnpc_his "Eden">> shoulder. "Are you okay?"
+당신은 손을 뻗어 <<nnpc_his "Eden">> 어깨를 문지른다. "괜찮아?"
 <br><br>
 
-<<nnpc_He "Eden">> stays motionless, eyes fixed on the wood without blinking or answering. Letting your hand slide to <<nnpc_his "Eden">> back, you keep rubbing slow circles in silence while the minutes tick away, leaving your notebooks untouched.<<stress 6>><<gstress>>
+<<nnpc_He "Eden">>【은는】 꼼짝도 하지 않은 채, 눈도 깜박이지 않고 대답도 없이 나무 책상만 바라본다. 당신은 손을 <<nnpc_his "Eden">> 등으로 옮겨 말없이 천천히 원을 그리며 쓸어 준다. 그러는 사이 시간만 흘러가고 공책은 손도 대지 못한 채 남는다.<<stress 6>><<gstress>>
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Leighton Lesson Start
-You sit next to <<theFlinty>>. Leighton enters soon after, cradling a book. You're continuing with your nineteenth-century literature unit.
+당신은 <<theFlinty>> 옆에 앉는다. 곧이어 레이튼이 책 한 권을 품에 안고 들어온다. 오늘도 19세기 문학 단원을 이어 간다.
 <br><br>
 
-<<link [[Chat with <<theFlinty>> to your left|Quietus English Leighton Lesson Chat]]>><</link>>
+<<link [[왼쪽의 <<theFlinty>>【와과】 이야기한다|Quietus English Leighton Lesson Chat]]>><</link>>
 <br>
-<<link [[Poke <<theStoic>> on your right|Quietus English Leighton Lesson Poke]]>><</link>>
+<<link [[오른쪽의 <<theStoic>>【을를】 콕 찌른다|Quietus English Leighton Lesson Poke]]>><</link>>
 <br>
-<<link [[Pay attention to the lesson|Quietus English Leighton Lesson Listen]]>><</link>>
+<<link [[수업에 집중한다|Quietus English Leighton Lesson Listen]]>><</link>>
 <br>
 
 
 :: Quietus English Leighton Lesson Chat
 <<set _thermoDisable to true>><<effects>>
-The lesson passes uneventfully. You look to your left at <<theFlinty>>, surprised to find <<nnpc_his "Bailey">> eyes already on you. <<nnpc_He "Bailey">> turns away when you face <<nnpc_him "Bailey">>, donning a stony expression.
+수업은 별일 없이 흘러간다. 당신이 왼쪽의 <<theFlinty>> 쪽을 보자, 이미 당신에게 꽂혀 있던 <<nnpc_his "Bailey">> 눈과 마주쳐 놀란다. 당신이 마주 보자 <<nnpc_He "Bailey">>【은는】 무뚝뚝한 얼굴로 고개를 돌린다.
 <br><br>
 
-You lean in to whisper. "D-did I do something wrong?"
+당신은 몸을 기울여 속삭인다. "내-내가 뭐 잘못했어?"
 <br><br>
 
-<<nnpc_He "Bailey">> shakes <<nnpc_his "Bailey">> head. "She's like you."
+<<nnpc_He "Bailey">>【은는】 고개를 젓는다. "그 여자, 너 같아."
 <br><br>
 
-<<nnpc_He "Bailey">> sees your confusion and gestures at the board. The passage on it describes a side character: a lady of gentle temperament, quick to see the good in all those surrounding her. You feel warm at the comparison.<<stress -3>><<lstress>>
+당신이 어리둥절해하자 <<nnpc_he "Bailey">>【은는】 칠판을 가리킨다. 거기 적힌 구절은 조연 한 명을 묘사하고 있다. 온화한 기질을 지니고, 주위 모든 사람의 좋은 면을 재빨리 알아보는 여인이다. 그 비교에 당신은 마음이 따뜻해진다.<<stress -3>><<lstress>>
 <br><br>
 
-"You mean that?"
+"진심이야?"
 <br><br>
 
-"Yeah. You're both naive." <<nnpc_He "Bailey">> clicks <<nnpc_his "Bailey">> tongue. "Too trusting for your own good."
+"응. 너네 둘 다 순진해." <<nnpc_He "Bailey">>【은는】 혀를 찬다. "남을 너무 믿어서 탈이야."
 <br><br>
 
-You pout. "Hm... you're like the male lead. Cool and brooding, but with a soft side."
+당신은 입을 삐죽인다. "음... 너는 남자 주인공 같아. 쿨하고 시무룩한데, 속은 여린 사람."
 <br><br>
 
-"You think I'm a prideful twat?"
+"내가 자존심만 센 밥맛이라는 거야?"
 <br><br>
 
-"No! You know what I meant." You blush. You expected a flattered response. You can never seem to say the right thing to <<theFlinty>>.
+"아니야! 무슨 뜻인지 알잖아." 당신은 얼굴을 붉힌다. 기뻐하는 반응을 기대했는데. <<theFlinty>>에게는 번번이 옳은 말을 못 하는 것 같다.
 <br><br>
 
-"He doesn't even end up with..." <<nnpc_he "Bailey">> sighs, shaking <<nnpc_his "Bailey">> head and looking away. "Never mind."
+"그 사람은 끝내 맺어지지도..." <<nnpc_he "Bailey">>【은는】 한숨을 쉬며 고개를 젓고 시선을 돌린다. "됐어."
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Leighton Lesson Poke
 <<set _thermoDisable to true>><<effects>>
-You go to gently prod <<theStoic>>'s arm as <<nnpc_he "Eden">> stares holes into the board with rapt focus. A second poke makes <<nnpc_him "Eden">> flinch to life. You lean in to whisper. "It's sort of selfish, don't you think?"
+<<nnpc_he "Eden">>【이가】 칠판에 구멍이 나도록 골똘히 집중해서 바라보는 동안, 당신은 <<theStoic>>의 팔을 살짝 찌르려 한다. 두 번째로 찌르자 <<nnpc_him "Eden">>【은는】 움찔하며 정신을 차린다. 당신은 몸을 기울여 속삭인다. "좀 이기적이지 않아?"
 <br><br>
 
-<<nnpc_He "Eden">> cocks <<nnpc_his "Eden">> head. You point to the passage on the board, and <<nnpc_his "Eden">> gaze follows. "How can he just storm in and ask to marry her? All he's done is be mean and pushy."
+<<nnpc_He "Eden">>【이가】 고개를 갸웃한다. 당신이 칠판의 구절을 가리키자 <<nnpc_his "Eden">> 시선이 따라간다. "어떻게 불쑥 쳐들어와서 결혼해 달라고 할 수가 있어? 그 사람이 한 거라곤 못되게 굴고 밀어붙인 것뿐인데."
 <br><br>
 
-<<TheStoic>> mulls over the question. "Well, he loves her."
+<<TheStoic>>【은는】 그 질문을 곰곰이 곱씹는다. "그야, 그녀를 사랑하니까."
 <br><br>
 
-You wait for further explanation. <<nnpc_He "Eden">> catches the expectant look on your face and looks away.
+당신은 더 이어질 설명을 기다린다. <<nnpc_He "Eden">>【은는】 당신의 기대 어린 표정을 알아채고 시선을 돌린다.
 <br><br>
 
-"I think you should be nice to someone you like," you reply.
+"좋아하는 사람한테는 잘해 줘야 한다고 생각해." 당신이 대꾸한다.
 <br><br>
 
-<<nnpc_He "Eden">> responds with uncharacteristic fervour, rummaging through <<nnpc_his "Eden">> copy of the book. It's heavily annotated. "You can't always afford to be nice. They only end up happy because he isn't permissive, see? Here, where he admits his admiration and love..." <<nnpc_He "Eden">> trails off, wincing at having talked this much. "He has to insist. Otherwise it's just... words."
+<<nnpc_He "Eden">>【은는】 평소답지 않은 열의로 <<nnpc_his "Eden">> 책을 뒤적이며 반박한다. 빼곡하게 주석이 달려 있다. "늘 잘해 주기만 할 수는 없어. 둘이 행복해진 건 그가 내버려 두지 않았기 때문이잖아. 여기, 그가 동경과 사랑을 털어놓는 부분..." <<nnpc_He "Eden">>【은는】 이렇게 많이 말해 버린 걸 후회하듯 얼굴을 찡그리며 말끝을 흐린다. "그는 고집을 부려야 했어. 안 그러면 그냥... 말일 뿐이니까."
 <br><br>
 
-A firm palm plants itself on <<theStoic>>'s shoulder. <span class="red">It's Leighton.</span><<stress 6>><<gstress>>
+단단한 손바닥이 <<theStoic>>의 어깨에 얹힌다. <span class="red">레이튼이다.</span><<stress 6>><<gstress>>
 <br><br>
 
-<<link [[Next|Quietus English Leighton Lesson Poke 2]]>><</link>>
+<<link [[다음|Quietus English Leighton Lesson Poke 2]]>><</link>>
 <br>
 
 
 :: Quietus English Leighton Lesson Poke 2
 <<set _thermoDisable to true>><<effects>>
-"Many thoughts on the novel, I see. Mind sharing with the whole class?" <<nnpc_he "Leighton">> asks with a wry smile, drumming <<nnpc_his "Leighton">> fingers against <<theStoic>>'s shoulder. "I'm sure they'll appreciate your input."
+"소설에 대해 할 말이 많은 모양이군. 반 전체에게 들려줄 생각은 없나?" <<nnpc_he "Leighton">>【이가】 비꼬는 미소를 지으며 손가락으로 <<theStoic>>의 어깨를 톡톡 두드린다. "다들 네 의견을 반길 거다."
 <br><br>
 
-You watch your friend's eyes widen as <<nnpc_he "Eden">> shrinks under the touch, nails digging into <<nnpc_his "Eden">> thigh. <<nnpc_He "Eden">> shakes <<nnpc_his "Eden">> head, not daring to look up.<<trauma 6>><<gtrauma>>
+당신은 친구의 눈이 휘둥그레지는 것을 지켜본다. <<nnpc_he "Eden">>【은는】 그 손길 아래 움츠러들며 손톱을 <<nnpc_his "Eden">> 허벅지에 박는다. <<nnpc_He "Eden">>【은는】 감히 고개도 들지 못한 채 고개를 젓는다.<<trauma 6>><<gtrauma>>
 <br><br>
 
-"Good." Leighton nods as <<nnpc_he "Leighton">> lets go. "I'd advise you not to chat during class, unless you enjoy our time in detention." You frown as <<nnpc_he "Leighton">> walks away, leaving <<theStoic>> pale.
+"좋다." 레이튼이 손을 떼며 고개를 끄덕인다. "수업 중에는 떠들지 않는 편이 좋을 거다. 방과 후 벌을 즐기는 게 아니라면 말이다." 레이튼이 걸어가자 당신은 눈살을 찌푸린다. <<theStoic>>【은는】 얼굴이 창백해져 있다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Leighton Lesson Listen
 <<set _thermoDisable to true>><<effects>>
-The lesson passes uneventfully. You tune in and out of Leighton's explanations, casting your friends the occasional glance.
+수업은 별일 없이 흘러간다. 당신은 레이튼의 설명에 집중했다 놓쳤다 하면서, 이따금 친구들에게 눈길을 보낸다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Intro
-You enter the science classroom and take an empty seat at one of the benches as students file in.<<if $quietus.company.bailey and $quietus.company.eden>> <<TheFlinty>> and <<theStoic>> sit down on the same bench.<<elseif $quietus.company.eden>> <<TheStoic>> sits down on the same bench.<</if>>
+당신은 과학 교실에 들어가 학생들이 줄지어 들어오는 가운데 실험대 한 곳의 빈자리에 앉는다.<<if $quietus.company.bailey and $quietus.company.eden>> <<TheFlinty>>【와과】 <<theStoic>>【이가】 같은 실험대에 앉는다.<<elseif $quietus.company.eden>> <<TheStoic>>【이가】 같은 실험대에 앉는다.<</if>>
 <br><br>
 
-At the front, the science teacher stands behind a slate demonstration desk, setting out glass beakers and metal stands. <<quietusScienceTeacher "He">> adjusts a stack of lab sheets while the rest of the class settles into place.
+앞쪽에서는 과학 교사가 슬레이트 상판의 시연대 뒤에 서서 유리 비커와 금속 스탠드를 늘어놓고 있다. <<quietusScienceTeacher "He">>【은는】 나머지 학생들이 자리를 잡는 동안 실험 용지 뭉치를 가지런히 정리한다.
 <br><br>
 
-Chatter dies down as <<quietusScienceTeacher "he">> turns towards the room, resting both hands on the edge of the bench.
+<<quietusScienceTeacher "he">>【이가】 교실 쪽으로 돌아서서 두 손으로 실험대 가장자리를 짚자 웅성거림이 잦아든다.
 <br><br>
 
-"Goggles on," <<quietusScienceTeacher "he">> says, tapping the pair on <<quietusScienceTeacher "his">> own head. "Nobody touches a burner until I say so."
+"고글 써라." <<quietusScienceTeacher "he">>【이가】 <<quietusScienceTeacher "his">> 머리 위에 얹은 고글을 톡톡 치며 말한다. "내가 허락하기 전에는 아무도 버너에 손대지 마."
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Enter
-You enter the science classroom and take an empty bench as students file in.<<if $quietus.company.bailey and $quietus.company.eden>> <<TheFlinty>> and <<theStoic>> sit down on the same bench.<<elseif $quietus.company.eden>> <<TheStoic>> sits down on the same bench.<</if>>
+당신은 과학 교실에 들어가 학생들이 줄지어 들어오는 가운데 빈 실험대에 앉는다.<<if $quietus.company.bailey and $quietus.company.eden>> <<TheFlinty>>【와과】 <<theStoic>>【이가】 같은 실험대에 앉는다.<<elseif $quietus.company.eden>> <<TheStoic>>【이가】 같은 실험대에 앉는다.<</if>>
 <br><br>
 
 <<= either(
-	`At the front, the science teacher arranges glass beakers and metal stands across the demonstration bench. Chatter dies down as <<quietusScienceTeacher "he">> turns to face the room.
+	`앞쪽에서 과학 교사가 시연대 위에 유리 비커와 금속 스탠드를 늘어놓고 있다. <<quietusScienceTeacher "he">>【이가】 교실 쪽으로 돌아서자 웅성거림이 잦아든다.
 	<br><br>
-	<<quietusScienceTeacher "He">> pulls on <<quietusScienceTeacher "his">> goggles and waits, arms folded, until the rest of the class does the same.`,
-	`The science teacher is already at the demonstration bench, measuring something blue into a flask. "Goggles," <<quietusScienceTeacher "he">> says, without turning around.`,
-	`The science teacher stands at the front with a tray of test tubes, waiting for the chatter to die. When it doesn't, <<quietusScienceTeacher "he">> taps a tube with a pen until it does.`
+	<<quietusScienceTeacher "He">>【은는】 <<quietusScienceTeacher "his">> 고글을 쓰고는, 나머지 학생들이 따라 쓸 때까지 팔짱을 낀 채 기다린다.`,
+	`과학 교사는 벌써 시연대 앞에서 플라스크에 푸른 액체를 계량해 붓고 있다. "고글." <<quietusScienceTeacher "he">>【이가】 돌아보지도 않고 말한다.`,
+	`과학 교사가 시험관이 가득 담긴 쟁반을 들고 앞쪽에 서서 수다가 잦아들기를 기다린다. 그래도 잦아들지 않자, <<quietusScienceTeacher "he">>【은는】 조용해질 때까지 펜으로 시험관을 톡톡 두드린다.`
 )>>
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Safety Lecture
-At the front bench, the science teacher taps a pointer against a chart of hazard symbols.
+앞쪽 실험대에서 과학 교사가 지시봉으로 위험 기호 도표를 톡톡 두드린다.
 <br><br>
 
-"Goggles stay over your eyes, not on your foreheads," <<quietusScienceTeacher "he">> says, scanning the benches. "Tie your loose hair back. Never point a heated test tube towards another person."
+"고글은 눈 위에 써라, 이마 위가 아니라." <<quietusScienceTeacher "he">>【이가】 실험대들을 훑어보며 말한다. "긴 머리는 묶어. 가열한 시험관을 절대 사람 쪽으로 향하게 하지 마라."
 <br><br>
 
-A few students adjust their straps while <<quietusScienceTeacher "he">> walks down the aisle, checking gas taps and glassware at each station.
+<<quietusScienceTeacher "he">>【이가】 통로를 따라 걸으며 실험대마다 가스 밸브와 유리 기구를 점검하는 동안, 몇몇 학생이 고글 끈을 고쳐 맨다.
 <br><br>
 
-"Check your equipment before lighting any burner," <<quietusScienceTeacher "he">> adds, returning to the front. "Begin."
+"버너에 불을 붙이기 전에 기구부터 확인해라." <<quietusScienceTeacher "he">>【이가】 앞쪽으로 돌아가며 덧붙인다. "시작."
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Worksheet Check
-Walking between the benches, the science teacher places a printed lab sheet beside each set of glassware.
+과학 교사가 실험대 사이를 오가며 유리 기구 옆마다 인쇄된 실험 용지를 한 장씩 내려놓는다.
 <br><br>
 
-"Read the method through before touching the apparatus," <<quietusScienceTeacher "he">> instructs. "Record every observation in the table on the back."
+"기구에 손대기 전에 실험 방법을 끝까지 읽어라." <<quietusScienceTeacher "he">>【이가】 지시한다. "관찰한 건 전부 뒷면의 표에 기록해."
 <br><br>
 
-You scan the steps and set your pen beside the sheet.
+당신은 순서를 훑어보고 펜을 용지 옆에 놓는다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Bunsen Flame
-Sparks click across the laboratory as students light their Bunsen burners. You turn the collar until the yellow flame shifts into a blue cone.
+학생들이 분젠 버너에 불을 붙이자 실험실 곳곳에서 점화 소리가 딸깍거린다. 당신은 노란 불꽃이 푸른 원뿔로 바뀔 때까지 조절 고리를 돌린다.
 <br><br>
 
-Passing behind your bench, the science teacher glances at the burner and gives a short nod before moving on.
+과학 교사가 당신의 실험대 뒤를 지나가며 버너를 흘깃 보고는 짧게 고개를 끄덕이고 지나간다.
 <<if $quietus.company.eden>>
 	<<if $quietus.edenDissociating>>
-		<<TheStoic>> watches the flames blankly.
+		<<TheStoic>>【은는】 멍하니 불꽃을 바라본다.
 	<<else>>
-		<<TheStoic>> watches the flames with intrigue.
+		<<TheStoic>>【은는】 흥미롭다는 듯 불꽃을 바라본다.
 	<</if>>
 <</if>>
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Goggle Reminder
 <<generates1>>
 
-A <<person1>><<person>> at the next bench pushes <<person1>><<his>> safety goggles up onto <<person1>><<his>> forehead while pouring liquid from a measuring cylinder.
+옆 실험대의 <<person1>><<person>>【이가】 눈금실린더의 액체를 따르면서 <<person1>><<his>> 보안경을 이마 위로 밀어 올려 놓는다.
 <br><br>
 
-"Goggles over your eyes," the science teacher calls out from the demonstration bench without looking up from <<quietusScienceTeacher "his">> notes. "Not on your hair."
+"고글은 눈 위에 써라." 과학 교사가 시연대에서 <<quietusScienceTeacher "his">> 메모에서 눈을 떼지 않은 채 소리친다. "머리 위가 아니라."
 <br><br>
 
-Muttering under <<person1>><<his>> breath, the <<person1>><<person>> pulls the strap back down.
+<<person1>><<person>>【은는】 <<person1>><<his>> 입속으로 투덜거리며 끈을 다시 끌어내린다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Titration Drop
-Holding a glass burette over a conical flask, you add clear liquid drop by drop while swirling the base.
+당신은 유리 뷰렛을 삼각 플라스크 위에 들고, 바닥을 빙글빙글 돌리며 투명한 액체를 한 방울씩 떨어뜨린다.
 <br><br>
 
-One final drop turns the pale solution bright pink. You shut off the tap and jot the reading down in your margin.
+마지막 한 방울에 연한 용액이 선명한 분홍색으로 변한다. 당신은 콕을 잠그고 눈금을 여백에 적는다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Microscope Slide
-"Turn the coarse focus wheel away from the stage so you do not crack the slide," the science teacher calls out from the front bench.
+"조동 나사는 재물대에서 멀어지는 방향으로 돌려라. 슬라이드가 깨지지 않게." 과학 교사가 앞쪽 실험대에서 소리친다.
 <br><br>
 
-You lower your eye to the eyepiece and adjust the dial until crisp cell walls come into view, sketching the shapes into your notebook.
+당신은 접안렌즈에 눈을 대고 초점 다이얼을 돌려 또렷한 세포벽이 보이게 한 다음, 그 모양을 공책에 그린다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Spill Wipe
 <<generates1>>
 
-Beside you, a <<person1>><<person>> knocks a measuring cylinder with <<person1>><<his>> elbow, sending water across your notebook and lab sheet.<<stress 3>><<gstress>>
+옆자리의 <<person1>><<person>>【이가】 팔꿈치로 눈금실린더를 치는 바람에 물이 당신의 공책과 실험 용지 위로 쏟아진다.<<stress 3>><<gstress>>
 <br><br>
 
 <<if $quietus.company.bailey>>
-	<<TheFlinty>> grabs your arm and pulls you back from the bench before the water reaches your lap.
+	<<TheFlinty>>【이가】 물이 당신 무릎에 닿기 전에 당신의 팔을 붙잡아 실험대에서 끌어당긴다.
 	<br><br>
 <</if>>
 
-"Watch out," the <<person1>><<person>> mutters, grabbing a handful of paper towels from the dispenser.
+"조심해." <<person1>><<person>>【이가】 중얼거리며 휴지걸이에서 종이 타월을 한 움큼 뽑아 든다.
 <br><br>
 
-<<link [[Help mop it up|Quietus Science Spill Help]]>><</link>>
+<<link [[같이 닦는다|Quietus Science Spill Help]]>><</link>>
 <br>
-<<link [[Move your things aside|Quietus Science Spill Move]]>><</link>>
+<<link [[물건을 치운다|Quietus Science Spill Move]]>><</link>>
 <br>
 
 
 :: Quietus Science Spill Help
 <<set _thermoDisable to true>><<effects>>
 
-You press paper towels over the puddle until the bench dries. The <<person1>><<person>> tosses the wet wad into the bin.
+당신은 실험대가 마를 때까지 종이 타월로 물웅덩이를 눌러 닦는다. <<person1>><<person>>【은는】 젖은 뭉치를 쓰레기통에 던진다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Spill Move
 <<set _thermoDisable to true>><<effects>>
 
-You lift your notebook and pen out of reach while the <<person1>><<person>> wipes down the wet slate on <<person1>><<his>> own.
+당신이 공책과 펜을 손이 닿지 않는 곳으로 치우는 동안, <<person1>><<person>>【은는】 젖은 슬레이트를 <<person1>><<his>> 손으로 직접 닦아 낸다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Circuit Build
-Clipping copper leads between a battery pack, a switch, and a small bulb, you press the switch down.
+구리선을 건전지 상자와 스위치, 작은 전구에 물려 이은 뒤, 당신은 스위치를 누른다.
 <br><br>
 
-A steady glow lights the filament. You record the needle reading on the ammeter beside it.
+필라멘트에 환한 불이 안정적으로 들어온다. 당신은 옆에 놓인 전류계의 바늘이 가리키는 눈금을 기록한다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Filter Funnel
-Folding a circle of filter paper into a cone, you seat it inside a glass funnel and pour a cloudy mixture through.
+당신은 여과지를 원뿔 모양으로 접어 유리 깔때기에 끼우고, 뿌연 혼합물을 부어 넣는다.
 <br><br>
 
-Clear liquid drips into the beaker below while dark residue collects along the paper.
+아래 비커로 맑은 액체가 똑똑 떨어지고, 검은 찌꺼기는 종이 위에 쌓인다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Balance Scale
-Tapping fine white crystals onto a paper boat on the digital scale, you watch the numbers climb until they hit the exact mass on your sheet.
+당신은 전자저울 위의 종이배에 고운 흰 결정을 톡톡 덜어 넣으며, 숫자가 활동지에 적힌 질량에 딱 맞을 때까지 올라가는 것을 지켜본다.
 <br><br>
 
-You tip the sample into a dry beaker and brush stray grains off the pan.
+당신은 시료를 마른 비커에 옮겨 담고, 저울 접시에 흩어진 알갱이를 털어낸다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Diagram Copy
-Chalk scratches across the blackboard as the science teacher sketches a cross-section of a leaf and labels each layer.
+과학 교사가 잎의 단면을 칠판에 그리고 층마다 이름을 적어 넣는 동안, 분필이 칠판을 사각사각 긁는다.
 <br><br>
 
-"Copy the diagram into your books," <<quietusScienceTeacher "he">> says, setting the chalk down. "Use a ruler for your label lines."
+"그림을 공책에 옮겨 그려라." <<quietusScienceTeacher "he">>【이가】 분필을 내려놓으며 말한다. "표시선은 자로 그어라."
 <br><br>
 
-You rule neat lines down the margin of your page.
+당신은 공책 여백에 자로 반듯하게 선을 긋는다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Glassware Washing
-Holding your used test tubes under the cold tap, you scrub the insides with a wire brush before setting them upside down on the drying rack.
+당신은 쓴 시험관을 찬물 아래에 대고 철솔로 안쪽을 문지른 다음, 건조대에 거꾸로 세워 둔다.
 <br><br>
 
-You wipe the water spots off the slate bench.
+당신은 석판 실험대에 남은 물얼룩을 닦아낸다.
 <<if $quietus.company.eden>>
 	<<if $quietus.edenDissociating>>
-		<<TheStoic>> stares at the wall.
+		<<TheStoic>>【은는】 벽을 멍하니 바라본다.
 	<<elseif $quietus.company.bailey>>
-		<<TheStoic>> and <<theFlinty>> help wipe up.
+		<<TheStoic>>【와과】 <<theFlinty>>【이가】 함께 닦는다.
 	<<else>>
-		<<TheStoic>> helps wipe up.
+		<<TheStoic>>【이가】 함께 닦는다.
 	<</if>>
 <</if>>
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Demonstration
-"Eyes to the front," the science teacher says, dropping a grey pellet into a glass trough of water on the demonstration bench.
+"앞을 봐라." 과학 교사가 시연대 위 유리 수조의 물에 회색 알갱이 하나를 떨어뜨리며 말한다.
 <br><br>
 
-The metal fizzes across the surface, trailing white vapour before vanishing with a pop. You jot down your observations on your sheet.
+금속이 수면 위를 지지직 내달리며 흰 증기를 길게 끌다가 퐁 하고 사라진다. 당신은 관찰한 내용을 활동지에 적는다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Lab Sheet After
-Walking between the lab benches, the science teacher sets a printed worksheet beside each tray of glassware.
+과학 교사가 실험대 사이를 돌며 유리 기구가 놓인 쟁반마다 인쇄된 활동지를 한 장씩 올려 둔다.
 <br><br>
 
-"Record all measurements to two decimal places," <<quietusScienceTeacher "he">> says, returning to the front desk. "Include units in every column."
+"모든 측정값은 소수점 둘째 자리까지 기록해라." <<quietusScienceTeacher "he">>【이가】 앞쪽 책상으로 돌아가며 말한다. "표의 모든 칸에 단위를 적어라."
 <br><br>
 
-You draw a ruled table in your notebook and copy down the headings.
+당신은 공책에 줄 친 표를 그리고 머리글을 옮겨 적는다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Lab End
-"Turn off all gas taps and return your glassware to the trays," the science teacher announces from the front desk. "No one leaves until every bench is clear."
+"가스 밸브는 모두 잠그고, 유리 기구는 쟁반에 되돌려 놓아라." 과학 교사가 앞쪽 책상에서 알린다. "실험대가 전부 정리되기 전에는 아무도 못 나간다."
 <br><br>
 
-You check the valve beside your station, stack your equipment on the tray, and take off your goggles.
+당신은 자리 옆 밸브를 확인하고, 기구를 쟁반에 쌓아 올리고, 보안경을 벗는다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping River Intro
-You enter the housekeeping classroom and take a spot as students file in. <<TheStoic>> stands at the worktop nearby.
+당신은 가사 교실에 들어와 학생들이 줄줄이 들어오는 사이 자리를 잡는다. <<TheStoic>>【이가】 근처 조리대 앞에 서 있다.
 <br><br>
 
-River teaches both housekeeping and maths at school, and <<nnpc_his "River">> piercing blue eyes scrutinise every corner of the room. <<if C.npc.River.pronoun is "m">>Short brown hair frames <<nnpc_his "River">> sharp features<<else>>Long brown hair falls past <<nnpc_his "River">> shoulders<</if>> as <<nnpc_he "River">> checks the worktops at the front.
+리버는 학교에서 가사와 수학을 모두 가르치며, <<nnpc_his "River">> 날카로운 푸른 눈이 교실 구석구석을 샅샅이 살핀다. <<nnpc_he "River">>【이가】 앞쪽 조리대를 점검하는 동안, <<if C.npc.River.pronoun is "m">>짧은 갈색 머리가 <<nnpc_his "River">> 각진 얼굴선을 감싼다<<else>>긴 갈색 머리가 <<nnpc_his "River">> 어깨 아래로 드리운다<</if>>.
 <br><br>
 
-Few students dare misbehave under River's watch. Silence settles over the room before <<nnpc_he "River">> even speaks.
+리버의 눈앞에서 감히 말썽을 부리는 학생은 드물다. <<nnpc_he "River">>【이가】 입을 열기도 전에 교실에 정적이 내려앉는다.
 <br><br>
 
-"Aprons on," River says, resting both hands on the counter. "Then wash your hands."
+"앞치마 둘러." 리버가 두 손을 조리대에 짚고 말한다. "그다음에 손 씻어."
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Enter
-You enter the housekeeping classroom and take a spot at a workstation as students file in.<<if $quietus.company.eden>> <<TheStoic>> stands at the worktop nearby.<</if>>
+당신은 가사 교실에 들어와 학생들이 줄줄이 들어오는 사이 작업대에 자리를 잡는다.<<if $quietus.company.eden>> <<TheStoic>>【이가】 근처 조리대 앞에 서 있다.<</if>>
 <br><br>
 
 <<= either(
-	`River holds up an apron and waits. One by one, the class reaches for theirs.`,
-	`River walks the rows, straightening each set of utensils by a fraction of an inch. Nobody touches theirs until <<nnpc_he "River">> reaches the front again.`,
-	`River ties on <<nnpc_his "River">> own apron and looks at the clock. "Aprons," <<nnpc_he "River">> says. The class scrambles.`
+	`리버가 앞치마를 들어 올리고 기다린다. 반 아이들이 하나둘 자기 앞치마로 손을 뻗는다.`,
+	`리버가 줄 사이를 돌며 조리 도구를 한 치씩 바로잡는다. <<nnpc_he "River">>【이가】 다시 앞쪽에 설 때까지 아무도 자기 도구에 손대지 않는다.`,
+	`리버가 자기 앞치마를 묶고 시계를 본다. "앞치마." <<nnpc_he "River">>【이가】 말한다. 반 아이들이 허둥지둥 움직인다.`
 )>>
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Safety Lecture
-River taps a folded sheet of paper against the front counter and waits for the room to fall quiet.
+리버가 접은 종이를 앞쪽 조리대에 톡톡 두드리며 교실이 조용해지기를 기다린다.
 <br><br>
 
-"Before anyone lights a hob, we will review kitchen safety," River instructs. "Pan handles stay turned inward. Wet cloths never touch hot trays. Hair stays tied back."
+"가스레인지에 불을 붙이기 전에 주방 안전 수칙부터 짚는다." 리버가 지시한다. "냄비 손잡이는 안쪽으로 돌려놓는다. 젖은 행주는 뜨거운 쟁반에 절대 닿게 하지 않는다. 머리는 묶는다."
 <br><br>
 
-A few students exchange glances while River walks down the rows, checking each workstation for stray towels and loose sleeves.
+리버가 줄 사이를 걸으며 작업대마다 방치된 수건과 헐렁한 소매가 없는지 살피는 동안, 몇몇 학생이 서로 눈치를 본다.
 <br><br>
 
-"Ignorance does not prevent burns," River adds, returning to the front. "Set up your stations."
+"몰랐다고 화상을 안 입는 건 아니야." 리버가 앞쪽으로 돌아오며 덧붙인다. "각자 자리를 준비해."
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Recipe Notes
-River taps a finger against a wall chart of measurements.
+리버가 벽에 붙은 계량표를 손가락으로 톡톡 두드린다.
 <br><br>
 
-"Measure carefully," River instructs. "Guessing ruins a batch."
+"정확하게 재라." 리버가 지시한다. "눈대중으로 하면 한 판을 통째로 망쳐."
 <br><br>
 
-You check the figures on your sheet and line up your ingredients.
+당신은 활동지의 수치를 확인하고 재료를 나란히 늘어놓는다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Worksheet Check
-River sets a stack of printed sheets down across the workstations. "Read the instructions on the front page. Start once your station is clear."
+리버가 인쇄된 종이 뭉치를 작업대마다 내려놓는다. "첫 장의 안내문을 읽어. 자리를 정리했으면 시작해."
 <br><br>
 
-You scan the steps and set your pen beside the sheet.
+당신은 순서를 훑어보고 펜을 활동지 옆에 내려놓는다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Marked Work
-River walks between the workstations, laying a marked sheet face-down on each one. You turn yours over.
+리버가 작업대 사이를 돌며 채점한 종이를 엎어서 하나씩 올려 둔다. 당신은 자기 종이를 뒤집는다.
 <br><br>
 
 <<rng 3>>
 <<switch $rng>>
 	<<case 1>>
-		There's a <span class="lblue">B</span> at the top.
+		맨 위에 <span class="lblue">B</span>가 적혀 있다.
 		<br><br>
 	<<case 2>>
-		There's an <span class="teal">A</span> at the top.<<stress -3>><<lstress>>
+		맨 위에 <span class="teal">A</span>가 적혀 있다.<<stress -3>><<lstress>>
 		<br><br>
 	<<case 3>>
-		There's a <span class="purple">D</span> at the top, and red ink down both margins.<<stress 3>><<gstress>>
+		맨 위에 <span class="purple">D</span>가 적혀 있고, 양쪽 여백이 붉은 잉크로 가득하다.<<stress 3>><<gstress>>
 		<br><br>
 <</switch>>
 
 <<if $quietus.company.eden>>
 	<<if $quietus.edenDissociating>>
-		<<TheStoic>>'s sheet lies where River left it. You lift the corner.
+		<<TheStoic>>의 종이는 리버가 놓고 간 자리에 그대로 있다. 당신은 모서리를 살짝 들춘다.
 		<<rng 2>>
 		<<if $rng is 1>>
-			It's a <span class="purple">D</span>.
+			<span class="purple">D</span>다.
 		<<else>>
-			It's an <span class="red">F</span>.
+			<span class="red">F</span>다.
 		<</if>>
-		<<nnpc_He "Eden">> doesn't seem to care.
+		<<nnpc_He "Eden">>【은는】 신경 쓰지 않는 듯하다.
 		<br><br>
 	<<else>>
-		You glance at <<theStoic>>'s sheet. <<nnpc_He "Eden">> got a <span class="lblue">B</span>.
+		당신은 <<theStoic>>의 종이를 힐끗 본다. <<nnpc_He "Eden">>【은는】 <span class="lblue">B</span>를 받았다.
 		<br><br>
 	<</if>>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Sink Clear
-You stack the last clean dishes on the drainer and wipe the rim of the sink.
+당신은 마지막 깨끗한 그릇을 건조대에 쌓고 싱크대 가장자리를 닦는다.
 <br><br>
 
-Your station sits clear and ready for inspection.
+당신의 자리가 말끔하게 정리되어, 검사를 받을 준비가 끝났다.
 <br><br>
 
-<<link [[Next|Quietus Housekeeping River Inspection]]>><</link>>
+<<link [[다음|Quietus Housekeeping River Inspection]]>><</link>>
 <br>
 
 
 :: Quietus Housekeeping River Inspection
 <<set _thermoDisable to true>><<effects>>
 
-River stops beside your station, looking over your tidy worktop in silence.
+리버가 당신의 자리 옆에 멈춰 서서, 깔끔한 조리대를 말없이 훑어본다.
 <br><br>
 
-After a brief pause, River nods. "Tidy. Carry on."<<stress -3>><<lstress>>
+잠시 뜸을 들인 뒤 리버가 고개를 끄덕인다. "깔끔하군. 계속해."<<stress -3>><<lstress>>
 <br><br>
 
 <<if $quietus.company.eden>>
-	River then looks over <<theStoic>>'s workbench,
+	이어서 리버는 <<theStoic>>의 작업대를 살핀다.
 	<<if $quietus.edenDissociating>>
-		which has barely been cleaned. <<nnpc_He "River">> is unimpressed.
+		거의 닦지 않은 상태다. <<nnpc_He "River">>【은는】 못마땅한 기색이다.
 	<<else>>
-		which is relatively clean. <<nnpc_He "River">> points out some grime, but otherwise calls it adequate.
+		비교적 깨끗한 편이다. <<nnpc_He "River">>【은는】 군데군데 남은 때를 짚지만, 그 외에는 이만하면 됐다고 한다.
 	<</if>>
 	<br><br>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Chopping Board
-River walks past your workstation, eyeing your neat cuts and clean board.
+리버가 당신의 작업대 옆을 지나가며 단정하게 썰어 놓은 재료와 깨끗한 도마를 눈여겨본다.
 <br><br>
 
-"Good knife control," River says. "Keep the pace."
+"칼질이 좋군." 리버가 말한다. "속도 유지해."
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Scones 1
 <<generates1>>
 
-You weigh out flour, butter, and sugar onto your worktop. Pinching the butter into the flour with your fingertips, you work the mixture until it resembles fine breadcrumbs.
+당신은 밀가루, 버터, 설탕을 작업대 위에 달아 놓는다. 손끝으로 버터를 밀가루에 비벼 섞어, 고운 빵가루처럼 될 때까지 반죽한다.
 <br><br>
 
-While you pour milk into the centre of the bowl, a <<person1>><<person>> leans over from the neighbouring station and knocks your measuring jug, splashing milk across your fingers.
+당신이 그릇 한가운데에 우유를 붓는 사이, 옆 작업대에서 <<person1>><<person>>【이가】 몸을 기울이며 계량 컵을 건드리는 바람에 우유가 당신의 손가락 위로 튄다.
 <br><br>
 
-"Oops," <<person1>><<he>> mutters with a smirk. "Slippery."
+"어이쿠." <<person1>><<he>>【이가】 비웃으며 중얼거린다. "미끄럽네."
 <br><br>
 
-<<link [[Wipe your hands and ignore <<person1>><<him>>|Quietus Housekeeping Scones 2]]>><<set $phase to "ignore">><</link>>
+<<link [[손을 닦고 <<person1>><<him>>【을를】 무시한다|Quietus Housekeeping Scones 2]]>><<set $phase to "ignore">><</link>>
 <br>
-<<link [[Flick a drop back at <<person1>><<him>>|Quietus Housekeeping Scones 2]]>><<set $phase to "flick">><</link>>
+<<link [[<<person1>><<him>>에게 우유 한 방울을 튕겨 돌려준다|Quietus Housekeeping Scones 2]]>><<set $phase to "flick">><</link>>
 <br>
 
 
@@ -1375,41 +1374,41 @@ While you pour milk into the centre of the bowl, a <<person1>><<person>> leans o
 <<set _thermoDisable to true>><<effects>>
 
 <<if $phase is "ignore">>
-	You dry your fingers on a towel and keep working without looking up. The <<person1>><<person>> grins and turns back to <<person1>><<his>> own station.
+	당신은 수건에 손가락을 닦고 고개도 들지 않은 채 하던 일을 계속한다. <<person1>><<person>>【은는】 씩 웃더니 <<person1>><<his>> 자리로 고개를 돌린다.
 	<br><br>
 <<else>>
-	Flicking a drop of milk onto <<person1>><<his>> sleeve, you catch <<person1>><<him>> off guard. The <<person1>><<person>> scowls and wipes <<person1>><<himself>> down as River glances across the room.<<control 10>><<gcontrol>>
+	당신은 우유 한 방울을 <<person1>><<his>> 소매에 튕겨 <<person1>><<him>>【을를】 놀라게 한다. 리버가 교실 맞은편에서 시선을 돌리는 사이, <<person1>><<person>>【은는】 인상을 쓰며 <<person1>><<himself>>【을를】 닦아낸다.<<control 10>><<gcontrol>>
 	<br><br>
 <</if>>
 
-Pressing the soft dough onto a floured board, you cut out neat rounds, brush the tops, and slide the tray into the oven.
+부드러운 반죽을 밀가루 뿌린 도마에 눌러 펴고, 깔끔한 원형으로 잘라낸 다음 윗면을 솔질하고 쟁반째 오븐에 밀어 넣는다.
 <br><br>
 
-River pauses beside your counter as the scones rise and turn golden. Inspecting the tray with a sharp gaze, <<nnpc_he "River">> gives a curt nod. "Good texture."
+스콘이 부풀어 노릇하게 익어갈 즈음 리버가 당신의 작업대 옆에 멈춰 선다. 날카로운 눈으로 쟁반을 살피던 <<nnpc_he "River">>【이가】 짧게 고개를 끄덕인다. "식감 좋군."
 <br><br>
 
-You transfer the warm scones onto a wire rack, scrub the flour off your board, and wipe down the worktop until it shines.
+당신은 따뜻한 스콘을 식힘망으로 옮기고, 도마의 밀가루를 문질러 닦고, 조리대가 반들반들해질 때까지 닦는다.
 <br><br>
 
-<<link [[Next|Quietus Housekeeping Tasting]]>><<endevent>><</link>>
+<<link [[다음|Quietus Housekeeping Tasting]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Pancakes 1
 <<generates1>>
 
-Sifting flour into a deep bowl, you crack an egg into the well and whisk in milk bit by bit until a smooth, thin batter forms without lumps.
+당신은 깊은 그릇에 밀가루를 체로 치고, 가운데를 파서 달걀을 깨 넣은 다음 우유를 조금씩 섞으며 휘젓는다. 덩어리 없이 매끄럽고 묽은 반죽이 만들어진다.
 <br><br>
 
-Beside you, a <<person1>><<person>> frowns down at <<person1>><<his>> mixing bowl, stirring a thick, clumpy paste with a fork.
+옆에서는 <<person1>><<person>>【이가】 자기 믹싱볼을 내려다보며 인상을 찌푸린 채, 포크로 되직하고 뭉친 반죽을 젓고 있다.
 <br><br>
 
-"Why does mine look like porridge?" <<person1>><<he>> mutters, tapping the fork against the rim.
+"내 건 왜 죽처럼 생겼지?" <<person1>><<he>>【이가】 포크로 그릇 가장자리를 톡톡 치며 중얼거린다.
 <br><br>
 
-<<link [[Give advice|Quietus Housekeeping Pancakes 2]]>><<set $phase to "help">><</link>>
+<<link [[조언해 준다|Quietus Housekeeping Pancakes 2]]>><<set $phase to "help">><</link>>
 <br>
-<<link [[Focus on your own bowl|Quietus Housekeeping Pancakes 2]]>><<set $phase to "ignore">><</link>>
+<<link [[내 그릇에 집중한다|Quietus Housekeeping Pancakes 2]]>><<set $phase to "ignore">><</link>>
 <br>
 
 
@@ -1417,70 +1416,70 @@ Beside you, a <<person1>><<person>> frowns down at <<person1>><<his>> mixing bow
 <<set _thermoDisable to true>><<effects>>
 
 <<if $phase is "help">>
-	"Add the milk in small splashes and whisk between each pour," you say.
+	"우유를 조금씩 붓고, 부을 때마다 잘 저어줘." 당신이 말한다.
 	<br><br>
 
-	Giving a brief nod, the <<person1>><<person>> reaches for the measuring jug. "Alright, I'll give it a try."
+	<<person1>><<person>>【은는】 짧게 고개를 끄덕이고 계량 컵에 손을 뻗는다. "알았어, 해볼게."
 	<br><br>
 
-	You turn back to your station.
+	당신은 다시 자기 자리로 돌아선다.
 	<br><br>
 <<else>>
-	You keep your eyes on your own bowl and carry on whisking. Clicking <<person1>><<his>> tongue, the <<person1>><<person>> dumps a splash of milk into the paste anyway.
+	당신은 자기 그릇에서 눈을 떼지 않고 계속 젓는다. <<person1>><<person>>【은는】 혀를 차더니 어쨌든 반죽에 우유를 왈칵 들이붓는다.
 	<br><br>
 <</if>>
 
-Ladling batter into your hot pan, you tilt it to coat the base and flip each pancake once bubbles break across the surface.
+당신은 달궈진 팬에 반죽을 국자로 떠 붓고, 팬을 기울여 바닥을 덮은 다음 표면에서 기포가 터지면 팬케이크를 한 번 뒤집는다.
 <br><br>
 
-River stops behind you as you stack the golden rounds onto a warm plate. "Even colour," <<nnpc_he "River">> remarks, eyes on the stack. "Keep the rim of the pan clean."
+당신이 노릇한 원형 팬케이크를 따뜻한 접시에 쌓는 동안 리버가 뒤에 멈춰 선다. "색이 고르군." <<nnpc_he "River">>【이가】 쌓은 팬케이크에서 눈을 떼지 않고 말한다. "팬 가장자리는 깨끗하게 유지해."
 <br><br>
 
-You wipe a stray drip from the pan's edge with a folded cloth.
+당신은 접은 행주로 팬 가장자리에 흘러내린 반죽 방울을 닦아낸다.
 <br><br>
 
-<<link [[Next|Quietus Housekeeping Tasting]]>><<endevent>><</link>>
+<<link [[다음|Quietus Housekeeping Tasting]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Apple Pie 1
-Peeling crisp apples over a bowl, you core and slice them into even wedges before tossing them with sugar and spice.
+당신은 그릇 위에서 아삭한 사과 껍질을 벗기고, 씨를 도려내 고른 조각으로 썬 다음 설탕과 향신료에 버무린다.
 <br><br>
 
-You roll the chilled pastry out on a cool surface, then line a shallow dish, pile the apples inside, and crimp a pastry lid around the rim.
+당신은 차게 식힌 반죽을 서늘한 작업대 위에서 밀어 펴고, 얕은 접시에 깔고 사과를 수북이 담은 다음, 가장자리를 따라 파이 뚜껑을 눌러 붙인다.
 <br><br>
 
-<<link [[Next|Quietus Housekeeping Apple Pie 2]]>><</link>>
+<<link [[다음|Quietus Housekeeping Apple Pie 2]]>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Apple Pie 2
 <<set _thermoDisable to true>><<effects>>
 
-River stops at your workstation, examining the crimped edges and the vents cut into the lid.
+리버가 당신의 작업대에 멈춰 서서, 눌러 붙인 가장자리와 뚜껑에 낸 숨구멍을 살핀다.
 <br><br>
 
-"Neat seal," River says. "Trim the excess pastry closer next time so it does not catch."<<stress -3>><<lstress>>
+"이음매가 깔끔하군." 리버가 말한다. "다음엔 남는 반죽을 더 바짝 잘라내. 안 그러면 걸려."<<stress -3>><<lstress>>
 <br><br>
 
-You then brush the pastry top with milk, and set the dish in the oven. You gather your peelings, wash the rolling pin, and scrub down the worktop.
+당신은 파이 윗면에 우유를 솔로 바르고 접시를 오븐에 넣는다. 껍질 부스러기를 모으고, 밀대를 씻고, 조리대를 박박 닦는다.
 <br><br>
 
-<<link [[Next|Quietus Housekeeping Tasting]]>><</link>>
+<<link [[다음|Quietus Housekeeping Tasting]]>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Bread 1
-Mixing flour, salt, and yeast with warm water, you turn the rough dough onto a floured counter and knead it with the heels of your hands until smooth and elastic.
+당신은 밀가루, 소금, 이스트를 따뜻한 물과 섞어 거친 반죽을 밀가루 뿌린 작업대 위에 쏟고, 매끄럽고 탄력이 생길 때까지 손바닥 아랫부분으로 치댄다.
 <br><br>
 
-Covering the bowl with a damp tea towel, you set the dough aside to rise while you grease a tin and heat the oven.
+당신은 그릇에 젖은 행주를 덮어 반죽이 부풀도록 한쪽에 두고, 틀에 기름을 바르고 오븐을 예열한다.
 <br><br>
 
-River walks past, lifting a corner of your towel to check the dough. "Needs a few more minutes before shaping," River instructs, voice clipped. "Do not rush it."
+리버가 지나가며 행주 한 귀퉁이를 들어 반죽을 확인한다. "모양을 잡기엔 몇 분 더 있어야 해." 리버가 딱딱 끊는 목소리로 지시한다. "서두르지 마."
 <br><br>
 
-<<link [[Next|Quietus Housekeeping Bread 2]]>><</link>>
+<<link [[다음|Quietus Housekeeping Bread 2]]>><</link>>
 <br>
 
 
@@ -1488,34 +1487,34 @@ River walks past, lifting a corner of your towel to check the dough. "Needs a fe
 <<set _thermoDisable to true>><<effects>>
 <<generates1>>
 
-You shape the risen dough into a tight loaf and tuck it into the tin. Beside you, a <<person1>><<person>> bumps your elbow as you lift the tin, sending a puff of flour across your worktop.<<stress 3>><<gstress>>
+당신은 부푼 반죽을 단단한 덩어리로 빚어 틀에 넣는다. 당신이 틀을 들어 올릴 때 옆에 있던 <<person1>><<person>>【이가】 팔꿈치를 치는 바람에, 밀가루가 훅 날려 조리대 위에 퍼진다.<<stress 3>><<gstress>>
 <br><br>
 
-"Careful," <<person1>><<he>> snickers, stepping back as River turns around.
+"조심해." <<person1>><<he>>【이가】 킥킥대며, 리버가 돌아보자 슬쩍 물러선다.
 <br><br>
 
-You slide the tin into the oven and wait. Once baked, the loaf comes out with a crisp brown crust that sounds hollow when tapped. You sweep the leftover flour into the bin and wipe the counter dry.
+당신은 틀을 오븐에 밀어 넣고 기다린다. 다 구워진 빵은 겉이 바삭하고 갈색이며, 두드리면 속이 빈 소리가 난다. 당신은 남은 밀가루를 쓰레기통에 쓸어 담고 조리대를 물기 없이 닦는다.
 <br><br>
 
-<<link [[Next|Quietus Housekeeping Tasting]]>><<endevent>><</link>>
+<<link [[다음|Quietus Housekeeping Tasting]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Flapjacks 1
 <<generates1>>
 
-Melting butter, sugar, and syrup together in a heavy saucepan, you stir over a low flame until the mixture turns glossy, then fold in the oats and press it into a tin before sliding it into the oven.
+당신은 묵직한 소스팬에 버터, 설탕, 시럽을 함께 녹이고 약한 불에서 윤기가 돌 때까지 저은 다음, 귀리를 넣고 섞어 틀에 눌러 담은 뒤 오븐에 밀어 넣는다.
 <br><br>
 
-While your tin bakes in the oven, you wash the sticky saucepan at the sink.
+틀이 오븐에서 구워지는 동안, 당신은 싱크대에서 끈적한 소스팬을 씻는다.
 <br><br>
 
-A <<person1>><<person>> walks past and drops a greasy spoon straight into your clean rinsing water.<<stress 3>><<gstress>>
+<<person1>><<person>>【이가】 지나가다 기름진 숟가락을 당신의 깨끗한 헹굼물에 그대로 떨어뜨린다.<<stress 3>><<gstress>>
 <br><br>
 
-<<link [[Fish it out without a word|Quietus Housekeeping Flapjacks 2]]>><<set $phase to "ignore">><</link>>
+<<link [[말없이 건져 낸다|Quietus Housekeeping Flapjacks 2]]>><<set $phase to "ignore">><</link>>
 <br>
-<<link [[Toss it back at <<person1>><<him>>|Quietus Housekeeping Flapjacks 2]]>><<set $phase to "toss">><</link>>
+<<link [[<<person1>><<him>>에게 도로 던진다|Quietus Housekeeping Flapjacks 2]]>><<set $phase to "toss">><</link>>
 <br>
 
 
@@ -1523,33 +1522,33 @@ A <<person1>><<person>> walks past and drops a greasy spoon straight into your c
 <<set _thermoDisable to true>><<effects>>
 
 <<if $phase is "ignore">>
-	You lift the spoon out by the handle and drop it onto the draining board before emptying the murky water. Smirking, the <<person1>><<person>> walks off towards <<person1>><<his>> station.
+	당신은 숟가락을 손잡이째 건져 물받이에 내려놓고 탁해진 물을 비운다. <<person1>><<person>>【은는】 비웃으며 <<person1>><<his>> 자리로 걸어간다.
 	<br><br>
 <<else>>
-	Grabbing the handle, you flick the wet spoon back onto <<person1>><<his>> worktop, spattering soapy drops across <<person1>><<his>> apron. The <<person1>><<person>> scowls and snatches it up as River glances down the aisle.<<control 10>><<gcontrol>>
+	당신은 손잡이를 쥐고 젖은 숟가락을 <<person1>><<his>> 조리대로 튕겨, 비눗물 방울을 <<person1>><<his>> 앞치마에 흩뿌린다. 리버가 통로 쪽을 내려다보는 사이, <<person1>><<person>>【은는】 인상을 쓰며 숟가락을 낚아챈다.<<control 10>><<gcontrol>>
 	<br><br>
 <</if>>
 
-Pulling the golden tin from the oven, you score the warm flapjacks into neat squares before they harden.
+당신은 오븐에서 노릇한 틀을 꺼내, 굳기 전에 따뜻한 플랩잭을 깔끔한 네모로 칼집을 낸다.
 <br><br>
 
-River inspects the clean cuts and gives a single nod. "Precise."<<stress -3>><<lstress>>
+리버가 깔끔하게 잘린 단면을 살피고 한 번 고개를 끄덕인다. "정확하군."<<stress -3>><<lstress>>
 <br><br>
 
-<<link [[Next|Quietus Housekeeping Tasting]]>><<endevent>><</link>>
+<<link [[다음|Quietus Housekeeping Tasting]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Omelette 1
-Cracking eggs into a bowl, you whisk them with a pinch of salt and pepper until smooth, then set a pan on the hob to warm.
+당신은 그릇에 달걀을 깨 넣고 소금과 후추를 한 꼬집 쳐서 매끄러워질 때까지 풀어 놓은 다음, 가스레인지에 팬을 올려 달군다.
 <br><br>
 
-A small dish of grated cheese sits on the shelf above your station. The pan is hot and the eggs are ready.
+자리 위쪽 선반에 간 치즈가 담긴 작은 접시가 놓여 있다. 팬은 달아올랐고 달걀도 준비됐다.
 <br><br>
 
-<<link [[Add the cheese|Quietus Housekeeping Omelette 2]]>><<set $phase to "cheese">><</link>>
+<<link [[치즈를 넣는다|Quietus Housekeeping Omelette 2]]>><<set $phase to "cheese">><</link>>
 <br>
-<<link [[Keep it plain|Quietus Housekeeping Omelette 2]]>><<set $phase to "plain">><</link>>
+<<link [[그냥 만든다|Quietus Housekeeping Omelette 2]]>><<set $phase to "plain">><</link>>
 <br>
 
 
@@ -1557,41 +1556,41 @@ A small dish of grated cheese sits on the shelf above your station. The pan is h
 <<set _thermoDisable to true>><<effects>>
 
 <<if $phase is "cheese">>
-	You pour the eggs into the pan, scatter the cheese across the top, and tilt the pan so the edges set evenly.
+	당신은 달걀물을 팬에 붓고 윗면에 치즈를 뿌린 뒤, 가장자리가 고르게 익도록 팬을 기울인다.
 	<br><br>
 <<else>>
-	You pour the eggs into the pan and tilt it so the edges set evenly, leaving the centre soft.
+	당신은 달걀물을 팬에 붓고 가장자리가 고르게 익도록 팬을 기울여, 가운데는 부드럽게 남겨 둔다.
 	<br><br>
 <</if>>
 
-Folding the omelette over with a flick of the spatula, you slide it onto a warm plate.
+당신은 뒤집개를 휙 돌려 오믈렛을 접고 따뜻한 접시에 미끄러뜨린다.
 <br><br>
 
-River pauses at your station, studying the pale gold surface. "Not browned, not rubbery." <<nnpc_He "River">> nods. "Acceptable."<<stress -3>><<lstress>>
+리버가 당신의 자리에 멈춰 서서 연한 금빛 표면을 살핀다. "타지도 않았고, 질기지도 않군." <<nnpc_He "River">>【이가】 고개를 끄덕인다. "합격이다."<<stress -3>><<lstress>>
 <br><br>
 
-You scrape the pan clean, rinse the whisk, and wipe the egg splashes off the hob.
+당신은 팬을 말끔히 긁어내고, 거품기를 헹구고, 가스레인지에 튄 달걀을 닦는다.
 <br><br>
 
-<<link [[Next|Quietus Housekeeping Tasting]]>><</link>>
+<<link [[다음|Quietus Housekeeping Tasting]]>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Turnip Soup 1
 <<generates1>>
 
-Peeling and chopping turnips into even chunks, you soften them in a large pot with an onion, pour in stock, and bring it to a light simmer.
+당신은 순무 껍질을 벗겨 고른 크기로 썰고, 큰 냄비에 양파와 함께 넣어 부드럽게 익힌 다음, 육수를 붓고 약한 불에서 끓어오르게 한다.
 <br><br>
 
-While the pot bubbles, a <<person1>><<person>> passes behind you and turns the dial on your hob, sending the soup into a rolling boil.<<stress 3>><<gstress>>
+냄비가 보글거리는 동안 <<person1>><<person>>【이가】 당신 뒤를 지나가며 가스레인지 다이얼을 돌리는 바람에 수프가 펄펄 끓어오른다.<<stress 3>><<gstress>>
 <br><br>
 
-"Needed speeding up," <<person1>><<he>> says with a shrug, moving on.
+"좀 빨리 끓여야지." <<person1>><<he>>【이가】 어깨를 으쓱하며 말하고는 가던 길을 간다.
 <br><br>
 
-<<link [[Turn it down and stir|Quietus Housekeeping Turnip Soup 2]]>><<set $phase to "fix">><</link>>
+<<link [[불을 줄이고 젓는다|Quietus Housekeeping Turnip Soup 2]]>><<set $phase to "fix">><</link>>
 <br>
-<<link [[Keep the temperature|Quietus Housekeeping Turnip Soup 2]]>><<set $phase to "same">><</link>>
+<<link [[불 세기를 그대로 둔다|Quietus Housekeeping Turnip Soup 2]]>><<set $phase to "same">><</link>>
 <br>
 
 
@@ -1599,38 +1598,38 @@ While the pot bubbles, a <<person1>><<person>> passes behind you and turns the d
 <<set _thermoDisable to true>><<effects>>
 
 <<if $phase is "fix">>
-	You lower the heat and stir the pot, scraping the base until the soup settles back to a gentle simmer.
+	당신은 불을 줄이고 냄비 바닥을 긁으며 저어, 수프가 다시 잔잔하게 끓도록 가라앉힌다.
 	<br><br>
 <<else>>
-	You leave the pot to bubble, and a faint scorched smell creeps up from the base before you finally turn it down.<<stress 3>><<gstress>>
+	당신이 냄비를 끓는 대로 두자 바닥에서 희미하게 눌은 냄새가 올라오고, 한참 뒤에야 당신은 불을 줄인다.<<stress 3>><<gstress>>
 	<br><br>
 <</if>>
 
-Blending the soup until smooth, you season it and pour it into a warm bowl.
+당신은 수프를 매끄럽게 갈아 간을 맞추고 따뜻한 그릇에 담는다.
 <br><br>
 
-River tastes a spoonful, pausing before <<nnpc_he "River">> speaks. "Smooth. Well seasoned. Keep your eye on the heat."<<stress -3>><<lstress>>
+리버가 한 숟갈 맛을 보고, 입을 열기 전에 잠시 뜸을 들인다. "부드럽군. 간도 잘 맞아. 불 조절엔 신경 써."<<stress -3>><<lstress>>
 <br><br>
 
-You scrub the pot, rinse the blender, and wipe down the hob and worktop.
+당신은 냄비를 박박 닦고, 믹서를 헹구고, 가스레인지와 조리대를 닦는다.
 <br><br>
 
-<<link [[Next|Quietus Housekeeping Tasting]]>><<endevent>><</link>>
+<<link [[다음|Quietus Housekeeping Tasting]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Sponge Cake 1
 <<generates1>>
 
-Beating butter and sugar together in a wide bowl, you mix in eggs and fold in the flour until the batter is smooth, then divide it between two greased tins.
+당신은 넓은 그릇에 버터와 설탕을 함께 휘젓고 달걀을 섞은 다음, 반죽이 매끄러워질 때까지 밀가루를 접어 넣어 기름칠한 틀 두 개에 나눠 담는다.
 <br><br>
 
-A <<person1>><<person>> leans over from the neighbouring station, eyeing your whisk. "Mine's gone missing. Can I borrow yours?"
+옆 작업대에서 <<person1>><<person>>【이가】 몸을 기울이며 당신의 거품기를 쳐다본다. "내 건 어디 갔는지 없네. 네 거 좀 빌려도 돼?"
 <br><br>
 
-<<link [[Lend it|Quietus Housekeeping Sponge Cake 2]]>><<set $phase to "lend">><</link>>
+<<link [[빌려준다|Quietus Housekeeping Sponge Cake 2]]>><<set $phase to "lend">><</link>>
 <br>
-<<link [[Keep it|Quietus Housekeeping Sponge Cake 2]]>><<set $phase to "keep">><</link>>
+<<link [[빌려주지 않는다|Quietus Housekeeping Sponge Cake 2]]>><<set $phase to "keep">><</link>>
 <br>
 
 
@@ -1638,42 +1637,42 @@ A <<person1>><<person>> leans over from the neighbouring station, eyeing your wh
 <<set _thermoDisable to true>><<effects>>
 
 <<if $phase is "lend">>
-	You hand it over and the <<person1>><<person>> mutters thanks, returning it a little sticky a few minutes later.
+	당신이 건네자 <<person1>><<person>>【이가】 고맙다고 중얼거리고, 몇 분 뒤 조금 끈적해진 채로 돌려준다.
 	<br><br>
 <<else>>
-	"Sorry, I'm still using it," you say. Rolling <<person1>><<his>> eyes, the <<person1>><<person>> turns away and goes hunting through a drawer instead.
+	"미안, 아직 쓰는 중이야." 당신이 말한다. <<person1>><<person>>【은는】 <<person1>><<his>> 눈을 굴리며 돌아서서, 대신 서랍을 뒤지러 간다.
 	<br><br>
 <</if>>
 
-You slide the tins into the oven and wait until the sponges rise and turn golden.
+당신은 틀을 오븐에 밀어 넣고, 스펀지가 부풀어 노릇해질 때까지 기다린다.
 <br><br>
 
-River stops beside your counter as you turn them out. "Even rise, light crumb," <<nnpc_he "River">> says. "Let them cool before you fill them."
+당신이 틀에서 케이크를 꺼내는 동안 리버가 작업대 옆에 멈춰 선다. "고르게 부풀었고 결이 가볍군." <<nnpc_he "River">>【이가】 말한다. "속을 채우기 전에 식혀."
 <br><br>
 
-You sandwich the cooled sponges together with jam and cream, then wash the tins and wipe down the worktop.
+당신은 식은 스펀지 사이에 잼과 크림을 발라 겹치고, 틀을 씻고 조리대를 닦는다.
 <br><br>
 
-<<link [[Next|Quietus Housekeeping Tasting]]>><<endevent>><</link>>
+<<link [[다음|Quietus Housekeeping Tasting]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping River Cough
 <<generates1>>
 
-River paces along the stations, sampling each student's finished dish with a clean fork.
+리버가 작업대 사이를 오가며, 깨끗한 포크로 학생들이 만든 요리를 하나씩 맛본다.
 <br><br>
 
-Stopping beside a <<person1>><<person>>, River takes a single bite and freezes. <<nnpc_His "River">> eyes water before a harsh cough breaks from <<nnpc_his "River">> throat, forcing <<nnpc_him "River">> to reach for a glass of water.
+<<person1>><<person>> 옆에 멈춰 선 리버가 한 입 먹자마자 얼어붙는다. <<nnpc_His "River">> 눈에 눈물이 고이더니 거친 기침이 터져 나와, 물컵으로 손을 뻗을 수밖에 없다.
 <br><br>
 
-"Far too heavy-handed," River rasps, setting the fork down with a sharp clink. "Bin it and scrub your pan."
+"너무 거칠게 넣었어." 리버가 쉰 목소리로 말하며 포크를 쨍 소리 나게 내려놓는다. "버리고 팬 닦아."
 <br><br>
 
-Behind <<nnpc_his "River">> back, two students clamp hands over their mouths to stifle their laughs while the <<person1>><<person>> stares at the floor.
+<<nnpc_his "River">> 등 뒤에서 두 학생이 웃음을 참으려고 입을 틀어막고, <<person1>><<person>>【은는】 바닥만 쳐다본다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
@@ -1702,392 +1701,392 @@ Behind <<nnpc_his "River">> back, two students clamp hands over their mouths to 
 
 :: Quietus Housekeeping Taste Own
 
-With your station cleared, you set your finished dish in front of you and take a bite.
+자리를 정리하고 나서, 당신은 완성한 요리를 앞에 놓고 한 입 먹는다.
 <br><br>
 
 <<rng 3>>
 <<switch $rng>>
 	<<case 1>>
-		It turned out better than you expected.<<stress -3>><<lstress>>
+		기대했던 것보다 잘 나왔다.<<stress -3>><<lstress>>
 		<br><br>
 	<<case 2>>
-		It tastes fine. Nothing special, but nothing wrong with it either.
+		먹을 만하다. 특별할 건 없지만 흠잡을 데도 없다.
 		<br><br>
 	<<case 3>>
-		It is not quite right, and you can think of a few things you would change.<<stress 3>><<gstress>>
+		뭔가 딱 맞지 않다. 고쳤으면 하는 부분이 몇 가지 떠오른다.<<stress 3>><<gstress>>
 		<br><br>
 <</switch>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Taste Share
 <<generates1>>
 
-A <<person1>><<person>> from the neighbouring station eyes your dish. "Can I try some?"
+옆 작업대의 <<person1>><<person>>【이가】 당신의 요리를 힐끔거린다. "나도 한 입 먹어봐도 돼?"
 <br><br>
 
-<<link [[Share some|Quietus Housekeeping Taste Share Yes]]>><</link>>
+<<link [[나눠 준다|Quietus Housekeeping Taste Share Yes]]>><</link>>
 <br>
-<<link [[Keep it to yourself|Quietus Housekeeping Taste Share No]]>><</link>>
+<<link [[혼자 먹는다|Quietus Housekeeping Taste Share No]]>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Taste Share Yes
 <<set _thermoDisable to true>><<effects>>
 
-You cut off a small piece and hand it over. The <<person1>><<person>> chews, considering.
+당신은 작은 조각을 떼어 건넨다. <<person1>><<person>>【은는】 곰곰이 따져 보며 씹는다.
 <br><br>
 
 <<rng 2>>
 <<switch $rng>>
 	<<case 1>>
-		"Not bad," <<person1>><<he>> admits, reaching for another piece.<<stress -3>><<lstress>>
+		"나쁘지 않네." <<person1>><<he>>【이가】 인정하며 한 조각을 더 집으려 손을 뻗는다.<<stress -3>><<lstress>>
 		<br><br>
 	<<case 2>>
-		"Could be better," <<person1>><<he>> says with a shrug, finishing the bite.
+		"좀 더 잘할 수 있었겠는데." <<person1>><<he>>【이가】 어깨를 으쓱하며 남은 한 입을 마저 먹는다.
 		<br><br>
 <</switch>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Taste Share No
 <<set _thermoDisable to true>><<effects>>
 
-You pull your dish closer. The <<person1>><<person>> rolls <<person1>><<his>> eyes and wanders back to <<person1>><<his>> own station.
+당신은 접시를 자기 쪽으로 끌어당긴다. <<person1>><<person>>【은는】 눈을 굴리더니 <<person1>><<his>> 자리로 어슬렁어슬렁 돌아간다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Taste Eden
 
-You share your dish with <<theStoic>>.
+당신은 <<theStoic>>【와과】 요리를 나눠 먹는다.
 <br><br>
 
 <<if $quietus.edenDissociating>>
-	<<nnpc_He "Eden">> stares at it for a moment, then shakes <<nnpc_his "Eden">> head. It doesn't seem like <<nnpc_hes "Eden">> hungry.
+	<<nnpc_He "Eden">>【은는】 한동안 요리를 가만히 바라보다가 고개를 젓는다. 배가 고프지 않은 듯하다.
 	<br><br>
 <<else>>
-	<<nnpc_He "Eden">> takes slow bites, savouring it. "That was delicious. Thank you."<<stress -3>><<lstress>>
+	<<nnpc_He "Eden">>【은는】 음미하며 천천히 먹는다. "맛있었어. 고마워."<<stress -3>><<lstress>>
 	<br><br>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Taste River
 
-River moves along the stations with a clean fork and stops at yours.
+리버가 깨끗한 포크를 들고 작업대 사이를 돌다가 당신의 자리에서 멈춘다.
 <br><br>
 
-"Let me see," <<nnpc_he "River">> says, taking a bite and chewing while the room waits.
+"어디 보자." <<nnpc_he "River">>【이가】 한 입 먹고 씹는다. 교실 전체가 그 모습을 숨죽여 지켜본다.
 <br><br>
 
 <<rng 3>>
 <<switch $rng>>
 	<<case 1>>
-		"Solid work," <<nnpc_he "River">> says with a single nod. "Keep this standard."<<stress -3>><<lstress>>
+		"제대로 했군." <<nnpc_he "River">>【이가】 한 번 고개를 끄덕이며 말한다. "이 수준을 유지해."<<stress -3>><<lstress>>
 		<br><br>
 	<<case 2>>
-		"Adequate," <<nnpc_he "River">> says, setting the fork down. "Aim higher."
+		"무난하군." <<nnpc_he "River">>【이가】 포크를 내려놓으며 말한다. "더 높은 곳을 노려."
 		<br><br>
 	<<case 3>>
-		"Careless in places," <<nnpc_he "River">> says, tapping the plate. "Do better next time."<<stress 3>><<gstress>>
+		"군데군데 소홀했어." <<nnpc_he "River">>【이가】 접시를 톡톡 두드리며 말한다. "다음엔 더 잘해."<<stress 3>><<gstress>>
 		<br><br>
 <</switch>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Taste Trade
 <<generates1>>
 
-A <<person1>><<person>> slides <<person1>><<his>> finished dish across to your counter. "Try mine. I'll try yours."
+<<person1>><<person>>【이가】 완성한 요리를 당신의 작업대 쪽으로 밀어 준다. "내 거 먹어봐. 나도 네 거 먹어볼게."
 <br><br>
 
-<<link [[Swap|Quietus Housekeeping Taste Trade Yes]]>><</link>>
+<<link [[바꿔 먹는다|Quietus Housekeeping Taste Trade Yes]]>><</link>>
 <br>
-<<link [[Decline|Quietus Housekeeping Taste Trade No]]>><</link>>
+<<link [[거절한다|Quietus Housekeeping Taste Trade No]]>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Taste Trade Yes
 <<set _thermoDisable to true>><<effects>>
 
-You each take a bite of the other's dish.
+당신들은 서로의 요리를 한 입씩 먹는다.
 <br><br>
 
 <<rng 2>>
 <<switch $rng>>
 	<<case 1>>
-		You have to admit, it's better than yours.
+		인정할 수밖에 없다. 상대의 요리가 더 낫다.
 		<br><br>
 	<<case 2>>
-		It is a close match, and you trade a nod of mutual respect.<<stress -3>><<lstress>>
+		막상막하다. 당신들은 서로를 존중한다는 뜻으로 고개를 끄덕인다.<<stress -3>><<lstress>>
 		<br><br>
 <</switch>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Taste Trade No
 <<set _thermoDisable to true>><<effects>>
 
-"Maybe another time," you say. The <<person1>><<person>> shrugs and takes <<person1>><<his>> dish back.
+"다음에 바꿔 먹자." 당신이 말한다. <<person1>><<person>>【은는】 어깨를 으쓱하고 자기 요리를 도로 가져간다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Winter Intro
 
-You enter the history classroom and take an empty seat as students file in.<<if $quietus.company.bailey>> <<TheFlinty>> sits next to you.<</if>>
+당신은 역사 교실에 들어와 학생들이 줄줄이 들어오는 사이 빈 자리에 앉는다.<<if $quietus.company.bailey>> <<TheFlinty>>【이가】 당신 옆에 앉는다.<</if>>
 <br><br>
 
-Winter teaches history at school. <<if C.npc.Winter.pronoun is "m">>An older gentleman<<else>>An older lady<</if>>, <<nnpc_he "Winter">> carries <<nnpc_himself "Winter">> with much sophistication.
+윈터는 학교에서 역사를 가르친다. <<if C.npc.Winter.pronoun is "m">>나이 지긋한 신사<<else>>나이 지긋한 숙녀<</if>>로, <<nnpc_he "Winter">>【은는】 품위 있는 몸가짐이 몸에 배어 있다.
 <br><br>
 
-Once the room fills, Winter arrives at <<nnpc_his "Winter">> desk and sets a book onto the wood. Murmurs fade across the rows as <<nnpc_he "Winter">> clasps <<nnpc_his "Winter">> hands.
+교실이 가득 차자 윈터가 <<nnpc_his "Winter">> 책상에 도착해 책을 나무 위에 내려놓는다. <<nnpc_he "Winter">>【이가】 두 손을 맞잡자, 줄마다 웅성거림이 잦아든다.
 <br><br>
 
-"Open your textbooks," Winter says.
+"교과서를 펴라." 윈터가 말한다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Enter
-You enter the history classroom and take an empty seat as students file in.<<if $quietus.company.bailey>> <<TheFlinty>> sits next to you.<<else>> Someone else sits in <<theFlinty>>'s seat.<</if>>
+당신은 역사 교실에 들어와 학생들이 줄줄이 들어오는 사이 빈 자리에 앉는다.<<if $quietus.company.bailey>> <<TheFlinty>>【이가】 당신 옆에 앉는다.<<else>> 다른 누군가가 <<theFlinty>>의 자리에 앉아 있다.<</if>>
 <br><br>
 
 <<= either(
-	`Once the room fills, Winter arrives at <<nnpc_his "Winter">> desk and sets a book onto the wood.
+	`교실이 가득 차자 윈터가 <<nnpc_his "Winter">> 책상에 도착해 책을 나무 위에 내려놓는다.
 	<br><br>
-	"Now, where were we?" Winter leafs through the book until <<nnpc_he "Winter">> finds <<nnpc_his "Winter">> place. "Open your textbooks."`,
-	`Winter is already writing a date on the board. <<nnpc_He "Winter">> turns as the last student sits. "Textbooks, please."`,
-	`Winter sets a stack of old photographs on <<nnpc_his "Winter">> desk and waits for the room to settle. "Let's carry on," <<nnpc_he "Winter">> says, opening a textbook.`
+	"자, 어디까지 했더라?" 윈터는 <<nnpc_he "Winter">>【이가】 읽던 곳을 찾을 때까지 책장을 넘긴다. "교과서를 펴라."`,
+	`윈터는 이미 칠판에 날짜를 쓰고 있다. 마지막 학생이 자리에 앉자 <<nnpc_He "Winter">>【이가】 돌아선다. "교과서 펴 줄래?"`,
+	`윈터가 오래된 사진 뭉치를 <<nnpc_his "Winter">> 책상에 올려놓고 교실이 가라앉기를 기다린다. "계속하자." <<nnpc_he "Winter">>【이가】 교과서를 펴며 말한다.`
 )>>
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Museum Artefact
-Winter lifts a cloth off a small wooden tray on the front desk, revealing a tarnished metal coin and a shard of painted pottery.
+윈터가 앞쪽 책상 위 작은 나무 쟁반의 덮개 천을 걷자, 색이 바랜 금속 동전 하나와 채색된 도자기 파편 하나가 드러난다.
 <br><br>
 
-"These come from the town museum's archive," <<nnpc_he "Winter">> says, carrying the tray down the first aisle. "Handle them by the edges only, and pass them along."
+"마을 박물관의 보관실에서 가져온 것들이야." <<nnpc_he "Winter">>【이가】 쟁반을 들고 첫 번째 통로를 따라 내려가며 말한다. "가장자리만 잡고 다루고, 옆으로 넘겨."
 <br><br>
 
-Students lean over their desks as the tray moves row by row. You examine the worn engraving on the coin before passing it to <<if $quietus.company.bailey>><<theFlinty>>. <<nnpc_He "Bailey">> seems intrigued by it, tilting the coin in <<nnpc_his "Bailey">> hand before <<nnpc_he "Bailey">> passes it on.<<else>>your neighbour.<</if>>
+쟁반이 줄에서 줄로 넘어가는 동안 학생들이 책상 위로 몸을 숙인다. 당신은 동전에 새겨진 닳은 무늬를 살펴본 뒤 <<if $quietus.company.bailey>><<theFlinty>>에게 넘긴다. <<nnpc_He "Bailey">>【은는】 동전이 흥미로운 듯 손에서 이리저리 기울여 보다가 다음 사람에게 넘긴다.<<else>>옆자리 학생에게 넘긴다.<</if>>
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Extra Credit Presentation
 <<generates1>>
 
-Standing beside the teacher's desk with a stack of index cards, a <<person1>><<person>> clears <<person1>><<his>> throat and begins reading out a report for extra marks.
+선생님 책상 옆에 색인 카드 뭉치를 들고 선 <<person1>><<person>>【이가】 목을 가다듬고 가산점이 걸린 보고서를 읽어 내려가기 시작한다.
 <br><br>
 
-Halfway through, <<person1>><<he>> stumbles over a date and flips through <<person1>><<his>> cards in search of the right line. Winter watches from the corner of the room with hands clasped, waiting in silence until the <<person1>><<person>> finds <<person1>><<his>> place and finishes.
+중간쯤에서 <<person1>><<he>>【은는】 날짜를 더듬거리다가 알맞은 줄을 찾느라 <<person1>><<his>> 카드를 넘겨 본다. 윈터는 교실 구석에서 두 손을 맞잡고 말없이 지켜보다가, 그 <<person1>><<person>>【이가】 자리를 찾아 끝낼 때까지 기다린다.
 <br><br>
 
-Scattered applause follows as <<person1>><<he>> returns to <<person1>><<his>> seat.
+드문드문 박수가 나오고, <<person1>><<he>>【은는】 <<person1>><<his>> 자리로 돌아간다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Pop Quiz
-"Put your textbooks away," Winter instructs, picking up a stack of half-sheets from the desk. "A short check on last lesson's reading. Ten minutes."
+"교과서는 집어넣어라." 윈터가 책상에서 반쪽짜리 시험지 뭉치를 집어 들며 지시한다. "지난 시간에 읽은 범위를 간단히 확인한다. 10분이다."
 <br><br>
 
-Groans ripple across the rows as the papers are passed back. You uncap your pen and work through the questions in silence.
+시험지가 뒤로 넘어가자 줄마다 신음이 물결친다. 당신은 펜 뚜껑을 열고 말없이 문제를 풀어 나간다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Reading Aloud
-Winter opens a thick leather-bound volume and walks between the desks, reading a passage aloud.
+윈터가 두꺼운 가죽 장정의 책을 펴 들고 책상 사이를 걸으며 한 대목을 소리 내어 읽는다.
 <br><br>
 
-"Pay attention to the wording of the chronicler," <<nnpc_he "Winter">> says, pausing beside a row. "Notice what is left unsaid."
+"연대기 작가의 어휘 선택에 주의해라." <<nnpc_he "Winter">>【이가】 한 줄 옆에서 멈추며 말한다. "무엇이 말해지지 않았는지 눈여겨봐."
 <br><br>
 
-Pens scratch against paper as students jot notes into their margins.
+학생들이 여백에 메모를 적느라 종이 위에서 펜이 사각거린다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Student Reading
-Winter pauses at the front of the room, scanning the rows.
+윈터가 교실 앞에서 걸음을 멈추고 줄줄이 앉은 학생들을 훑어본다.
 <br><br>
 
-"We will read the primary source together," <<nnpc_he "Winter">> says. "Who would like to take the first paragraph?"
+"원사료를 함께 읽어 보겠다." <<nnpc_he "Winter">>【이가】 말한다. "첫 문단은 누가 읽겠나?"
 <br><br>
 
-<<link [[Volunteer to read|Quietus History Student Read Volunteer]]>><<endevent>><</link>>
+<<link [[자원해서 읽는다|Quietus History Student Read Volunteer]]>><<endevent>><</link>>
 <br>
-<<link [[Keep your eyes down|Quietus History Student Read Hide]]>><<endevent>><</link>>
+<<link [[고개를 숙인다|Quietus History Student Read Hide]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Student Read Volunteer
 <<set _thermoDisable to true>><<effects>>
 
-You raise your hand. Winter gives a small, approving nod. "Proceed."
+당신이 손을 든다. 윈터가 흡족한 듯 작게 고개를 끄덕인다. "읽어 봐."
 <br><br>
 
-Reading through the text at a steady pace, you finish the paragraph without stumbling. "Thank you," Winter says, gesturing to the next row to continue.<<stress -3>><<lstress>>
+당신은 일정한 속도로 글을 읽어 내려가, 더듬지 않고 한 문단을 끝낸다. "고맙다." 윈터가 다음 줄에 이어 읽으라는 손짓을 한다.<<stress -3>><<lstress>>
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Student Read Hide
 <<set _thermoDisable to true>><<effects>>
 <<generates1>>
-You stare down at the open page on your desk. Winter's gaze passes over you and settles on a <<person1>><<person>> near the window, who clears <<person1>><<his>> throat and begins reading aloud.
+당신은 책상 위에 펼쳐진 페이지만 내려다본다. 윈터의 시선이 당신을 스쳐 지나가 창가의 <<person1>><<person>>에게 머무르고, 그 <<person1>><<person>>【이가】 목을 가다듬은 뒤 소리 내어 읽기 시작한다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Worksheet Comparison
-Walking down the aisles, Winter places a printed worksheet onto each desk, featuring two conflicting accounts of the same local event.
+윈터가 통로를 걸으며 책상마다 인쇄된 활동지를 올려놓는다. 같은 지역 사건을 두고 서로 어긋나는 두 가지 기록이 실려 있다.
 <br><br>
 
-"Compare the two extracts," <<nnpc_he "Winter">> instructs. "List three points where the witnesses contradict one another."
+"두 발췌문을 비교해라." <<nnpc_he "Winter">>【이가】 지시한다. "증언이 서로 모순되는 부분을 세 가지 적어."
 <br><br>
 
-You read both columns side by side and underline where they disagree.
+당신은 두 단을 나란히 읽으며 서로 엇갈리는 곳에 밑줄을 긋는다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Map Study
-Winter unrolls a large parchment map across the blackboard, pinning the corners in place with magnets.
+윈터가 커다란 양피지 지도를 칠판에 펼치고 모서리를 자석으로 눌러 고정한다.
 <br><br>
 
-"Trace the old parish boundaries and trade roads into your notebooks," <<nnpc_he "Winter">> says, tapping a pointer against the faded ink. "Note how the coastline has shifted."
+"옛 교구 경계와 교역로를 공책에 따라 그려라." <<nnpc_he "Winter">>【이가】 바랜 잉크를 지시봉으로 톡톡 치며 말한다. "해안선이 어떻게 달라졌는지도 적어 두고."
 <br><br>
 
-You sketch the outline onto a fresh page and label the old settlements.
+당신은 새 페이지에 윤곽을 그리고 옛 정착지의 이름을 적어 넣는다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Whispering
 <<generates1>>
 
-Behind you, a <<person1>><<person>> leans forward and whispers a joke to <<person1>><<his>> neighbour while Winter writes a timeline on the blackboard.
+윈터가 칠판에 연표를 쓰는 동안, 뒤에서 <<person1>><<person>>【이가】 몸을 앞으로 기울여 <<person1>><<his>> 옆자리 아이에게 농담을 속삭인다.
 <br><br>
 
-Without turning around, Winter sets the chalk down. "If you have finished your notes, you are welcome to share your insight with the rest of the room."
+윈터는 돌아보지도 않고 분필을 내려놓는다. "필기를 다 끝냈다면, 네 통찰을 교실 전체와 나눠 줘도 좋다."
 <br><br>
 
-Silence drops at once. The <<person1>><<person>> slumps back into <<person1>><<his>> chair, staring at <<person1>><<his>> notebook.
+순식간에 정적이 내려앉는다. <<person1>><<person>>【은는】 <<person1>><<his>> 의자에 푹 주저앉아 공책만 쳐다본다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Museum Lantern
-Winter sets a brass lantern with horn panes onto the front desk, turning it so the light catches the weathered metal.
+윈터가 뿔 창을 단 놋쇠 등불을 앞쪽 책상에 올려놓고, 빛이 낡은 금속에 걸리도록 돌려 놓는다.
 <br><br>
 
-"This piece was brought from the museum," <<nnpc_he "Winter">> explains, tapping the translucent horn panel. "The glass was far too costly for everyday use. Come up to the front row if you wish to inspect the hinge."
+"이 물건은 박물관에서 가져온 거야." <<nnpc_he "Winter">>【이가】 반투명한 뿔 판을 톡톡 두드리며 설명한다. "유리는 일상에서 쓰기엔 지나치게 비쌌지. 경첩을 살펴보고 싶으면 앞줄로 나와."
 <br><br>
 
-Several students lean forward from their seats to peer at the joinery before Winter returns the lantern to its cloth wrap.
+윈터가 등불을 천에 도로 싸기 전, 몇몇 학생이 자리에서 몸을 내밀어 이음매를 들여다본다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Timeline Exercise
-"Close your books," Winter says, writing six scattered events across the blackboard. "Arrange these in chronological order, and write a single sentence explaining how each led to the next."
+"책을 덮어라." 윈터가 칠판에 흩어진 사건 여섯 개를 적으며 말한다. "이것들을 연대순으로 배열하고, 각 사건이 다음 사건으로 어떻게 이어졌는지 한 문장으로 써라."
 <br><br>
 
-You copy the list into your notebook and work through the sequence line by line.
+당신은 목록을 공책에 옮겨 적고 순서를 한 줄씩 따라가며 풀어 나간다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Dozing Classmate
 <<generates1>>
 
-Beside you, a <<person1>><<person>> rests <<person1>><<his>> chin in <<person1>><<his>> palm, eyelids drooping as Winter lectures on land enclosures. <<person1>><<His>> head dips forward with a soft thud against <<person1>><<his>> textbook.
+윈터가 토지 인클로저에 대해 강의하는 동안, 옆자리의 <<person1>><<person>>【이가】 <<person1>><<his>> 턱을 손바닥에 괴고 눈꺼풀을 떨군다. <<person1>><<His>> 머리가 앞으로 꾸벅 숙여지더니 교과서에 퍽 부딪힌다.
 <br><br>
 
-<<link [[Nudge <<person1>><<him>> awake|Quietus History Doze Nudge]]>><</link>>
+<<link [[<<person1>><<him>>【을를】 툭 쳐서 깨운다|Quietus History Doze Nudge]]>><</link>>
 <br>
-<<link [[Leave <<person1>><<him>> be|Quietus History Doze Leave]]>><</link>>
+<<link [[<<person1>><<him>>【을를】 내버려 둔다|Quietus History Doze Leave]]>><</link>>
 <br>
 
 
 :: Quietus History Doze Nudge
 <<set _thermoDisable to true>><<effects>>
 
-You tap <<person1>><<his>> elbow under the desk. Jerking upright, the <<person1>><<person>> blinks at the board and scrambles for <<person1>><<his>> pen just before Winter glances down the aisle.
+당신이 책상 아래로 <<person1>><<his>> 팔꿈치를 건드린다. 윈터가 통로 쪽을 내려다보기 직전, <<person1>><<person>>【이가】 벌떡 몸을 일으켜 칠판을 멍하니 보다가 허둥지둥 펜을 찾는다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Doze Leave
 <<set _thermoDisable to true>><<effects>>
 
-You keep your eyes on your notes. Winter pauses mid-sentence, walks over, and taps a knuckle once against the <<person1>><<person>>'s desk, jolting <<person1>><<him>> awake in front of the whole class.
+당신은 필기에서 눈을 떼지 않는다. 윈터가 말하던 도중에 멈추더니 걸어와, 그 <<person1>><<person>>의 책상을 손마디로 한 번 두드려 반 전체가 보는 앞에서 <<person1>><<him>>【을를】 깨운다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Contradiction
-Winter rests both hands on the lectern and surveys the room.
+윈터가 두 손을 교탁에 올려놓고 교실을 둘러본다.
 <br><br>
 
-"The town council rebuilt the stone bridge, expanded the harbour tolls, and abolished the merchant guild," <<nnpc_he "Winter">> says. "One of those three statements is false. Which one does not belong?"
+"마을 의회는 돌다리를 재건했고, 항구 통행세를 확대했고, 상인 길드를 폐지했다." <<nnpc_he "Winter">>【이가】 말한다. "이 셋 중 하나는 거짓이다. 어느 것이 맞지 않지?"
 <br><br>
 
-You scan your notes from the chapter, spotting a contradiction in the dates.
+당신은 이 단원의 필기를 훑어보다가, 날짜가 어긋나는 부분을 발견한다.
 <br><br>
 
-<<link [[Point it out|Quietus History Contradiction Answer]]>><</link>>
+<<link [[짚어 말한다|Quietus History Contradiction Answer]]>><</link>>
 <br>
-<<link [[Keep your head down|Quietus History Contradiction Quiet]]>><</link>>
+<<link [[고개를 숙인다|Quietus History Contradiction Quiet]]>><</link>>
 <br>
 
 
@@ -2097,20 +2096,20 @@ You scan your notes from the chapter, spotting a contradiction in the dates.
 <<rng 2>>
 <<switch $rng>>
 	<<case 1>>
-		You raise your hand and wait for Winter's nod before pointing out that the merchant guild remained active long after the bridge was built.
+		당신은 손을 들고 윈터가 고개를 끄덕이길 기다렸다가, 상인 길드가 다리가 지어진 뒤로도 오랫동안 활동했다고 짚어 말한다.
 		<br><br>
 
-		Winter inclines <<nnpc_his "Winter">> head. "Sharp eye. Always verify the record rather than taking a speaker at their word."<<stress -3>><<lstress>>
+		윈터가 <<nnpc_his "Winter">> 고개를 살짝 기울인다. "눈이 날카롭군. 말하는 사람의 말만 믿지 말고, 언제나 기록을 직접 확인해라."<<stress -3>><<lstress>>
 		<br><br>
 	<<case 2>>
-		You raise your hand and suggest the stone bridge was never rebuilt by the council.
+		당신은 손을 들고 돌다리를 의회가 재건한 적이 없다고 말한다.
 		<br><br>
 
-		Winter folds <<nnpc_his "Winter">> hands over the lectern. "Incorrect. The bridge repair is documented in the parish ledger. Check your dates before speaking."<<stress 3>><<gstress>>
+		윈터가 교탁 위에서 <<nnpc_his "Winter">> 두 손을 포갠다. "틀렸다. 다리 보수는 교구 장부에 기록되어 있어. 말하기 전에 날짜부터 확인해라."<<stress 3>><<gstress>>
 		<br><br>
 <</switch>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
@@ -2118,679 +2117,679 @@ You scan your notes from the chapter, spotting a contradiction in the dates.
 <<set _thermoDisable to true>><<effects>>
 <<generates1>>
 
-You keep your eyes fixed on your desk. Across the aisle, a <<person1>><<person>> speaks up, naming the wrong statement before Winter corrects <<person1>><<him>> with a dry remark.
+당신은 책상에서 눈을 떼지 않는다. 통로 건너편의 <<person1>><<person>>【이가】 나서서 틀린 문장을 짚고, 윈터는 건조한 한마디로 <<person1>><<him>>【을를】 바로잡는다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Wax Seal
-Winter opens a velvet-lined box on the front desk and lifts out a brass stamp beside a disc of hardened red wax.
+윈터가 앞쪽 책상 위의 벨벳을 댄 상자를 열어, 굳은 붉은 밀랍 덩어리 옆에 놓인 놋쇠 도장을 들어 올린다.
 <br><br>
 
-"Town officials sealed every charter with a mark like this to prove its authority," <<nnpc_he "Winter">> says, holding the stamp up for the rows to see. "Take turns inspecting the crest at the front desk, without pressing your thumbs into the wax."
+"마을 관리들은 모든 문서에 이런 도장을 찍어 권위를 증명했지." <<nnpc_he "Winter">>【이가】 도장을 들어 줄마다 보여 주며 말한다. "앞 책상에서 차례로 문장을 살펴봐라. 엄지로 밀랍을 누르지는 말고."
 <br><br>
 
-Students file past in small groups. You study the crisp animal emblem pressed into the red disc before returning to your desk.
+학생들이 소규모로 줄지어 지나간다. 당신은 붉은 밀랍 위에 선명하게 찍힌 동물 문양을 들여다본 뒤 자리로 돌아온다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Date Drill
-Winter taps a wooden pointer against the blackboard, where a column of events sits with no dates beside them.
+윈터가 나무 지시봉으로 칠판을 톡톡 치는데, 칠판에는 날짜가 빠진 사건들이 세로로 늘어서 있다.
 <br><br>
 
-"Close your books," Winter says, clasping <<nnpc_his "Winter">> hands behind <<nnpc_his "Winter">> back. "I will point to an event, you will give me the century and the ruler. We start from the front row and work back."
+"책을 덮어라." 윈터가 <<nnpc_his "Winter">> 등 뒤로 두 손을 맞잡으며 말한다. "내가 사건 하나를 가리키면 너희는 그 세기와 통치자를 말해. 앞줄부터 시작해서 뒤로 간다."
 <br><br>
 
-Pens stay flat on the desks as Winter moves down the rows one student at a time. When the pointer stops beside your line, you speak up.
+윈터가 한 명씩 줄을 따라 내려가는 동안, 펜은 책상 위에 얌전히 놓여 있다. 지시봉이 당신의 줄 옆에서 멈추자, 당신이 입을 연다.
 <br><br>
 
 <<rng 2>>
 <<switch $rng>>
 	<<case 1>>
-		You name the century and ruler without hesitation, earning a brief nod before Winter moves on.<<stress -3>><<lstress>>
+		당신은 망설임 없이 세기와 통치자를 댄다. 윈터가 짧게 고개를 끄덕이고 다음으로 넘어간다.<<stress -3>><<lstress>>
 		<br><br>
 	<<case 2>>
-		You mix up the succession and name the wrong ruler. Winter taps the pointer once against the blackboard. "One generation off. Review the chapter tonight."<<stress 3>><<gstress>>
+		당신은 계승 순서를 헷갈려 엉뚱한 통치자를 댄다. 윈터가 지시봉으로 칠판을 한 번 툭 친다. "한 세대 어긋났군. 오늘 밤 이 단원을 복습해."<<stress 3>><<gstress>>
 		<br><br>
 <</switch>>
 
 <<if $quietus.company.bailey>>
-	When it's <<theFlinty>>'s turn, <<nnpc_hes "Bailey">> silent for a moment before <<nnpc_he "Bailey">> gives a century and name. Winter shakes <<nnpc_his "Winter">> head. "Completely wrong. You need to study harder."
+	<<theFlinty>>의 차례가 되자, <<nnpc_hes "Bailey">> 잠시 말이 없다가 세기와 이름을 댄다. 윈터가 <<nnpc_his "Winter">> 고개를 젓는다. "완전히 틀렸어. 더 열심히 공부해야겠군."
 	<br><br>
 
-	<<TheFlinty>> sits back, lip curled.
+	<<TheFlinty>>【은는】 입술을 비튼 채 의자에 등을 기댄다.
 	<br><br>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Marked Essays
-Winter moves down the rows with a stack of essays, setting one on each desk.
+윈터가 에세이 더미를 들고 줄 사이를 걸으며 책상마다 한 장씩 올려놓는다.
 <br><br>
 
-"I hope you will all use this as practice for the exam," Winter says.
+"다들 시험 연습이라 생각하고 읽어 봐라." 윈터가 말한다.
 <br><br>
 
-You look at the mark.
+당신은 점수를 확인한다.
 <<rng 3>>
 <<switch $rng>>
 	<<case 1>>
-		There's a <span class="lblue">B</span> at the top.
+		맨 위에 <span class="lblue">B</span>가 적혀 있다.
 		<br><br>
 	<<case 2>>
-		There's an <span class="teal">A</span> at the top.<<stress -3>><<lstress>>
+		맨 위에 <span class="teal">A</span>가 적혀 있다.<<stress -3>><<lstress>>
 		<br><br>
 	<<case 3>>
-		There's a <span class="purple">D</span> at the top.<<stress 3>><<gstress>>
+		맨 위에 <span class="purple">D</span>가 적혀 있다.<<stress 3>><<gstress>>
 		<br><br>
 <</switch>>
 
 <<if $quietus.company.bailey>>
-	<<TheFlinty>> has already turned <<nnpc_hers "Bailey">> over. You catch the <span class="blue">C</span> before <<nnpc_he "Bailey">> folds the paper in half.
+	<<TheFlinty>>【은는】 벌써 <<nnpc_hers "Bailey">> 종이를 뒤집어 놓았다. <<nnpc_he "Bailey">>【이가】 종이를 반으로 접기 전에, 당신은 <span class="blue">C</span>를 슬쩍 본다.
 	<br><br>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Archive Ledger
-Winter lays a yellowing ledger open across the front desk, its pages covered in faded ink.
+윈터가 누렇게 바랜 장부를 앞쪽 책상에 펼쳐 놓는다. 쪽마다 빛바랜 잉크가 빼곡하다.
 <br><br>
 
-"This parish register dates back several centuries," <<nnpc_he "Winter">> explains, turning a brittle page. "Notice how births, harvests, and taxes share the same columns. Copy the three entries on the board into your notebooks."
+"이 교구 명부는 수백 년 전 것이다." <<nnpc_he "Winter">>【이가】 바스러질 듯한 쪽을 넘기며 설명한다. "출생, 수확, 세금이 같은 칸에 함께 적혀 있는 걸 봐라. 칠판에 적은 세 항목을 공책에 옮겨 적도록."
 <br><br>
 
-You transcribe the old spelling line by line, matching the columns in your margin.
+당신은 옛 철자를 한 줄 한 줄 따라 쓰며, 여백에 칸을 맞춘다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Briar Poem
 <<generates1>>
 
-A <<person1>><<person>> steps to the front with flushed cheeks and a steady chin. <<He>> launches into a dramatic love confession aimed straight at <<theSly>>. The metaphors leave nothing to the imagination. Heat creeps up your neck, and you look away.
+<<person1>><<person>>【이가】 상기된 뺨에 꼿꼿한 턱을 하고 앞으로 나온다. <<He>>【은는】 <<theSly>>【을를】 똑바로 바라보며 극적인 사랑 고백을 쏟아 낸다. 비유가 하나같이 상상의 여지를 남기지 않는다. 목덜미로 열이 번져 올라, 당신은 시선을 돌린다.
 <br><br>
 
-Whispers and giggles break out across the room.
+교실 곳곳에서 속닥거림과 킥킥 웃음이 터진다.
 <br><br>
 
 <<if $quietus.company.bailey and $quietus.company.eden>>
-	Beside you, <<theFlinty>> pinches the bridge of <<nnpc_his "Bailey">> nose. Next to <<nnpc_him "Bailey">>, <<theStoic>> leans forward.
+	당신 옆에서 <<theFlinty>>【은는】 <<nnpc_his "Bailey">> 콧대를 꾹 집는다. <<nnpc_him "Bailey">> 옆에서 <<theStoic>>【은는】 몸을 앞으로 내민다.
 	<br><br>
 <<elseif $quietus.company.eden>>
-	Beside you, <<theStoic>> stares past the desk and misses every word.
+	당신 옆에서 <<theStoic>>【은는】 책상 너머를 멍하니 바라보며 한 마디도 듣지 못한다.
 	<br><br>
 <</if>>
 
-<<TheSly>> glances back at <<nnpc_his "Briar">> friends. An amused smirk plays at <<nnpc_his "Briar">> mouth.
+<<TheSly>>【은는】 <<nnpc_his "Briar">> 친구들을 힐끗 돌아본다. <<nnpc_his "Briar">> 입가에 재미있어하는 비웃음이 걸린다.
 <br><br>
 
-Leighton lets out a slow sigh and taps <<nnpc_his "Leighton">> desk. "Alright, quiet down, everyone. That's enough. Thank you for sharing your... insightful piece with us."
+레이튼이 길게 한숨을 내쉬고 <<nnpc_his "Leighton">> 책상을 톡톡 두드린다. "자, 다들 조용히 해라. 그만하면 됐다. 통찰력 넘치는... 작품을 들려줘서 고맙군."
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Helper Doren
-Leighton nods to <<theSweet>>. "You seem to have a strong grasp on the material. Help the others with their work."
+레이튼이 <<theSweet>>에게 고개를 끄덕인다. "교재 내용을 잘 이해하고 있군. 다른 학생들의 과제를 도와주도록 해라."
 <br><br>
 
-"Sure!" <<theSweet>> responds and gets up from <<nnpc_his "Doren">> seat.
+"네!" <<theSweet>>【이가】 대답하고 <<nnpc_his "Doren">> 자리에서 일어난다.
 <br><br>
 
-<<nnpc_He "Doren">> walks the aisles and answers questions. At your desk, <<nnpc_he "Doren">> helps you finish a tough question.
+<<nnpc_He "Doren">>【은는】 통로를 돌아다니며 질문에 답해 준다. 당신의 책상에서는 어려운 문제 하나를 끝낼 수 있게 도와준다.
 <br><br>
 
 <<if $quietus.company.bailey and $quietus.company.eden>>
-	Beside you, <<theFlinty>> waves for <<nnpc_his "Doren">> attention. "Help me out with this."
+	당신 옆에서 <<theFlinty>>【이가】 <<nnpc_his "Doren">> 관심을 끌려고 손을 흔든다. "이거 좀 도와줘."
 	<br><br>
 
-	<<TheStoic>> turns, frowning. "I can help you with that too, you know..." <<nnpc_He "Eden">> trails off and turns away.
+	<<TheStoic>>【이가】 인상을 쓰며 돌아본다. "그건 나도 도와줄 수 있는데..." <<nnpc_He "Eden">>【은는】 말끝을 흐리고 고개를 돌린다.
 	<br><br>
 
-	"Yeah, sure," <<theSweet>> says. <<nnpc_He "Doren">> steps over and leans between their desks to explain the passage.
+	"응, 알았어." <<theSweet>>【이가】 말한다. <<nnpc_He "Doren">>【은는】 다가와 두 책상 사이에 몸을 기울이고 해당 구절을 설명해 준다.
 	<br><br>
 <<elseif $quietus.company.eden>>
-	Over at the next desk, <<theSweet>> checks in on <<theStoic>>. "Hey, are you getting by alright with the questions?"
+	옆 책상에서 <<theSweet>>【이가】 <<theStoic>>【을를】 살피러 온다. "저기, 문제는 잘 풀리고 있어?"
 	<br><br>
 
-	<<TheStoic>> stares at the page. Noticing the blank gaze, <<theSweet>> rests a hand on <<nnpc_his "Eden">> shoulder, gives it a gentle rub, and stays beside <<nnpc_him "Eden">> for a bit.
+	<<TheStoic>>【은는】 종이만 바라본다. 초점 없는 시선을 알아챈 <<theSweet>>【이가】 <<nnpc_his "Eden">> 어깨에 손을 얹고 부드럽게 쓸어 준 뒤, 한동안 <<nnpc_him "Eden">> 곁에 머문다.
 	<br><br>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Molested Eden
-Leighton paces the aisles during silent reading. As <<nnpc_he "Leighton">> passes <<theStoic>>'s desk, <<nnpc_his "Leighton">> hand drops out of sight for a split second.
+레이튼이 조용히 책 읽는 시간에 통로를 거닌다. <<nnpc_he "Leighton">>【이가】 <<theStoic>>의 책상을 지나는 순간, <<nnpc_his "Leighton">> 손이 눈 깜짝할 새 시야 밖으로 내려간다.
 <br><br>
 
-<<TheStoic>> stiffens and hunches in on <<nnpc_himself "Eden">>. Leighton keeps walking, eyes fixed on the front of the room.
+<<TheStoic>>【이가】 몸을 굳히고 <<nnpc_himself "Eden">> 안으로 웅크린다. 레이튼은 교실 앞쪽에 시선을 고정한 채 계속 걷는다.
 <br><br>
 
 <<if $quietus.company.bailey>>
-	Beside you, <<theFlinty>>'s head snaps up. <<nnpc_He "Bailey">> glares after Leighton.
+	당신 옆에서 <<theFlinty>>【이가】 고개를 홱 든다. <<nnpc_He "Bailey">>【은는】 레이튼의 뒷모습을 노려본다.
 	<br><br>
 <</if>>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Braided Briar
 <<generates1>>
 
-Quiet rustling fills the classroom during independent work. Right ahead of you, <<theSly>> sits turned sideways in <<nnpc_his "Briar">> chair. A <<person1>><<person>> seated behind <<nnpc_him "Briar">> weaves <<nnpc_his "Briar">> hair into a neat plait.
+독자 학습 시간, 교실에 조용한 부스럭거림이 가득하다. 바로 앞에서 <<theSly>>【이가】 의자에 옆으로 돌아앉아 있다. <<nnpc_him "Briar">> 뒤에 앉은 <<person1>><<person>>【이가】 <<nnpc_his "Briar">> 머리카락을 단정하게 땋고 있다.
 <br><br>
 
-Leighton patrols the aisles and stops beside their desks. <<nnpc_His "Leighton">> gaze lingers on the nape of <<theSly>>'s exposed neck. "This is a classroom," Leighton says. "Not a salon."
+레이튼이 통로를 순찰하다 두 사람의 책상 옆에 멈춰 선다. <<nnpc_His "Leighton">> 시선이 <<theSly>>의 드러난 목덜미에 머문다. "여긴 교실이다." 레이튼이 말한다. "미용실이 아니고."
 <br><br>
 
-<<TheSly>> tilts <<nnpc_his "Briar">> head with a charming smile. "We finished both worksheets ten minutes ago, <<if C.npc.Leighton.pronoun is "m">>sir<<else>>miss<</if>>."
+<<TheSly>>【은는】 고개를 기울이며 매력적으로 미소 짓는다. "프린트 두 장은 십 분 전에 다 끝냈어요, <<if C.npc.Leighton.pronoun is "m">>선생님<<else>>선생님<</if>>."
 <br><br>
 
-Leighton clears <<nnpc_his "Leighton">> throat and looks away. "See that you keep your voices down, then." <<nnpc_He "Leighton">> continues towards the front desk without another word.
+레이튼이 목을 가다듬고 시선을 피한다. "그럼 목소리나 낮추도록 해라." <<nnpc_He "Leighton">>【은는】 더 말없이 앞쪽 책상으로 걸어간다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Zephyr Quiet
-Winter writes dates across the blackboard. Behind you, two students whisper over a folded note and snicker.
+윈터가 칠판에 연도를 적어 내려간다. 당신 뒤에서 두 학생이 접은 쪽지를 사이에 두고 속닥거리며 킥킥댄다.
 <br><br>
 
-<<TheRowdy>> slams a fist against <<nnpc_his "Zephyr">> desk. "Stow the chatter, ye bilge rats. Some of us are trying to hear the lesson."
+<<TheRowdy>>【이가】 <<nnpc_his "Zephyr">> 책상을 주먹으로 내리친다. "입 닥쳐라, 이 쥐새끼들아. 수업 좀 듣자."
 <br><br>
 
-Both whisperers freeze and duck their heads. Winter pauses at the board, chalk poised above the slate. <<nnpc_He "Winter">> glances back over <<nnpc_his "Winter">> shoulder and holds <<theRowdy>>'s gaze for a beat.
+속닥거리던 둘이 얼어붙어 고개를 숙인다. 윈터가 분필을 석판 위에 멈춘 채 칠판 앞에서 걸음을 멈춘다. <<nnpc_He "Winter">>【은는】 어깨 너머로 돌아보며 <<theRowdy>>【을를】 잠시 가만히 바라본다.
 <br><br>
 
-Neither speaks. <<TheRowdy>> crosses <<nnpc_his "Zephyr">> arms, stares straight ahead and keeps <<nnpc_his "Zephyr">> mouth shut for the rest of the hour.
+누구도 말이 없다. <<TheRowdy>>【은는】 팔짱을 끼고 정면만 노려보며 남은 시간 내내 입을 다문다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Zephyr Detention
-<<TheRowdy>> leans back with <<nnpc_his "Zephyr">> boots on <<nnpc_his "Zephyr">> desk. Winter pauses the lecture next to <<nnpc_him "Zephyr">>. "Your notes remain blank."
+<<TheRowdy>>【이가】 <<nnpc_his "Zephyr">> 책상에 부츠를 올려놓고 뒤로 기대앉아 있다. 윈터가 강의를 멈추고 <<nnpc_him "Zephyr">> 옆에 선다. "공책이 계속 비어 있군."
 <br><br>
 
-<<TheRowdy>> folds <<nnpc_his "Zephyr">> arms. "Ain't much point scribbling down dead men's tales, is there? Better things to chart."
+<<TheRowdy>>【이가】 팔짱을 낀다. "죽은 놈들 이야기나 끄적여서 뭐 해? 해도에 그릴 게 더 많은데."
 <br><br>
 
-Winter's gaze narrows. "Keep testing my patience and you will chart them in detention after the bell."
+윈터의 눈이 가늘어진다. "계속 내 인내심을 시험하면 종 친 뒤에 방과 후 벌로 그 해도를 그리게 될 거다."
 <br><br>
 
-<<TheRowdy>> opens <<nnpc_his "Zephyr">> mouth, then snaps it shut. <<nnpc_His "Zephyr">> jaw tightens as <<nnpc_he "Zephyr">> drops <<nnpc_his "Zephyr">> boots back to the floor and grabs <<nnpc_his "Zephyr">> pen. "Aye, fine. I'll pay attention," <<nnpc_he "Zephyr">> grumbles, staring down at <<nnpc_his "Zephyr">> notebook.
+<<TheRowdy>>【이가】 입을 열었다가 도로 꾹 다문다. <<nnpc_he "Zephyr">>【이가】 부츠를 바닥으로 내리고 펜을 쥐자 <<nnpc_his "Zephyr">> 턱에 힘이 들어간다. "그래, 알았어. 집중하면 되잖아." <<nnpc_he "Zephyr">>【이가】 공책을 내려다보며 투덜댄다.
 <br><br>
 
-Winter watches <<nnpc_him "Zephyr">> for a beat before returning to the front.
+윈터는 잠시 <<nnpc_him "Zephyr">>【을를】 지켜보다가 앞으로 돌아간다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Sirris Presentation
 <<generates1>><<generates2>>
 
-At the front of the room, <<theStudious>> finishes <<nnpc_his "Sirris">> presentation and lowers <<nnpc_his "Sirris">> note cards.
+교실 앞에서 <<theStudious>>【이가】 발표를 마치고 <<nnpc_his "Sirris">> 메모 카드를 내려놓는다.
 <br><br>
 
-"Excellent." Winter turns to face the class. "Take note of that presentation for your own reports."
+"훌륭하다." 윈터가 학급 쪽으로 돌아선다. "이 발표를 잘 봐 두고, 각자의 보고서에 참고하도록."
 <br><br>
 
-"Thank you," <<theStudious>> says, smiling. <<nnpc_He "Sirris">> gathers <<nnpc_his "Sirris">> papers and walks back to <<nnpc_his "Sirris">> seat.
+"감사합니다." <<theStudious>>【이가】 미소 지으며 말한다. <<nnpc_He "Sirris">>【은는】 종이를 챙겨 자리로 걸어간다.
 <br><br>
 
-Behind you, a <<person1>><<person>> leans towards a <<person2>><<person>>. "Mate, I can't imagine having a religious parent forcing me to go to temple and all that."
+당신 뒤에서 <<person1>><<person>>【이가】 <<person2>><<person>>에게 몸을 기울인다. "야, 종교 가진 부모가 억지로 신전에 끌고 가고 그러는 건 상상도 못 하겠다."
 <br><br>
 
-"I mean, maybe <<nnpc_he "Sirris">> doesn't mind," the <<person2>><<person>> mutters back. "Maybe <<nnpc_he "Sirris">> wants to go. I don't know."
+"뭐, 시리스는 괜찮을 수도 있지." <<person2>><<person>>【이가】 낮게 되받는다. "가고 싶어서 가는 걸 수도 있고. 나야 모르지."
 <br><br>
 
-Winter flips open a small notebook, writes a brief note, and snaps it shut.
+윈터가 작은 수첩을 펴서 짧게 한 줄 적고는 탁 덮는다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Bailey Sirris
-Winter taps the blackboard with a piece of chalk. "Tell us the year of the treaty, please." <<nnpc_He "Winter">> looks directly at <<theFlinty>>.
+윈터가 분필로 칠판을 톡톡 두드린다. "조약이 체결된 연도를 말해 보도록." <<nnpc_He "Winter">>【은는】 <<theFlinty>>【을를】 똑바로 쳐다본다.
 <br><br>
 
-<<TheFlinty>> frowns at <<nnpc_his "Bailey">> blank notes. <<nnpc_He "Bailey">> sits up straight and blurts out a random date from the previous century.
+<<TheFlinty>>【은는】 텅 빈 <<nnpc_his "Bailey">> 필기를 내려다보며 인상을 쓴다. <<nnpc_He "Bailey">>【은는】 허리를 곧게 펴고 지난 세기의 아무 연도나 불쑥 내뱉는다.
 <br><br>
 
-Winter shakes <<nnpc_his "Winter">> head with a sigh. "Not quite. Go over that chapter again." <<nnpc_He "Winter">> turns back to the board.
+윈터가 한숨을 쉬며 고개를 젓는다. "틀렸다. 그 장을 다시 읽어 봐." <<nnpc_He "Winter">>【은는】 다시 칠판으로 돌아선다.
 <br><br>
 
-A few seats over, <<theStudious>> leans forward. <<nnpc_He "Sirris">> whispers the correct year and the name of the monarch under <<nnpc_his "Sirris">> breath.
+몇 자리 건너에서 <<theStudious>>【이가】 몸을 앞으로 숙인다. <<nnpc_He "Sirris">>【은는】 올바른 연도와 군주의 이름을 숨죽여 속삭인다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Landry Broom
 <<generates1>>
 
-<<TheWatchful>> sweeps the floorboards in smooth, steady strokes. A <<person1>><<person>> leans against a desk with a dustpan and eyes the spotless wood.
+<<TheWatchful>>【은는】 마룻바닥을 매끄럽고 꾸준한 손길로 쓴다. <<person1>><<person>>【이가】 쓰레받기를 들고 책상에 기대서서 티끌 하나 없는 나무 바닥을 바라본다.
 <br><br>
 
-"How do you get the corners so clean?" the <<person1>><<person>> asks. "Mine still have dust."
+"구석은 어떻게 그렇게 깨끗하게 쓸어? 난 아직도 먼지가 남는데." <<person1>><<person>>【이가】 묻는다.
 <br><br>
 
-<<TheWatchful>> taps the broom handle against <<nnpc_his "Landry">> palm. "Practice. You know me. I never leave a trace behind."
+<<TheWatchful>>【은는】 빗자루 자루로 <<nnpc_his "Landry">> 손바닥을 톡톡 두드린다. "연습이지. 나 알잖아. 흔적은 절대 안 남겨."
 <br><br>
 
-<<nnpc_He "Landry">> smiles, sweeps a neat pile into the <<person1>><<person>>'s dustpan and moves on to the next row.
+<<nnpc_He "Landry">>【은는】 미소를 짓고, 한데 모은 먼지를 <<person1>><<person>>의 쓰레받기에 쓸어 담은 뒤 다음 줄로 넘어간다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Doren Crowd
-A small group of students gathers around <<theSweet>>'s workstation. Already wearing <<nnpc_his "Doren">> apron, <<theSweet>> measures flour into a bowl while trading warm smiles and quick replies with everyone around <<nnpc_him "Doren">>.
+작은 학생 무리가 <<theSweet>>의 조리대 주위로 모여든다. 이미 앞치마를 두른 <<theSweet>>【이가】 그릇에 밀가루를 계량해 넣으며, 주위 모두와 따뜻한 미소와 재빠른 대꾸를 주고받는다.
 <br><br>
 
-River steps over from the front counter and claps <<nnpc_his "River">> hands. "Back to your own stations, all of you. The ingredients will not prepare themselves."
+리버가 앞쪽 카운터에서 걸어와 손뼉을 친다. "다들 각자 조리대로 돌아가라. 재료가 저절로 준비되진 않아."
 <br><br>
 
-The crowd scatters towards their tables. "Sorry about that, <<if C.npc.River.pronoun is "m">>sir<<else>>miss<</if>>," <<theSweet>> says with an apologetic nod, returning to <<nnpc_his "Doren">> work.
+무리가 자기 테이블 쪽으로 흩어진다. "방해해서 죄송해요, <<if C.npc.River.pronoun is "m">>선생님<<else>>선생님<</if>>." <<theSweet>>【이가】 미안한 듯 고개를 끄덕이고 <<nnpc_his "Doren">> 일로 돌아간다.
 <br><br>
 
-River gives a brief wave of <<nnpc_his "River">> hand and walks back to the front.
+리버가 손을 짧게 내젓고는 앞쪽으로 돌아간다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Eden Pudding 1
-River taps a thick cookbook on the centre table. "Pick a recipe from this book and prepare it at your station."
+리버가 가운데 테이블에 놓인 두꺼운 요리책을 톡톡 두드린다. "이 책에서 레시피를 하나 골라 각자 자리에서 만들어라."
 <br><br>
 
-Students gather around the desk, claiming their choices. Flipping through the remaining pages, you spot a recipe for <span class="gold">sticky toffee pudding</span>.
+학생들이 책상 주위로 모여 저마다 고를 것을 차지한다. 남은 쪽을 넘기던 당신은 <span class="gold">스티키 토피 푸딩</span> 레시피를 발견한다.
 <br><br>
 
-You know <<theStoic>> would love it.
+<<theStoic>>【이가】 좋아할 것 같다.
 <br><br>
 
-You gather the ingredients and start mixing the batter at your counter. Baking the sponge takes longer than expected, and the finished pudding turns out dense and lopsided.
+당신은 재료를 모아 조리대에서 반죽을 섞기 시작한다. 스펀지를 굽는 데 생각보다 시간이 걸리고, 완성된 푸딩은 퍽퍽하고 한쪽으로 기울어져 있다.
 <br><br>
 
-Out of the corner of your eye, you spot <<theStoic>> tending to <<nnpc_his "Eden">> own workstation.
+곁눈질로 <<theStoic>>【이가】 <<nnpc_his "Eden">> 자리에서 요리를 하는 모습이 보인다.
 <br><br>
 
-<<link [[Next|Quietus Housekeeping Eden Pudding 2]]>><</link>>
+<<link [[다음|Quietus Housekeeping Eden Pudding 2]]>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Eden Pudding 2
 <<set _thermoDisable to true>><<effects>>
 
-You scoop a small bite of the pudding and walk over to <<nnpc_his "Eden">> counter. You hold out the spoon. "Is this any good? What do you think?"
+당신은 푸딩을 한 입 크기로 떠서 <<nnpc_his "Eden">> 조리대로 걸어간다. 당신은 숟가락을 내민다. "이거 괜찮아? 어때?"
 <br><br>
 
-<<TheStoic>> blinks at the spoon in surprise. After a brief pause, <<nnpc_he "Eden">> leans forward and tastes it.
+<<TheStoic>>【은는】 놀란 얼굴로 숟가락을 바라보며 눈을 깜빡인다. 잠시 망설이다가 <<nnpc_he "Eden">>【이가】 몸을 숙여 맛을 본다.
 <br><br>
 
-Chewing in silence, <<nnpc_he "Eden">> stares at the floor with a thoughtful expression. A faint hint of warmth touches <<nnpc_his "Eden">> eyes. "It's good. Bit too sweet, though."
+말없이 씹으며 <<nnpc_he "Eden">>【은는】 생각에 잠긴 표정으로 바닥을 내려다본다. <<nnpc_his "Eden">> 눈에 희미한 온기가 스친다. "맛있어. 좀 달긴 한데."
 <br><br>
 
-You smile and pull the spoon back. You think, with a bit more practice, your next batch will be even better.
+당신은 미소를 지으며 숟가락을 거둔다. 조금만 더 연습하면 다음 번에는 더 잘 만들 수 있을 것 같다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Eden Landry
-Smoke rises from a frying pan at the back workstation. Beside the hob, <<theStoic>> stares at the wall.
+뒤쪽 조리대의 프라이팬에서 연기가 피어오른다. 가스레인지 옆에서 <<theStoic>>【은는】 벽을 멍하니 바라보고 있다.
 <br><br>
 
-From the next counter, <<theWatchful>> steps over and switches off the hob. "Your bacon's turning to charcoal, mate."
+옆 조리대에서 <<theWatchful>>【이가】 다가와 가스레인지를 끈다. "베이컨 숯 되겠다, 야."
 <br><br>
 
-Blinking, <<theStoic>> looks at the blackened pan. "I didn't notice."
+<<theStoic>>【은는】 눈을 깜빡이며 새까매진 팬을 본다. "못 봤어."
 <br><br>
 
-River frowns from the front of the room. "Watch your station, both of you."
+리버가 교실 앞쪽에서 얼굴을 찌푸린다. "자기 자리를 잘 살펴라, 둘 다."
 <br><br>
 
-"My fault, <<if C.npc.River.pronoun is "m">>sir<<else>>miss<</if>>," <<theWatchful>> says with an easy smile. <<nnpc_He "Landry">> slides a fresh pan onto the hob for <<nnpc_him "Eden">>.
+"제 잘못이에요, <<if C.npc.River.pronoun is "m">>선생님<<else>>선생님<</if>>." <<theWatchful>>【이가】 느긋한 미소를 지으며 말한다. <<nnpc_He "Landry">>【은는】 <<nnpc_him "Eden">>에게 새 팬을 가스레인지에 올려 준다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Eden Doren
-Water spills over the rim of a measuring cup and pools across the counter. Jug in hand, <<theStoic>> gazes out the window.
+계량컵 가장자리 너머로 물이 넘쳐 조리대 위에 고인다. 주전자를 든 채 <<theStoic>>【은는】 창밖을 응시하고 있다.
 <br><br>
 
-Dishcloth ready, <<theSweet>> hurries over and shuts off the tap. "You're flooding the station."
+행주를 든 <<theSweet>>【이가】 서둘러 다가와 수도꼭지를 잠근다. "조리대가 물바다잖아."
 <br><br>
 
-<<TheStoic>> flinches and sets the jug down. "Sorry."
+<<TheStoic>>【은는】 움찔하며 주전자를 내려놓는다. "미안."
 <br><br>
 
-"No harm done," <<theSweet>> says with a warm smile. <<nnpc_He "Doren">> wipes the counter dry.
+"괜찮아, 별일 아니야." <<theSweet>>【이가】 따뜻한 미소로 말한다. <<nnpc_He "Doren">>【은는】 조리대를 말끔히 닦는다.
 <br><br>
 
-River walks past and eyes the damp cloth. "Focus on your measurements, please."
+리버가 지나가다 축축한 행주를 흘끗 본다. "계량에 집중해라."
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Eden Trauma 1
-Frothy water bubbles over the edge of a pot and hisses on the hob. <<TheStoic>> stands beside it and stares into space.
+거품 인 물이 냄비 가장자리로 끓어 넘쳐 가스레인지 위에서 치익 소리를 낸다. <<TheStoic>>【은는】 그 옆에 서서 허공을 바라보고 있다.
 <br><br>
 
-You step up to <<nnpc_his "Eden">> station and pull the pot off the heat for <<nnpc_him "Eden">>.
+당신은 <<nnpc_his "Eden">> 조리대로 다가가 대신 냄비를 불에서 내린다.
 <br><br>
 
-<<TheStoic>> blinks at the steaming hob. "Oh. Thanks."
+<<TheStoic>>【은는】 김이 피어오르는 가스레인지를 보며 눈을 깜빡인다. "아. 고마워."
 <br><br>
 
-River nods at you from the centre aisle. "Good catch. Keep your eyes on the hob, please."
+리버가 가운데 통로에서 당신에게 고개를 끄덕인다. "잘 봤다. 가스레인지에서 눈을 떼지 마라."
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Eden Trauma 2
-Dark smoke leaks from the oven door at the corner station. Leaning against the counter, <<theStoic>> gazes at the floor.
+구석 조리대의 오븐 문틈으로 검은 연기가 샌다. 조리대에 기대선 <<theStoic>>【은는】 바닥을 멍하니 내려다보고 있다.
 <br><br>
 
-You rush over, switch off the oven and pull out a tray of blackened rolls for <<nnpc_him "Eden">>.
+당신은 서둘러 달려가 오븐을 끄고, <<nnpc_him "Eden">> 대신 새까맣게 탄 롤빵 쟁반을 꺼낸다.
 <br><br>
 
-<<TheStoic>> flinches at the clatter and looks at the ruined tray. "Sorry."
+<<TheStoic>>【은는】 달그락 소리에 움찔하며 망친 쟁반을 바라본다. "미안."
 <br><br>
 
-"Watch the clock next time." River sighs.
+"다음엔 시계를 봐라." 리버가 한숨을 쉰다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Housekeeping Eden Trauma 3
-White flour pours from a tipped bag and blankets the floor around the prep table. <<TheStoic>> stares out the window, the empty sack in one hand.
+넘어진 자루에서 하얀 밀가루가 쏟아져 조리대 둘레의 바닥을 덮는다. <<TheStoic>>【은는】 빈 자루를 한 손에 든 채 창밖을 바라보고 있다.
 <br><br>
 
-You grab a dustpan and brush and help <<nnpc_him "Eden">> sweep up the mess.
+당신은 쓰레받기와 빗자루를 집어 <<nnpc_him "Eden">>【을를】 도와 어질러진 바닥을 쓸어 담는다.
 <br><br>
 
-<<TheStoic>> looks at the clean floor and rubs the back of <<nnpc_his "Eden">> neck. "I didn't feel it slip. Thanks."
+<<TheStoic>>【은는】 깨끗해진 바닥을 보고 <<nnpc_his "Eden">> 뒷목을 문지른다. "미끄러지는 줄도 몰랐어. 고마워."
 <br><br>
 
-River passes by and checks the floor with a nod. "Mind your grip on the supplies."
+리버가 지나가다 바닥을 살피고 고개를 끄덕인다. "재료를 쥔 손에 신경 써라."
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Bailey Landry Compare
-"Discuss the problem set with your neighbours," River says from the front of the room.
+"짝과 함께 문제 풀이를 의논해 봐라." 리버가 교실 앞에서 말한다.
 <br><br>
 
-Beside you, <<theFlinty>> leans over <<theWatchful>>'s notebook. They compare their equations in low voices.
+당신 옆에서 <<theFlinty>>【이가】 <<theWatchful>>의 공책 위로 몸을 숙인다. 둘은 낮은 목소리로 서로의 식을 비교한다.
 <br><br>
 
-They seem to know what they're doing, exchanging numbers faster than you can follow.
+둘 다 무엇을 하는지 아는 듯, 당신이 따라가기 힘들 만큼 빠르게 숫자를 주고받는다.
 <br><br>
 
-River walks past their desk without stopping. Both students keep their heads down and work through the remaining problems.
+리버가 멈추지 않고 두 사람의 책상을 지나친다. 두 학생은 고개를 숙인 채 남은 문제를 풀어 나간다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Landry Board
-"Show us the proof for number four," River says, pointing towards the back row.
+"4번 증명을 보여 줘라." 리버가 뒷줄을 가리키며 말한다.
 <br><br>
 
-<<TheWatchful>> rises from <<nnpc_his "Landry">> seat and walks to the blackboard. <<nnpc_He "Landry">> picks up a piece of chalk and writes out the first line of the equation.
+<<TheWatchful>>【이가】 자리에서 일어나 칠판으로 걸어간다. <<nnpc_He "Landry">>【은는】 분필을 집어 식의 첫 줄을 써 내려간다.
 <br><br>
 
 <<if $quietus.company.bailey>>
-	From the corner of your eye, you spot <<theFlinty>> at <<nnpc_his "Bailey">> desk. <<nnpc_He "Bailey">> glances down at <<nnpc_his "Bailey">> own sheet and nods.
+	곁눈질로 책상에 앉은 <<theFlinty>>【이가】 보인다. <<nnpc_He "Bailey">>【은는】 <<nnpc_his "Bailey">> 풀이지를 내려다보고 고개를 끄덕인다.
 	<br><br>
 <</if>>
 
-At the board, <<theWatchful>> pauses for a beat to go over <<nnpc_his "Landry">> steps again. Then <<nnpc_he "Landry">> finishes the rest of the proof in brisk strokes and sets the chalk down.
+칠판 앞에서 <<theWatchful>>【은는】 잠시 멈추고 <<nnpc_his "Landry">> 풀이 과정을 다시 훑어본다. 그러고는 나머지 증명을 빠른 필치로 마치고 분필을 내려놓는다.
 <br><br>
 
-"Correct," River says. "Take your seat."
+"맞다." 리버가 말한다. "자리로 돌아가라."
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Bailey Eden Talk
-At the front of the lab, the science teacher writes complex chemical formulas across the board.
+실험실 앞쪽에서 과학 교사가 복잡한 화학식을 칠판 가득 적는다.
 <br><br>
 
-Behind your bench, <<theFlinty>> leans towards <<theStoic>> with a frustrated frown. "How the hell am I supposed to memorise these?" <<nnpc_he "Bailey">> mutters.
+당신의 실험대 뒤에서 <<theFlinty>>【이가】 짜증 섞인 얼굴로 <<theStoic>> 쪽으로 몸을 기울인다. "이딴 걸 대체 어떻게 외우라는 거야?" <<nnpc_he "Bailey">>【이가】 중얼거린다.
 <br><br>
 
-<<TheStoic>> blinks and stares blankly at the board. "The what?"
+<<TheStoic>>【은는】 눈을 깜빡이며 칠판을 멍하니 쳐다본다. "뭘?"
 <br><br>
 
-Letting out a long sigh, <<theFlinty>> slumps back in <<nnpc_his "Bailey">> chair. "Yeah, I figured. Why did I even bother asking you?"
+<<theFlinty>>【은는】 길게 한숨을 내쉬고 <<nnpc_his "Bailey">> 의자에 털썩 기댄다. "그래, 그럴 줄 알았다. 내가 너한테 뭐 하러 물어봤나 몰라."
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Eden Dissociate
 <<generates1>>
 
-Standing beside the blackboard, the science teacher scans the rows of desks until <<quietusScienceTeacher "he">> points at the back. "Can you give us the next step?"
+칠판 옆에 선 과학 교사가 책상 줄을 훑어보다가 뒷자리를 가리킨다. <<quietusScienceTeacher "he">>【이가】 말한다. "다음 단계를 말해 줄 수 있겠니?"
 <br><br>
 
-Every head turns towards your bench. Slumped in <<nnpc_his "Eden">> seat, <<theStoic>> stares at the window.
+모든 고개가 당신의 실험대 쪽으로 돌아간다. 의자에 축 늘어진 <<theStoic>>【은는】 창밖만 바라보고 있다.
 <br><br>
 
-The science teacher waits a few seconds and lets out a quiet sigh. "No? Let us try someone else. How about you?"
+과학 교사는 몇 초 기다리다가 조용히 한숨을 쉰다. "대답이 없구나? 다른 학생에게 물어보자. 너는 어떠니?"
 <br><br>
 
-A <<person1>><<person>> in the front row raises a hand and rattles off the answer. Through the whole exchange, <<theStoic>> does not move a muscle.
+앞줄의 <<person1>><<person>>【이가】 손을 들고 답을 줄줄 읊는다. 그 모든 오가는 말 속에서 <<theStoic>>【은는】 꿈쩍도 하지 않는다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus English Lap Sitting
 <<generates1>><<generates2>><<person1>>
-Leighton has stepped out of the room.
+레이튼이 교실을 비웠다.
 <br><br>
 
-"This seat taken?" a <<personsSimple>> voice says. You look up. The jeer isn't meant for you. A <<person>> sits down on <<theStoic>>'s lap, <<his>> friends giggling behind <<him>>.
+"여기 자리 비었어?" <<personsSimple>> 목소리가 들린다. 당신은 고개를 든다. 그 비아냥은 당신을 향한 것이 아니다. <<person>>【이가】 <<theStoic>>의 무릎에 앉고, <<his>> 친구들은 뒤에서 킥킥거린다.
 <br><br>
 
-"Look at <<nnpc_his "Eden">> face," a <<person2>><<person>> snickers, flipping <<his>> phone open to snap a picture.
+"<<nnpc_his "Eden">> 얼굴 좀 봐." <<person2>><<person>>【이가】 낄낄대며 <<his>> 휴대폰을 열어 사진을 찍는다.
 <br><br>
 
-<<person1>>The <<person>> slides <<his>> arms around <<theStoic>>'s neck. <<TheStoic>> freezes.
+<<person1>><<person>>【이가】 <<theStoic>>의 목에 팔을 두른다. <<TheStoic>>【은는】 얼어붙는다.
 <br><br>
 
-"I'm sure <<nnpc_he "Eden">> doesn't mind," <<he>> coos. "<<nnpc_He "Eden">>'ll get lonely, all alone in <<nnpc_his "Eden">> seat. I'm doing <<nnpc_him "Eden">> a favour."
+"<<nnpc_he "Eden">>【은는】 괜찮을걸." <<he>>【이가】 달콤하게 속삭인다. "자리에 혼자 앉아 있으면 <<nnpc_he "Eden">>【이가】 외로울 테니까. 내가 도와주는 거야."
 <br><br>
 
-<<link [[Intervene|Quietus English Lap Sitting 2]]>><<set $phase to "intervene">><</link>>
+<<link [[끼어든다|Quietus English Lap Sitting 2]]>><<set $phase to "intervene">><</link>>
 <br>
-<<link [[Stay seated|Quietus English Lap Sitting 2]]>><<set $phase to "stay">><</link>>
+<<link [[가만히 앉아 있는다|Quietus English Lap Sitting 2]]>><<set $phase to "stay">><</link>>
 <br>
 
 
 :: Quietus English Lap Sitting 2
 <<set _thermoDisable to true>><<effects>><<person1>>
 <<if $phase is "intervene">>
-	You start to get up, but a firm hand pushes your shoulder down. <<TheFlinty>> strides over.
+	당신이 일어서려는 순간, 단단한 손이 어깨를 눌러 다시 앉힌다. <<TheFlinty>>【이가】 성큼성큼 다가간다.
 	<br><br>
 <<else>>
-	<<TheStoic>> looks at you. You look down at your desk.<<stress 6>><<gstress>>
+	<<TheStoic>>【이가】 당신을 쳐다본다. 당신은 책상으로 시선을 떨군다.<<stress 6>><<gstress>>
 	<br><br>
 
-	<<TheFlinty>> gets up and strides over.
+	<<TheFlinty>>【이가】 일어나 성큼성큼 다가간다.
 	<br><br>
 <</if>>
 
-"What's this about? Doesn't look like <<nnpc_hes "Eden">> having a good time."
+"뭐 하는 거야? <<nnpc_hes "Eden">> 즐거워 보이지는 않는데."
 <br><br>
 
-The <<person>> rolls <<his>> eyes, tightening <<his>> hold around <<theStoic>>'s neck.
+<<person>>【이가】 눈을 굴리며 <<theStoic>>의 목을 더 세게 끌어안는다.
 <br><br>
 
-"Doesn't concern you. Unless you want a turn."
+"네가 상관할 일 아니야. 너도 한 번 앉고 싶은 거면 몰라도."
 <br><br>
 
-"What?" <<theFlinty>> scoffs, expression souring. "Get off <<nnpc_him "Eden">>. Or don't, if you want trouble with me."
+"뭐?" <<theFlinty>>【이가】 코웃음을 치며 표정을 구긴다. "<<nnpc_him "Eden">>에게서 떨어져. 싫으면 말고, 나랑 문제 만들고 싶다면."
 <br><br>
 
-The <<person>> glares, then climbs off. <<His>> friends follow <<him>> to the back of the room.
+<<person>>【이가】 노려보다가 무릎에서 내려온다. <<His>> 친구들이 <<him>>【을를】 따라 교실 뒤편으로 간다.
 <br><br>
 
-<<TheStoic>> lets out a breath. <<nnpc_He "Eden">> stares at <<nnpc_his "Eden">> desk for the rest of the lesson.
+<<TheStoic>>【은는】 숨을 내쉰다. <<nnpc_He "Eden">>【은는】 남은 수업 내내 <<nnpc_his "Eden">> 책상만 내려다본다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Bailey Zephyr
-Winter sets the textbook on the desk. "What was the monarch of this era known for?" <<nnpc_He "Winter">> fixes <<nnpc_his "Winter">> gaze on <<theFlinty>>.
+윈터가 교과서를 책상에 내려놓는다. "이 시대의 군주는 무엇으로 알려져 있지?" <<nnpc_He "Winter">>【은는】 <<theFlinty>>에게 시선을 고정한다.
 <br><br>
 
-<<TheFlinty>> stares at <<nnpc_his "Bailey">> desk. From your seat, you watch <<theRowdy>> lean over and whisper to <<nnpc_him "Bailey">>. <<TheFlinty>> hesitates until <<theRowdy>> insists, whispering, "Trust me."
+<<TheFlinty>>【은는】 <<nnpc_his "Bailey">> 책상을 내려다본다. 당신의 자리에서 보니, <<theRowdy>>【이가】 몸을 기울여 <<nnpc_him "Bailey">>에게 속삭인다. <<TheFlinty>>【은는】 머뭇거리지만, <<theRowdy>>【이가】 "나만 믿어." 하고 속삭이며 재촉한다.
 <br><br>
 
-"Inventing the steam-powered bicycle," <<theFlinty>> says out to the whole class.
+"증기로 움직이는 자전거를 발명한 걸로 유명해요." <<theFlinty>>【이가】 교실 전체에 대고 말한다.
 <br><br>
 
-Winter furrows <<nnpc_his "Winter">> brow. "Bicycles didn't exist in the seventeenth century, so no. Though, steam-powered bicycles were a short-lived invention in the nineteenth century."
+윈터가 미간을 찌푸린다. "17세기에는 자전거가 없었으니 틀렸다. 증기 자전거가 19세기에 잠깐 나왔다 사라진 발명품이긴 하지만."
 <br><br>
 
-The classroom snickers around you. Laughter bursts from <<theRowdy>>. "Ye actually fell for that, mate?"
+교실이 당신 주위에서 킥킥거린다. <<theRowdy>>【이가】 웃음을 터뜨린다. "그걸 진짜 믿었냐, 야?"
 <br><br>
 
-<<TheFlinty>> slumps down in <<nnpc_his "Bailey">> chair and glares at <<nnpc_him "Zephyr">>.
+<<TheFlinty>>【은는】 의자에 푹 주저앉아 <<nnpc_him "Zephyr">>【을를】 노려본다.
 <br><br>
 
-Winter taps the board to restore order and moves on to another student.
+윈터가 칠판을 두드려 질서를 되찾고 다른 학생에게로 넘어간다.
 <br><br>
 
-<<link [[Next|Quietus Lesson]]>><<endevent>><</link>>
+<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Science Epilogue Tutoring
-The bell rings. Students pack their bags and file out of the lab.
+종이 울린다. 학생들이 가방을 챙겨 실험실을 줄지어 나간다.
 <br><br>
 
-Your science teacher calls your name from behind the front desk. You step up to the bench as the last classmate leaves.
+과학 교사가 앞쪽 책상 뒤에서 당신의 이름을 부른다. 마지막 반 친구가 나가자 당신은 실험대 앞으로 다가선다.
 <br><br>
 
-"I looked over your university options form," <<quietusScienceTeacher "he">> says, leaning against the counter. "Medical school. That requires strong marks in science, but your grades have been rough."
+"대학 지원서를 살펴봤다." <<quietusScienceTeacher "he">>【이가】 카운터에 기대어 말한다. "의과대학이더구나. 과학 성적이 좋아야 하는 곳인데, 네 성적은 영 신통치 않아."
 <br><br>
 
-<<quietusScienceTeacher "He">> offers an encouraging smile. "Still, I admire your persistence despite the numbers. Come back here next week after classes. I'll be tutoring a few students here to help bring their grades up before they leave school."
+<<quietusScienceTeacher "He">>【이가】 격려하듯 미소를 짓는다. "그래도 그런 점수에 굴하지 않는 끈기는 높이 산다. 다음 주 수업이 끝나면 여기로 다시 오너라. 졸업하기 전에 성적을 올릴 수 있도록, 몇몇 학생을 모아 이곳에서 보충 지도를 할 생각이다."
 <br><br>
 
-"Th-thank you for the opportunity," you respond.<<trauma -1>><<ltrauma>>
+"그-감사합니다, 기회를 주셔서." 당신이 대답한다.<<trauma -1>><<ltrauma>>
 <br><br>
 
-<span class="gold">You can now attend science tutoring in the lab after school.</span>
+<span class="gold">이제 방과 후에 실험실에서 과학 보충 지도를 받을 수 있다.</span>
 <br><br>
 
-<<link [[Next|Quietus School]]>><<endevent>><</link>>
+<<link [[다음|Quietus School]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus History Epilogue Doren
-The bell rings. Students pack their bags and file out.
+종이 울린다. 학생들이 가방을 챙겨 줄지어 나간다.
 <br><br>
 
-<<TheSweet>> comes in against the flow. <<nnpc_He "Doren">> stops at Winter's desk.
+<<TheSweet>>【이가】 흐름을 거슬러 들어온다. <<nnpc_He "Doren">>【은는】 윈터의 책상 앞에 멈춰 선다.
 <br><br>
 
-"Sorry to bother you, <<if C.npc.Winter.pronoun is "m">>sir<<else>>miss<</if>>," <<nnpc_he "Doren">> says. "I wanted to ask what it's like. Teaching. I think I'd like to teach here some day."
+"바쁘신데 죄송해요, <<if C.npc.Winter.pronoun is "m">>선생님<<else>>선생님<</if>>." <<nnpc_he "Doren">>【이가】 말한다. "여쭤보고 싶은 게 있어서요. 가르치는 일은 어떤가요. 저도 언젠가 이 학교에서 가르치고 싶어서요."
 <br><br>
 
-Winter looks up. "History?"
+윈터가 고개를 든다. "역사?"
 <br><br>
 
-"English."
+"영어요."
 <br><br>
 
-"Of course." Winter sets down the pen. "You would be good at it. I doubt you would ever get a class to sit quietly, but they would listen."
+"그렇군." 윈터가 펜을 내려놓는다. "잘하겠어. 학급을 얌전히 앉혀 두지는 못하겠지만, 아이들이 귀 기울여 듣기는 할 거다."
 <br><br>
 
-<<TheSweet>> laughs. "Is that a compliment, <<if C.npc.Winter.pronoun is "m">>sir<<else>>miss<</if>>?"
+<<TheSweet>>【이가】 웃는다. "그거 칭찬이에요, <<if C.npc.Winter.pronoun is "m">>선생님<<else>>선생님<</if>>?"
 <br><br>
 
-"Most of it," Winter says. "Off you go."
+"대부분은." 윈터가 말한다. "이제 가 보렴."
 <br><br>
 
-<<link [[Next|Quietus School]]>><<endevent>><</link>>
+<<link [[다음|Quietus School]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Maths Epilogue Landry
-The bell rings. Students pack their bags and file out.
+종이 울린다. 학생들이 가방을 챙겨 줄지어 나간다.
 <br><br>
 
-"Not you," River says. <<TheWatchful>> stops at the door. River holds up a sheet of paper. "This coursework was supposed to be typed."
+"너는 남아라." 리버가 말한다. <<TheWatchful>>【이가】 문가에서 멈춰 선다. 리버가 종이 한 장을 들어 보인다. "이 과제는 타자로 쳐서 내야 했을 텐데."
 <br><br>
 
-"The computer lost it, <<if C.npc.River.pronoun is "m">>sir<<else>>miss<</if>>, I swear," <<theWatchful>> says with a slight smile. "I thought handwriting was safer."
+"컴퓨터가 날려 먹었어요, <<if C.npc.River.pronoun is "m">>선생님<<else>>선생님<</if>>. 진짜예요." <<theWatchful>>【이가】 옅은 미소를 지으며 말한다. "손으로 쓰는 게 더 안전할 것 같았어요."
 <br><br>
 
-"You are hopeless with technology." River sets the sheet down. "What do you intend to do when you leave school?"
+"기계에는 정말 소질이 없군." 리버가 종이를 내려놓는다. "졸업하면 어떻게 할 생각이지?"
 <br><br>
 
-"Find someone who's good with it, <<if C.npc.River.pronoun is "m">>sir<<else>>miss<</if>>."
+"잘하는 사람을 찾아야죠, <<if C.npc.River.pronoun is "m">>선생님<<else>>선생님<</if>>."
 <br><br>
 
-"And why would they help you?"
+"그 사람이 왜 너를 도와주겠어?"
 <br><br>
 
-"People help you if you look out for them," <<theWatchful>> replies.
+"남을 챙기면 그 사람도 도와주니까요." <<theWatchful>>【이가】 대답한다.
 <br><br>
 
-River sighs. "I'll have to dock points for this. Go."
+리버가 한숨을 쉰다. "이 건은 감점할 수밖에 없다. 가라."
 <br><br>
 
-<<TheWatchful>> holds the door for you on <<nnpc_his "Landry">> way out.
+<<TheWatchful>>【은는】 나가는 길에 당신을 위해 문을 잡아 준다.
 <br><br>
 
-<<link [[Next|Quietus School]]>><<endevent>><</link>>
+<<link [[다음|Quietus School]]>><<endevent>><</link>>
 <br>

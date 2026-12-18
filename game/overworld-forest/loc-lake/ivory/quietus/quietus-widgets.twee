@@ -1,4 +1,3 @@
-
 :: Widgets Quietus [widget]
 <<widget "quietusWalkHome">>
 	<<set $nextPassage to getQuietusWalkNext($passage)>>
@@ -152,8 +151,8 @@
 	<<set $player.virginity.temple to false>>
 	<<set $player.virginityDetails to {}>>
 	<<set $player.heldHandsWith to [
-		["flinty " + (C.npc.Bailey.pronoun is "m" ? "boy" : "girl"), {}],
-		["stoic " + (C.npc.Eden.pronoun is "m" ? "boy" : "girl"), {}]
+		["매서운 " + (C.npc.Bailey.pronoun is "m" ? "소년" : "소녀"), {}],
+		["과묵한 " + (C.npc.Eden.pronoun is "m" ? "소년" : "소녀"), {}]
 	]>>
 	<<unset $temple_rank>><<set $templePromised to "">>
 	<<dry_full>>
@@ -232,30 +231,30 @@
 
 <<widget "quietusPhotoText">>
 	<<if $saved_orphanage_picture is 2>>
-		You pull out the photo of you, Robin, and someone you can't remember.
+		당신은 당신과 로빈, 그리고 기억나지 않는 누군가가 함께 찍힌 사진을 꺼낸다.
 		<<if $hallucinations gte 2>>
-			<span class="blue">Though you can't make out the stranger's blurred face, they look like they're in anguish.</span>
+			<span class="blue">흐릿해서 낯선 이의 얼굴은 알아볼 수 없지만, 괴로워하는 듯 보인다.</span>
 		<</if>>
-		Your thumb brushes against the edge, right where Bailey used to be before <<nnpc_he "Bailey">> cut <<nnpc_himself "Bailey">> out.
+		엄지가 가장자리를 스친다. <<nnpc_he "Bailey">>【이가】 <<nnpc_himself "Bailey">>【을를】 오려내기 전까지 베일리가 있던 바로 그 자리다.
 	<<elseif $saved_orphanage_picture is 1>>
-		You pull out the photo of you, Robin, Bailey, and someone you can't remember.
+		당신은 당신과 로빈, 베일리, 그리고 기억나지 않는 누군가가 함께 찍힌 사진을 꺼낸다.
 		<<if $hallucinations gte 2>>
-			<span class="blue">Though you can't make out the stranger's blurred face, they look like they're in anguish.</span>
+			<span class="blue">흐릿해서 낯선 이의 얼굴은 알아볼 수 없지만, 괴로워하는 듯 보인다.</span>
 		<</if>>
 	<</if>>
-	After staring at it for a long moment, you tuck the photo away.
+	한참 사진을 들여다보다가, 당신은 사진을 도로 집어넣는다.
 	<br><br>
 <</widget>>
 
 <<widget "quietusStartText">>
 	<<quietusPhotoText>>
-	Your lips part on their own. "<span class="wraith">Let's go home, <<pcpetname "Wraith">>.</span>"
+	입술이 저절로 벌어진다. "<span class="wraith">집에 가자, <<pcpetname "Wraith">>.</span>"
 	<br><br>
 <</widget>>
 
 <<widget "quietusControlHint">>
 	<br>
-	<i><span class="wraith">Or let it take you home.</span></i> <<note "You may be gone a while..." "red">> | <span class="red tooltip-anchor" tooltip="<span class='red'>This vision takes a long time to play. Once it begins, you cannot leave until it ends. If you choose to go to the lake or take back control, the Ivory Wraith will return to show you the vision on another blood moon.</span>"><i>(!Warning!)</i></span>
+	<i><span class="wraith">아니면 그냥 집으로 끌려가든가.</span></i> <<note "한동안 돌아오지 못할 수도 있다..." "red">> | <span class="red tooltip-anchor" tooltip="<span class='red'>이 환영은 끝나기까지 오래 걸린다. 시작하면 끝날 때까지 벗어날 수 없다. 호수로 가거나 몸의 통제를 되찾으면, 상아의 원혼은 다른 붉은 달이 뜰 때 다시 찾아와 환영을 보여준다.</span>"><i>(!경고!)</i></span>
 <</widget>>
 
 <<widget "bcrushName">><span class="quietus-name quietus-bcrush" aria-hidden="true"></span><</widget>>
@@ -263,15 +262,15 @@
 <<widget "gwylanPronoun">><<silently>>
 	<<set _isMale to C.npc.Gwylan.pronoun is "m">>
 	<<switch _args[0]>>
-		<<case "He">><<set _word to _isMale ? "He" : "She">>
-		<<case "he">><<set _word to _isMale ? "he" : "she">>
-		<<case "His">><<set _word to _isMale ? "His" : "Her">>
-		<<case "his">><<set _word to _isMale ? "his" : "her">>
-		<<case "Him">><<set _word to _isMale ? "Him" : "Her">>
-		<<case "him">><<set _word to _isMale ? "him" : "her">>
-		<<case "himself">><<set _word to _isMale ? "himself" : "herself">>
-		<<case "Hes">><<set _word to _isMale ? "He's" : "She's">>
-		<<case "hes">><<set _word to _isMale ? "he's" : "she's">>
+		<<case "He">><<set _word to _isMale ? "그" : "그녀">>
+		<<case "he">><<set _word to _isMale ? "그" : "그녀">>
+		<<case "His">><<set _word to _isMale ? "그의" : "그녀의">>
+		<<case "his">><<set _word to _isMale ? "그의" : "그녀의">>
+		<<case "Him">><<set _word to _isMale ? "그" : "그녀">>
+		<<case "him">><<set _word to _isMale ? "그" : "그녀">>
+		<<case "himself">><<set _word to _isMale ? "자기 자신" : "자기 자신">>
+		<<case "Hes">><<set _word to _isMale ? "그는" : "그녀는">>
+		<<case "hes">><<set _word to _isMale ? "그는" : "그녀는">>
 		<<default>>
 			<<set _word to "">>
 			<<error {
@@ -279,26 +278,26 @@
 			}>>
 	<</switch>>
 <</silently>><span class="quietus-name quietus-faded" aria-hidden="true" @data-word="_word"></span><</widget>>
-<<widget "theFlinty">><<if $quietusSeen>>Bailey<<else>>the flinty <<nnpc_gendery "Bailey">><</if>><</widget>>
-<<widget "TheFlinty">><<if $quietusSeen>>Bailey<<else>>The flinty <<nnpc_gendery "Bailey">><</if>><</widget>>
-<<widget "theStoic">><<if $quietusSeen>>Eden<<else>>the stoic <<nnpc_gendery "Eden">><</if>><</widget>>
-<<widget "TheStoic">><<if $quietusSeen>>Eden<<else>>The stoic <<nnpc_gendery "Eden">><</if>><</widget>>
-<<widget "theBoisterous">><<if $quietusSeen>>Quinn<<else>>the boisterous <<nnpc_gender "Quinn">><</if>><</widget>>
-<<widget "TheBoisterous">><<if $quietusSeen>>Quinn<<else>>The boisterous <<nnpc_gender "Quinn">><</if>><</widget>>
+<<widget "theFlinty">><<if $quietusSeen>>베일리<<else>>매서운 <<nnpc_gendery "Bailey">><</if>><</widget>>
+<<widget "TheFlinty">><<if $quietusSeen>>베일리<<else>>매서운 <<nnpc_gendery "Bailey">><</if>><</widget>>
+<<widget "theStoic">><<if $quietusSeen>>에덴<<else>>과묵한 <<nnpc_gendery "Eden">><</if>><</widget>>
+<<widget "TheStoic">><<if $quietusSeen>>에덴<<else>>과묵한 <<nnpc_gendery "Eden">><</if>><</widget>>
+<<widget "theBoisterous">><<if $quietusSeen>>퀸<<else>>떠들썩한 <<nnpc_gender "Quinn">><</if>><</widget>>
+<<widget "TheBoisterous">><<if $quietusSeen>>퀸<<else>>떠들썩한 <<nnpc_gender "Quinn">><</if>><</widget>>
 
 <<widget "quietusPeriodLink">>
-	<<set _period to getQuietusPeriod()>>
+	<<set _period to getQuietusPeriod(), _subjectKr to ({science: "과학", maths: "수학", english: "영어", history: "역사", housekeeping: "가사"})[getQuietusPeriod().subject] || "">>
 	<<if isQuietusLunchNext()>>
 		<<set _lunchWait to (12 - Time.hour) * 60 - Time.minute>>
-		<<foodicon "eat">><<link `"Go to the canteen for lunch (" + getTimeString(_lunchWait + 59) + ")"` "Quietus School Canteen">><<pass _lunchWait>><</link>>
+		<<foodicon "eat">><<link `"식당에 점심을 먹으러 간다 (" + getTimeString(_lunchWait + 59) + ")"` "Quietus School Canteen">><<pass _lunchWait>><</link>>
 		<br><br>
 	<<elseif _period.subject isnot "">>
 		<<if _period.state is "lunch">>
-			<<foodicon "eat">><<link [[Go to the canteen for lunch (0:01)|Quietus School Canteen]]>><<pass 1>><</link>>
+			<<foodicon "eat">><<link [[식당에 점심을 먹으러 간다 (0:01)|Quietus School Canteen]]>><<pass 1>><</link>>
 			<br>
 		<</if>>
 		<<set _lessonWait to _period.started ? 1 : (_period.hour - Time.hour) * 60 - Time.minute>>
-		<<quietusSubjectIcon _period.subject>><<link `"Go to your " + _period.subject + " lesson (" + getTimeString(_lessonWait) + ")"` "Quietus Classroom">><<set $quietus.subject to _period.subject>><<pass _lessonWait>><</link>>
+		<<quietusSubjectIcon _period.subject>><<link `_subjectKr + " 수업에 간다 (" + getTimeString(_lessonWait) + ")"` "Quietus Classroom">><<set $quietus.subject to _period.subject>><<pass _lessonWait>><</link>>
 		<br><br>
 	<</if>>
 <</widget>>
@@ -414,7 +413,7 @@
 <<widget "quietusRecordTape">>
 	<<set _saleDay to getQuietusDay(_args[0] is 1 ? "firstSale" : "secondSale")>>
 	<<set _saleTime to new DateTime(_saleDay.year, _saleDay.month, _saleDay.day, Time.hour, Time.minute)>>
-	<<set _quinn to "boisterous " + (C.npc.Quinn.pronoun is "m" ? "man" : "woman")>>
+	<<set _quinn to "떠들썩한 " + (C.npc.Quinn.pronoun is "m" ? "남자" : "여자")>>
 	<<set _takers to {
 		vaginal: _quinn,
 		penile: _quinn,
@@ -442,21 +441,21 @@
 
 <<widget "quietusAftermathQuestions">>
 	<<if !$quietus.aftermathAsked.includes("who")>>
-		<<socialiseicon "ask">><<link [[Ask who it is|Quietus Aftermath Ask]]>><<set $phase to "who">><<run $quietus.aftermathAsked.pushUnique("who")>><</link>>
+		<<socialiseicon "ask">><<link [[누구인지 묻는다|Quietus Aftermath Ask]]>><<set $phase to "who">><<run $quietus.aftermathAsked.pushUnique("who")>><</link>>
 		<br>
 	<</if>>
 	<<if !$quietus.aftermathAsked.includes("what")>>
-		<<socialiseicon "ask">><<link [[Ask what happened to it|Quietus Aftermath Ask]]>><<set $phase to "what">><<run $quietus.aftermathAsked.pushUnique("what")>><</link>>
+		<<socialiseicon "ask">><<link [[그것에게 무슨 일이 있었는지 묻는다|Quietus Aftermath Ask]]>><<set $phase to "what">><<run $quietus.aftermathAsked.pushUnique("what")>><</link>>
 		<br>
 	<</if>>
 	<<if !$quietus.aftermathAsked.includes("where")>>
-		<<socialiseicon "ask">><<link [[Ask where you are|Quietus Aftermath Ask]]>><<set $phase to "where">><<run $quietus.aftermathAsked.pushUnique("where")>><</link>>
+		<<socialiseicon "ask">><<link [[여기가 어디인지 묻는다|Quietus Aftermath Ask]]>><<set $phase to "where">><<run $quietus.aftermathAsked.pushUnique("where")>><</link>>
 		<br>
 	<</if>>
 	<<if $quietus.aftermathAsked.length gte 3>>
-		<<link [[Next|Quietus Aftermath 2]]>><</link>>
+		<<link [[다음|Quietus Aftermath 2]]>><</link>>
 	<<else>>
-		<<ind>><<link [[Say nothing|Quietus Aftermath 2]]>><</link>>
+		<<ind>><<link [[아무 말도 하지 않는다|Quietus Aftermath 2]]>><</link>>
 	<</if>>
 	<br>
 <</widget>>
@@ -470,15 +469,15 @@
 <<widget "bcrushPronoun">><<silently>>
 	<<set _isMale to $player.gender is "m">>
 	<<switch _args[0]>>
-		<<case "He">><<set _text_output to _isMale ? "He" : "She">>
-		<<case "he">><<set _text_output to _isMale ? "he" : "she">>
-		<<case "His">><<set _text_output to _isMale ? "His" : "Her">>
-		<<case "his">><<set _text_output to _isMale ? "his" : "her">>
-		<<case "Him">><<set _text_output to _isMale ? "Him" : "Her">>
-		<<case "him">><<set _text_output to _isMale ? "him" : "her">>
-		<<case "himself">><<set _text_output to _isMale ? "himself" : "herself">>
-		<<case "Hes">><<set _text_output to _isMale ? "He's" : "She's">>
-		<<case "hes">><<set _text_output to _isMale ? "he's" : "she's">>
+		<<case "He">><<set _text_output to _isMale ? "그" : "그녀">>
+		<<case "he">><<set _text_output to _isMale ? "그" : "그녀">>
+		<<case "His">><<set _text_output to _isMale ? "그의" : "그녀의">>
+		<<case "his">><<set _text_output to _isMale ? "그의" : "그녀의">>
+		<<case "Him">><<set _text_output to _isMale ? "그" : "그녀">>
+		<<case "him">><<set _text_output to _isMale ? "그" : "그녀">>
+		<<case "himself">><<set _text_output to _isMale ? "자기 자신" : "자기 자신">>
+		<<case "Hes">><<set _text_output to _isMale ? "그는" : "그녀는">>
+		<<case "hes">><<set _text_output to _isMale ? "그는" : "그녀는">>
 		<<default>>
 			<<set _text_output to "">>
 			<<error {
@@ -555,21 +554,21 @@
 <</widget>>
 
 <<widget "quietusMainHallText">>
-	You are in the main hall of the orphanage.
+	당신은 고아원 중앙 홀에 있다.
 	<<if Time.date.midnight.timeStamp lt getQuietusDay("teardown").midnight.timeStamp>>
 		<<if Time.date.midnight.timeStamp gte getQuietusDay("preparation1").midnight.timeStamp>>
-			The tree in the corner is covered in baubles and lights.
+			구석의 나무는 장식 공과 전구로 뒤덮여 있다.
 		<<elseif Time.date.midnight.timeStamp gte getQuietusDay("decorating").midnight.timeStamp>>
-			An evergreen tree sits in the corner.
+			구석에 상록수 한 그루가 놓여 있다.
 		<</if>>
 		<<if $quietus.seen.includes("Quietus Christmas Prep Star")>>
-			A tin star sits at the top of the tree.
+			나무 꼭대기에는 양철 별이 달려 있다.
 		<</if>>
 		<<if $quietus.seen.includes("Quietus Christmas Prep Snowflakes")>>
-			Paper snowflakes cover the windows.
+			종이 눈송이가 창문을 뒤덮고 있다.
 		<</if>>
 		<<if Time.date.midnight.timeStamp gte getQuietusDay("pudding").midnight.timeStamp>>
-			A row of felt stockings hangs along the hallway, one for every orphan.
+			복도를 따라 펠트 양말이 한 줄로 걸려 있다. 고아마다 하나씩이다.
 		<</if>>
 	<</if>>
 	<br><br>
@@ -587,7 +586,7 @@
 	<<if _quietusEvent>>
 		<<= _quietusEvent.content>>
 	<<else>> /* inaccessible */
-		<<link [[Next|Quietus Lesson]]>><</link>>
+		<<link [[다음|Quietus Lesson]]>><</link>>
 		<br>
 	<</if>>
 <</widget>>
@@ -595,15 +594,15 @@
 <<widget "quietusScienceTeacher">><<silently>>
 	<<set _female to $per_npc.quietusScienceTeacher.pronoun is "f">>
 	<<switch _args[0]>>
-		<<case "he">><<set _text_output to _female ? "she" : "he">>
-		<<case "He">><<set _text_output to _female ? "She" : "He">>
-		<<case "him">><<set _text_output to _female ? "her" : "him">>
-		<<case "Him">><<set _text_output to _female ? "Her" : "Him">>
-		<<case "his">><<set _text_output to _female ? "her" : "his">>
-		<<case "His">><<set _text_output to _female ? "Her" : "His">>
-		<<case "himself">><<set _text_output to _female ? "herself" : "himself">>
-		<<case "hes">><<set _text_output to _female ? "she's" : "he's">>
-		<<case "Hes">><<set _text_output to _female ? "She's" : "He's">>
+		<<case "he">><<set _text_output to _female ? "그녀" : "그">>
+		<<case "He">><<set _text_output to _female ? "그녀" : "그">>
+		<<case "him">><<set _text_output to _female ? "그녀" : "그">>
+		<<case "Him">><<set _text_output to _female ? "그녀" : "그">>
+		<<case "his">><<set _text_output to _female ? "그녀의" : "그의">>
+		<<case "His">><<set _text_output to _female ? "그녀의" : "그의">>
+		<<case "himself">><<set _text_output to _female ? "자기 자신" : "자기 자신">>
+		<<case "hes">><<set _text_output to _female ? "그녀는" : "그는">>
+		<<case "Hes">><<set _text_output to _female ? "그녀는" : "그는">>
 		<<default>>
 			<<set _text_output to "">>
 			<<error {
@@ -613,22 +612,22 @@
 <</silently>><<print _text_output>><</widget>>
 
 
-<<widget "theFidgety">><<if $quietusSeen>>Darryl<<else>><<if $quietus.introduced.includes("Darryl")>>the fidgety <<nnpc_gendery "Darryl">><<else>><<run $quietus.introduced.push("Darryl")>>a fidgety <<nnpc_gendery "Darryl">><</if>><</if>><</widget>>
-<<widget "TheFidgety">><<if $quietusSeen>>Darryl<<else>><<if $quietus.introduced.includes("Darryl")>>The fidgety <<nnpc_gendery "Darryl">><<else>><<run $quietus.introduced.push("Darryl")>>A fidgety <<nnpc_gendery "Darryl">><</if>><</if>><</widget>>
-<<widget "theSly">><<if $quietusSeen>>Briar<<else>><<if $quietus.introduced.includes("Briar")>>the sly <<nnpc_gendery "Briar">><<else>><<run $quietus.introduced.push("Briar")>>a sly <<nnpc_gendery "Briar">><</if>><</if>><</widget>>
-<<widget "TheSly">><<if $quietusSeen>>Briar<<else>><<if $quietus.introduced.includes("Briar")>>The sly <<nnpc_gendery "Briar">><<else>><<run $quietus.introduced.push("Briar")>>A sly <<nnpc_gendery "Briar">><</if>><</if>><</widget>>
-<<widget "theRowdy">><<if $quietusSeen>>Zephyr<<else>><<if $quietus.introduced.includes("Zephyr")>>the rowdy <<nnpc_gendery "Zephyr">><<else>><<run $quietus.introduced.push("Zephyr")>>a rowdy <<nnpc_gendery "Zephyr">><</if>><</if>><</widget>>
-<<widget "TheRowdy">><<if $quietusSeen>>Zephyr<<else>><<if $quietus.introduced.includes("Zephyr")>>The rowdy <<nnpc_gendery "Zephyr">><<else>><<run $quietus.introduced.push("Zephyr")>>A rowdy <<nnpc_gendery "Zephyr">><</if>><</if>><</widget>>
-<<widget "theStudious">><<if $quietusSeen>>Sirris<<else>><<if $quietus.introduced.includes("Sirris")>>the studious <<nnpc_gendery "Sirris">><<else>><<run $quietus.introduced.push("Sirris")>>a studious <<nnpc_gendery "Sirris">><</if>><</if>><</widget>>
-<<widget "TheStudious">><<if $quietusSeen>>Sirris<<else>><<if $quietus.introduced.includes("Sirris")>>The studious <<nnpc_gendery "Sirris">><<else>><<run $quietus.introduced.push("Sirris")>>A studious <<nnpc_gendery "Sirris">><</if>><</if>><</widget>>
-<<widget "theSweet">><<if $quietusSeen>>Doren<<else>><<if $quietus.introduced.includes("Doren")>>the sweet <<nnpc_gendery "Doren">><<else>><<run $quietus.introduced.push("Doren")>>a sweet <<nnpc_gendery "Doren">><</if>><</if>><</widget>>
-<<widget "TheSweet">><<if $quietusSeen>>Doren<<else>><<if $quietus.introduced.includes("Doren")>>The sweet <<nnpc_gendery "Doren">><<else>><<run $quietus.introduced.push("Doren")>>A sweet <<nnpc_gendery "Doren">><</if>><</if>><</widget>>
-<<widget "theWatchful">><<if $quietusSeen>>Landry<<else>><<if $quietus.introduced.includes("Landry")>>the watchful <<nnpc_gendery "Landry">><<else>><<run $quietus.introduced.push("Landry")>>a watchful <<nnpc_gendery "Landry">><</if>><</if>><</widget>>
-<<widget "TheWatchful">><<if $quietusSeen>>Landry<<else>><<if $quietus.introduced.includes("Landry")>>The watchful <<nnpc_gendery "Landry">><<else>><<run $quietus.introduced.push("Landry")>>A watchful <<nnpc_gendery "Landry">><</if>><</if>><</widget>>
-<<widget "theRefined">><<if $quietusSeen>>Remy<<else>><<if $quietus.introduced.includes("Remy")>>the refined <<nnpc_gender "Remy">><<else>><<run $quietus.introduced.push("Remy")>>a refined <<nnpc_gender "Remy">><</if>><</if>><</widget>>
-<<widget "TheRefined">><<if $quietusSeen>>Remy<<else>><<if $quietus.introduced.includes("Remy")>>The refined <<nnpc_gender "Remy">><<else>><<run $quietus.introduced.push("Remy")>>A refined <<nnpc_gender "Remy">><</if>><</if>><</widget>>
-<<widget "theArrogant">><<if $quietusSeen>>Avery<<else>><<if $quietus.introduced.includes("Avery")>>the arrogant <<nnpc_gender "Avery">><<else>><<run $quietus.introduced.push("Avery")>>an arrogant <<nnpc_gender "Avery">><</if>><</if>><</widget>>
-<<widget "TheArrogant">><<if $quietusSeen>>Avery<<else>><<if $quietus.introduced.includes("Avery")>>The arrogant <<nnpc_gender "Avery">><<else>><<run $quietus.introduced.push("Avery")>>An arrogant <<nnpc_gender "Avery">><</if>><</if>><</widget>>
+<<widget "theFidgety">><<if $quietusSeen>>다릴<<else>><<if $quietus.introduced.includes("Darryl")>>안절부절못하는 <<nnpc_gendery "Darryl">><<else>><<run $quietus.introduced.push("Darryl")>>안절부절못하는 <<nnpc_gendery "Darryl">><</if>><</if>><</widget>>
+<<widget "TheFidgety">><<if $quietusSeen>>다릴<<else>><<if $quietus.introduced.includes("Darryl")>>안절부절못하는 <<nnpc_gendery "Darryl">><<else>><<run $quietus.introduced.push("Darryl")>>안절부절못하는 <<nnpc_gendery "Darryl">><</if>><</if>><</widget>>
+<<widget "theSly">><<if $quietusSeen>>브라이어<<else>><<if $quietus.introduced.includes("Briar")>>능글맞은 <<nnpc_gendery "Briar">><<else>><<run $quietus.introduced.push("Briar")>>능글맞은 <<nnpc_gendery "Briar">><</if>><</if>><</widget>>
+<<widget "TheSly">><<if $quietusSeen>>브라이어<<else>><<if $quietus.introduced.includes("Briar")>>능글맞은 <<nnpc_gendery "Briar">><<else>><<run $quietus.introduced.push("Briar")>>능글맞은 <<nnpc_gendery "Briar">><</if>><</if>><</widget>>
+<<widget "theRowdy">><<if $quietusSeen>>제퍼<<else>><<if $quietus.introduced.includes("Zephyr")>>소란스러운 <<nnpc_gendery "Zephyr">><<else>><<run $quietus.introduced.push("Zephyr")>>소란스러운 <<nnpc_gendery "Zephyr">><</if>><</if>><</widget>>
+<<widget "TheRowdy">><<if $quietusSeen>>제퍼<<else>><<if $quietus.introduced.includes("Zephyr")>>소란스러운 <<nnpc_gendery "Zephyr">><<else>><<run $quietus.introduced.push("Zephyr")>>소란스러운 <<nnpc_gendery "Zephyr">><</if>><</if>><</widget>>
+<<widget "theStudious">><<if $quietusSeen>>시리스<<else>><<if $quietus.introduced.includes("Sirris")>>학구적인 <<nnpc_gendery "Sirris">><<else>><<run $quietus.introduced.push("Sirris")>>학구적인 <<nnpc_gendery "Sirris">><</if>><</if>><</widget>>
+<<widget "TheStudious">><<if $quietusSeen>>시리스<<else>><<if $quietus.introduced.includes("Sirris")>>학구적인 <<nnpc_gendery "Sirris">><<else>><<run $quietus.introduced.push("Sirris")>>학구적인 <<nnpc_gendery "Sirris">><</if>><</if>><</widget>>
+<<widget "theSweet">><<if $quietusSeen>>도렌<<else>><<if $quietus.introduced.includes("Doren")>>상냥한 <<nnpc_gendery "Doren">><<else>><<run $quietus.introduced.push("Doren")>>상냥한 <<nnpc_gendery "Doren">><</if>><</if>><</widget>>
+<<widget "TheSweet">><<if $quietusSeen>>도렌<<else>><<if $quietus.introduced.includes("Doren")>>상냥한 <<nnpc_gendery "Doren">><<else>><<run $quietus.introduced.push("Doren")>>상냥한 <<nnpc_gendery "Doren">><</if>><</if>><</widget>>
+<<widget "theWatchful">><<if $quietusSeen>>랜드리<<else>><<if $quietus.introduced.includes("Landry")>>주의 깊은 <<nnpc_gendery "Landry">><<else>><<run $quietus.introduced.push("Landry")>>주의 깊은 <<nnpc_gendery "Landry">><</if>><</if>><</widget>>
+<<widget "TheWatchful">><<if $quietusSeen>>랜드리<<else>><<if $quietus.introduced.includes("Landry")>>주의 깊은 <<nnpc_gendery "Landry">><<else>><<run $quietus.introduced.push("Landry")>>주의 깊은 <<nnpc_gendery "Landry">><</if>><</if>><</widget>>
+<<widget "theRefined">><<if $quietusSeen>>레미<<else>><<if $quietus.introduced.includes("Remy")>>세련된 <<nnpc_gender "Remy">><<else>><<run $quietus.introduced.push("Remy")>>세련된 <<nnpc_gender "Remy">><</if>><</if>><</widget>>
+<<widget "TheRefined">><<if $quietusSeen>>레미<<else>><<if $quietus.introduced.includes("Remy")>>세련된 <<nnpc_gender "Remy">><<else>><<run $quietus.introduced.push("Remy")>>세련된 <<nnpc_gender "Remy">><</if>><</if>><</widget>>
+<<widget "theArrogant">><<if $quietusSeen>>에이버리<<else>><<if $quietus.introduced.includes("Avery")>>오만한 <<nnpc_gender "Avery">><<else>><<run $quietus.introduced.push("Avery")>>오만한 <<nnpc_gender "Avery">><</if>><</if>><</widget>>
+<<widget "TheArrogant">><<if $quietusSeen>>에이버리<<else>><<if $quietus.introduced.includes("Avery")>>오만한 <<nnpc_gender "Avery">><<else>><<run $quietus.introduced.push("Avery")>>오만한 <<nnpc_gender "Avery">><</if>><</if>><</widget>>
 
 <<widget "quietusStartDay">>
 	<<set $quietus.daily to {outCompanyRolled: false, homeActivities: 0, comforted: false, baileyLeavingForDocks: false, meetingAveryAndRemy: false, trayLeftAt: 0, trayChecked: false, roomEvents: [], christmasPrepped: false}>>
@@ -652,7 +651,7 @@
 <</widget>>
 
 <<widget "quietusGardenWork">>
-	<<set _plotName to ["first", "second", "last"][getQuietusPlotsDone($quietus.garden)]>>
+	<<set _plotName to ["첫 번째", "두 번째", "마지막"][getQuietusPlotsDone($quietus.garden)]>>
 	<<set _before to $quietus.garden>>
 	<<if _args[0] is "helped">>
 		<<set _gain to 2>>
@@ -664,45 +663,45 @@
 	<<run addQuietusHomeActivity()>>
 	<<set _stage to getQuietusPlotStage(_before, $quietus.garden)>>
 	<<if Weather.precipitation is "rain">>
-		<<set _opener to "You endure the rain as you">>
+		<<set _opener to "당신은 빗속에서">>
 	<<elseif Weather.isSnow>>
-		<<set _opener to "You endure the cold as you">>
+		<<set _opener to "당신은 추위를 견디며">>
 	<<else>>
-		<<set _opener to "You">>
+		<<set _opener to "당신은">>
 	<</if>>
 	<<switch _stage>>
 		<<case "clearEarly" "clearLate">>
-			_opener pull the weeds and dead growth from the _plotName plot, digging them up at the roots.
+			_opener _plotName 텃밭의 잡초와 죽은 풀을 뿌리째 파내어 뽑는다.
 			<<= either(
-				"You drag them to the pile by the fence.",
-				"Some of the roots run deep, and need to be dug out.",
-				"Brambles catch at your sleeves."
+				"뽑은 풀을 울타리 옆 더미로 끌고 간다.",
+				"뿌리가 깊게 박힌 것들은 파내야 한다.",
+				"가시덤불이 소매에 걸린다."
 			)>>
 		<<case "digEarly" "digLate" "digAlmost">>
-			_opener dig over the _plotName plot, turning the soil with a spade.
+			_opener _plotName 텃밭을 삽으로 갈아엎는다.
 			<<= either(
-				"Stones come up with the soil. You toss them onto the pile.",
-				"The soil is heavy and wet, and clings to the spade.",
-				"You break up the clods with the edge of the spade."
+				"흙에서 돌멩이가 딸려 나온다. 당신은 돌을 더미 위로 던진다.",
+				"흙이 무겁고 축축해서 삽에 달라붙는다.",
+				"삽날로 흙덩이를 부순다."
 			)>>
 		<<case "done">>
-			_opener rake the soil of the _plotName plot until it's level.
+			_opener _plotName 텃밭의 흙을 평평해질 때까지 고른다.
 	<</switch>>
 	<br><br>
 	<<if _stage is "done">>
 		<<if isQuietusGardenDone($quietus.garden)>>
-			<span class="green">All three plots are finished, and ready for planting in spring!</span>
+			<span class="green">텃밭 세 곳이 모두 끝나, 봄에 심을 준비가 되었다!</span>
 		<<else>>
-			<span class="green">The _plotName plot is finished, and ready for planting in spring!</span>
+			<span class="green">_plotName 텃밭이 끝나, 봄에 심을 준비가 되었다!</span>
 		<</if>>
 		<<stress -12>><<llstress>>
 	<<else>>
-		You make <<if _gain gte 2>>good<<else>>some<</if>> progress<<switch _stage>>
-			<<case "clearEarly">>, <span class="blue">but there's still a long way to go.</span>
-			<<case "clearLate">>. <span class="lblue">Most of the plot is clear.</span>
-			<<case "digEarly">>. <span class="lblue">The plot is clear, and you've started on the soil.</span>
-			<<case "digLate">>. <span class="lblue">Most of the soil is turned.</span>
-			<<case "digAlmost">>. <span class="teal">The plot is almost finished.</span>
+		<<if _gain gte 2>>상당히<<else>>조금<</if>> 진척이 있다<<switch _stage>>
+			<<case "clearEarly">>. <span class="blue">하지만 갈 길이 아직 멀다.</span>
+			<<case "clearLate">>. <span class="lblue">텃밭 대부분이 정리되었다.</span>
+			<<case "digEarly">>. <span class="lblue">텃밭을 다 정리하고 흙을 갈기 시작했다.</span>
+			<<case "digLate">>. <span class="lblue">흙 대부분을 갈았다.</span>
+			<<case "digAlmost">>. <span class="teal">텃밭이 거의 끝나간다.</span>
 		<</switch>>
 	<</if>>
 	<br><br>
@@ -712,24 +711,24 @@
 	<<switch getQuietusPlotsDone($quietus.garden)>>
 		<<case 0>>
 			<<if $quietus.garden is 0>>
-				Three old garden plots sit in the corner, overgrown with weeds.
+				낡은 텃밭 세 곳이 구석에 있다. 잡초가 무성하다.
 			<<else>>
-				You've started clearing the first plot.
+				당신은 첫 번째 텃밭을 정리하기 시작했다.
 			<</if>>
 		<<case 1>>
 			<<if $quietus.garden % 40 is 0>>
-				The first plot is finished. The other two are still overgrown.
+				첫 번째 텃밭은 끝났다. 나머지 둘은 여전히 잡초투성이다.
 			<<else>>
-				The first plot is finished, and you've started on the second. The last is still overgrown.
+				첫 번째 텃밭은 끝났고, 두 번째에 손을 대기 시작했다. 마지막 텃밭은 아직 잡초투성이다.
 			<</if>>
 		<<case 2>>
 			<<if $quietus.garden % 40 is 0>>
-				Two plots are finished. The last is still overgrown.
+				텃밭 두 곳이 끝났다. 마지막은 아직 잡초투성이다.
 			<<else>>
-				Two plots are finished, and you've started on the last.
+				텃밭 두 곳이 끝났고, 마지막 텃밭에 손을 대기 시작했다.
 			<</if>>
 		<<case 3>>
-			All three plots are finished, ready for planting in spring.
+			텃밭 세 곳이 모두 끝나, 봄에 심을 준비가 되었다.
 	<</switch>>
 <</widget>>
 
@@ -737,13 +736,13 @@
 	<<switch getQuietusPlotsDone($quietus.garden)>>
 		<<case 0>>
 			<<if $quietus.garden is 0>>
-				The orphanage garden is overgrown. You could make something of it.
+				고아원 정원은 잡초가 무성하다. 잘 가꾸면 쓸 만해질 것이다.
 			<<else>>
-				You've started clearing the first plot in the orphanage garden.
+				당신은 고아원 정원의 첫 번째 텃밭을 정리하기 시작했다.
 			<</if>>
-		<<case 1>>One garden plot is finished. Two to go.
-		<<case 2>>Two garden plots are finished. One to go.
-		<<case 3>>All three garden plots are finished, ready for spring.
+		<<case 1>>텃밭 한 곳이 끝났다. 두 곳이 남았다.
+		<<case 2>>텃밭 두 곳이 끝났다. 한 곳이 남았다.
+		<<case 3>>텃밭 세 곳이 모두 끝나, 봄을 기다린다.
 	<</switch>>
 <</widget>>
 
@@ -751,38 +750,38 @@
 	<<set _nextSale to getQuietusNextExpectedSaleDate(Time.date)>>
 	<<if _nextSale and !isQuietusDay("firstSale", _nextSale)>>
 		<<if _nextSale.midnight.timeStamp is Time.date.midnight.timeStamp>>
-			<li>You will be sold again <span class="red">today</span>.</li>
+			<li><span class="red">오늘</span> 다시 팔린다.</li>
 		<<elseif _nextSale.year gt Time.year>>
-			<li><<TheBoisterous>> will be back in January.</li>
+			<li><<TheBoisterous>>【은는】 1월에 다시 온다.</li>
 		<<else>>
-			<li>You will likely be sold again on <span class="red"><<= getFormattedDate(_nextSale, true)>></span>.</li>
+			<li>아마 <span class="red"><<= getFormattedDate(_nextSale, true)>></span>에 다시 팔릴 것이다.</li>
 		<</if>>
 	<</if>>
 	<<if Time.isSchoolDay(Time.date)>>
-		<<set _period to getQuietusPeriod()>>
+		<<set _period to getQuietusPeriod(), _subjectKr to ({science: "과학", maths: "수학", english: "영어", history: "역사", housekeeping: "가사"})[getQuietusPeriod().subject] || "">>
 		<<if _period.subject isnot "">>
-			<li><<if _period.started>>Your _period.subject lesson started at<<else>>Your next lesson is _period.subject, at<</if>> <<ampm _period.hour 00>>.</li>
+			<li><<ampm _period.hour 00>>에 <<if _period.started>>_subjectKr 수업이 시작되었다.<<else>>다음 수업인 _subjectKr 수업이 시작된다.<</if>></li>
 		<</if>>
 	<</if>>
 	<<if Time.date.midnight.between(getQuietusDay("shoppingAsk").midnight, getQuietusDay("shoppingDay").midnight)>>
 		<<if isQuietusDay("shoppingDay", Time.date)>>
-			<li><<TheFlinty>> is coming shopping with you <span class="gold">today</span>.</li>
+			<li><<TheFlinty>>【이가】 <span class="gold">오늘</span> 당신과 함께 쇼핑하러 간다.</li>
 		<<else>>
-			<li><<TheFlinty>> is coming shopping with you on <span class="gold"><<= getFormattedDate(getQuietusDay("shoppingDay"), true)>></span>.</li>
+			<li><<TheFlinty>>【이가】 <span class="gold"><<= getFormattedDate(getQuietusDay("shoppingDay"), true)>></span>에 당신과 함께 쇼핑하러 간다.</li>
 		<</if>>
 	<</if>>
 	<<if Time.date.midnight.between(getQuietusDay("friendsSunday").midnight, getQuietusDay("christmas").midnight)>>
 		<<if isQuietusDay("christmas", Time.date)>>
-			<li>Nobody will be sold <span class="green">today</span>.</li>
+			<li><span class="green">오늘</span>은 아무도 팔리지 않는다.</li>
 		<<else>>
-			<li>Nobody will be sold on <span class="green">Christmas Day</span>.</li>
+			<li><span class="green">크리스마스</span>에는 아무도 팔리지 않는다.</li>
 		<</if>>
 	<</if>>
 	<<if Time.date.midnight.between(getQuietusDay("festivalTalk").midnight, getQuietusDay("newYearsEve").midnight)>>
 		<<if isQuietusDay("newYearsEve", Time.date)>>
-			<li>You're going to the Starfish Street Festival with your friends <span class="gold">tonight</span>.</li>
+			<li><span class="gold">오늘 밤</span> 친구들과 스타피쉬 가 축제에 간다.</li>
 		<<else>>
-			<li>You're going to the Starfish Street Festival with your friends on <span class="gold">New Year's Eve</span>.</li>
+			<li><span class="gold">새해 전야</span>에 친구들과 스타피쉬 가 축제에 간다.</li>
 		<</if>>
 	<</if>>
 	<li><<quietusGardenJournal>></li>
@@ -790,13 +789,13 @@
 
 <<widget "quietusExitChoice">>
 	<<if canStartQuietus() and $ivoryWraith.hunt.exitTo isnot "lake_ruin">>
-		<span class="nextLink"><<link "Home.">><<run $(".quietus-exit-link a").first().click()>><</link>></span>
+		<span class="nextLink"><<link "집으로.">><<run $(".quietus-exit-link a").first().click()>><</link>></span>
 		<br>
-		<<link "Lake.">><<set $ivoryWraith.possession.pcChoseLake to true>><<run $(".quietus-exit-link a").first().click()>><</link>>
+		<<link "호수로.">><<set $ivoryWraith.possession.pcChoseLake to true>><<run $(".quietus-exit-link a").first().click()>><</link>>
 		<span class="quietus-exit-link no-numberify"><<exitWraith true>></span>
 	<<else>>
 		<span class="nextLink"><<exitWraith true>></span>
 	<</if>>
 <</widget>>
 
-<<widget "sirrisLover">>kind <<= C.npc.Sirris.pronoun is "m" ? "girl" : "boy">><</widget>>
+<<widget "sirrisLover">>다정한 <<= C.npc.Sirris.pronoun is "m" ? "소녀" : "소년">><</widget>>

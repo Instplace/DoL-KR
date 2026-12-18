@@ -1,34 +1,33 @@
-
 :: Quietus Wake
 <<set $outside to 0>><<set $location to "home">><<set _thermoDisable to true>>
 <<quietusStartDay>>
 <<effects>>
 <<if isQuietusDay("christmas", Time.date)>>
 	<<quietusOutfit "christmas">>
-	You wake before your alarm. It's still dark outside, and the whole orphanage is silent.
+	알람이 울리기 전에 눈이 떠진다. 바깥은 아직 어둡고, 고아원 전체가 고요하다.
 	<br><br>
 
-	You pull on your clothes and creep down to the kitchen, smiling to yourself.
+	당신은 옷을 걸치고 혼자 슬며시 웃으며 살금살금 주방으로 내려간다.
 	<br><br>
-	<<link [[Next|Quietus Christmas]]>><</link>>
+	<<link [[다음|Quietus Christmas]]>><</link>>
 	<br>
 <<elseif isQuietusDay("newYearsEve", Time.date)>>
 	<<include "Quietus NYE Morning">>
 <<elseif Time.date.weekDay is 7>>
 	<<if isQuietusDay("newYear", Time.date)>>
 		<<quietusFace "sad">>
-		You wake up tired, your ears still ringing from the fireworks. For a moment, you smile.
+		피곤한 채로 눈을 뜬다. 귀에는 아직 불꽃놀이 소리가 울린다. 잠깐 동안, 당신은 미소 짓는다.
 		<br><br>
 
-		Then you remember it's Saturday.
+		그러다 오늘이 토요일이라는 사실이 떠오른다.
 		<br><br>
 
-		Out in the main hall, you hear your caretaker's voice.
+		중앙 홀 쪽에서 보호자의 목소리가 들린다.
 	<<elseif isQuietusSaleExpected(Time.date)>>
 		<<quietusFace "nervous">>
-		You open your eyes. It's Saturday. You don't move.
+		눈을 뜬다. 토요일이다. 당신은 꼼짝도 하지 않는다.
 	<<else>>
-		You wake early. It's Saturday. You lie still and listen. Nobody is coming for you today.
+		일찍 눈이 떠진다. 토요일이다. 당신은 가만히 누워 귀를 기울인다. 오늘은 아무도 당신을 데리러 오지 않는다.
 	<</if>>
 	<br><br>
 	<<if isQuietusDay("secondSale", Time.date)>>
@@ -51,15 +50,15 @@
 	<<else>>
 		<<set _saturdayPassage to "Quietus Orphanage">>
 	<</if>>
-	<<link "Next" _saturdayPassage>><</link>>
+	<<link "다음" _saturdayPassage>><</link>>
 	<br>
 <<elseif isQuietusDay("consoleSunday", Time.date)>>
-	You wake up to someone knocking on your door. It's <<theStoic>>, grinning when <<nnpc_he "Eden">> sees you.
+	누군가 문을 두드리는 소리에 잠이 깬다. <<theStoic>>【이가】 당신을 보자 씩 웃는다.
 	<br><br>
 
-	"Come on," <<nnpc_he "Eden">> says. "I've set it up."
+	"어서 와." <<nnpc_he "Eden">>【이가】 말한다. "다 준비해 놨어."
 	<br><br>
-	<<link [[Next|Quietus Console Sunday]]>><</link>>
+	<<link [[다음|Quietus Console Sunday]]>><</link>>
 	<br>
 <<elseif isQuietusDay("decorating", Time.date)>>
 	<<include "Quietus Christmas Tree Wait">>
@@ -84,48 +83,48 @@
 <<elseif isQuietusDay("gardenThanks", Time.date)>>
 	<<include "Quietus Garden Thanks">>
 <<elseif isQuietusDay("christmasEve", Time.date) and !$quietus.letter>>
-	A soft rustle wakes you. Something slides under your door.
+	부스럭거리는 소리에 잠이 깬다. 문 아래로 무언가가 밀려 들어온다.
 	<br><br>
-	<<link [[Pick it up|Quietus Letter]]>><</link>>
+	<<link [[집어 든다|Quietus Letter]]>><</link>>
 	<br>
 <<elseif isQuietusDay("afterHomecoming", Time.date)>>
-	Your alarm clock rings. You let it ring.
+	알람 시계가 울린다. 당신은 울리게 내버려 둔다.
 	<br><br>
 
-	Eventually, you switch it off and get dressed for school.
+	한참 뒤에야 알람을 끄고 학교 갈 채비를 한다.
 	<br><br>
-	<<link [[Go to school|Quietus Walk to School]]>><</link>>
+	<<link [[학교로 간다|Quietus Walk to School]]>><</link>>
 	<br>
 <<elseif Time.isSchoolDay(Time.date) and getQuietusStage(Time.date) is "beforeLastSale">>
-	You wake up.
+	눈을 뜬다.
 	<br><br>
 
-	The knife <<theFlinty>> gave you sits in your desk drawer.<<control 10>><<gcontrol>>
+	<<theFlinty>>【이가】 준 칼이 책상 서랍 안에 놓여 있다.<<control 10>><<gcontrol>>
 	<br><br>
 
-	You get dressed for school.
+	당신은 학교 갈 채비를 한다.
 	<br><br>
-	<<link [[Go to school|Quietus Walk to School]]>><</link>>
+	<<link [[학교로 간다|Quietus Walk to School]]>><</link>>
 	<br>
 <<elseif Time.isSchoolDay(Time.date)>>
-	Your alarm clock rings. You switch it off and pull yourself out of bed. You get dressed for school.
+	알람 시계가 울린다. 당신은 알람을 끄고 몸을 일으켜 침대에서 빠져나온다. 학교 갈 채비를 한다.
 	<br><br>
-	<<link [[Go to school|Quietus Walk to School]]>><</link>>
+	<<link [[학교로 간다|Quietus Walk to School]]>><</link>>
 	<br>
 <<else>>
-	You wake up to the sound of orphans stirring outside.
+	바깥에서 고아들이 부스럭거리는 소리에 잠이 깬다.
 	<<if !isQuietusDay("afterFourthSale", Time.date)>>
-		You don't have school today, so you take your time getting out of bed and getting dressed for the day.
+		오늘은 학교에 가지 않으니, 당신은 느긋하게 침대에서 나와 하루를 맞을 준비를 한다.
 	<</if>>
 	<br><br>
 	<<if isQuietusDay("lastSunday", Time.date)>>
-		<<link [[Next|Quietus Last Sunday]]>><</link>>
+		<<link [[다음|Quietus Last Sunday]]>><</link>>
 	<<elseif isQuietusDay("snowballFight", Time.date)>>
-		<<link [[Next|Quietus Orphanage Garden Snowball Fight 1]]>><</link>>
+		<<link [[다음|Quietus Orphanage Garden Snowball Fight 1]]>><</link>>
 	<<elseif isQuietusDay("festivalTalk", Time.date)>>
-		<<link [[Next|Quietus Festival Talk]]>><</link>>
+		<<link [[다음|Quietus Festival Talk]]>><</link>>
 	<<else>>
-		<<link [[Next|Quietus Orphanage]]>><</link>>
+		<<link [[다음|Quietus Orphanage]]>><</link>>
 	<</if>>
 	<br>
 <</if>>
@@ -134,86 +133,86 @@
 :: Quietus Walk to School
 <<set $outside to 1>><<set $location to "town">><<set _thermoDisable to true>><<effects>><<quietusFace>>
 <<if isQuietusDay("start", Time.date)>>
-	The three of you head to school together. You're still scared of tomorrow, but being with your friends makes you feel braver.
+	셋이 함께 학교로 향한다. 내일이 여전히 무섭지만, 친구들과 함께라서 조금은 용기가 난다.
 <<elseif $quietus.company.bailey and $quietus.company.eden>>
-	You leave your room, ready for school.
+	당신은 방을 나선다. 학교 갈 준비는 끝났다.
 	<br><br>
-	<<TheFlinty>> and <<theStoic>> are waiting for you in the main hallway.
+	<<TheFlinty>>【와과】 <<theStoic>>【이가】 중앙 복도에서 당신을 기다리고 있다.
 	<<if $quietus.edenDissociating>>
 		<<= either(
-			"<<TheStoic>> has rings under <<nnpc_his 'Eden'>> eyes. <<TheFlinty>> gives <<nnpc_him 'Eden'>> a look, then heads towards the front door.",
-			"<<TheFlinty>> starts to head to the front door. <<TheStoic>> doesn't move until <<theFlinty>> barks for <<nnpc_him 'Eden'>> to follow.",
-			"<<TheFlinty>> holds the door open for you. <<TheStoic>> seems far away."
+			"<<TheStoic>>【은는】 눈 밑에 짙은 그늘이 져 있다. <<TheFlinty>>【은는】 <<nnpc_him 'Eden'>>【을를】 흘끗 쳐다보고는 현관으로 향한다.",
+			"<<TheFlinty>>【이가】 현관으로 걸음을 옮긴다. <<TheStoic>>【은는】 <<theFlinty>>【이가】 따라오라고 소리칠 때까지 꼼짝도 하지 않는다.",
+			"<<TheFlinty>>【이가】 당신을 위해 문을 잡아 준다. <<TheStoic>>【은는】 정신이 딴 데 가 있는 듯하다."
 		)>>
 	<<else>>
 		<<= either(
-			"They are chattering on about a game you don't know of. <<TheStoic>> seems really into it.",
-			"<<TheFlinty>> looks annoyed about something. <<TheStoic>> seems oblivious.",
-			"They look up at you as you approach. <<TheStoic>> holds the door open for you."
+			"둘은 당신이 모르는 게임 얘기로 수다를 떨고 있다. <<TheStoic>>【은는】 한창 빠져 있는 듯하다.",
+			"<<TheFlinty>>【은는】 뭔가 짜증이 난 얼굴이다. <<TheStoic>>【은는】 전혀 눈치채지 못한 듯하다.",
+			"당신이 다가가자 둘이 고개를 든다. <<TheStoic>>【이가】 당신을 위해 문을 잡아 준다."
 		)>>
 	<</if>>
 	<br><br>
-	The three of you head out together.
+	셋은 함께 집을 나선다.
 <<elseif $quietus.company.eden>>
-	You leave your room, ready for school.
+	당신은 방을 나선다. 학교 갈 준비는 끝났다.
 	<br><br>
 	<<if !$quietus.walkedWithEdenOnly>>
 		<<set $quietus.walkedWithEdenOnly to true>>
-		<<TheStoic>> waits for you in the main hall. <<nnpc_He "Eden">> has a stiff expression. "It's just us today."
+		<<TheStoic>>【이가】 중앙 홀에서 당신을 기다리고 있다. <<nnpc_His "Eden">> 표정이 굳어 있다. "오늘은 우리 둘뿐이야."
 		<br><br>
 
-		You ask <<nnpc_him "Eden">> where <<theFlinty>> is.
+		당신은 <<theFlinty>>【이가】 어디 있는지 <<nnpc_him "Eden">>에게 묻는다.
 		<br><br>
 
-		"Busy."
+		"바빠."
 	<<else>>
 		<<= either(
-			"<<TheStoic>> is standing in the main hall. It takes you touching <<nnpc_his 'Eden'>> shoulder for <<nnpc_him 'Eden'>> to see you.",
-			"<<TheStoic>> stands outside the orphanage, staring up at the sky. <<nnpc_He 'Eden'>> turns to you when you call <<nnpc_his 'Eden'>> name.",
-			"You knock on <<theStoic>>'s door. It takes <<nnpc_him 'Eden'>> a moment to get out. <<nnpc_His 'Eden'>> hair is all ruffled as <<nnpc_he 'Eden'>> walks towards the front door."
+			"<<TheStoic>>【이가】 중앙 홀에 서 있다. <<nnpc_his 'Eden'>> 어깨를 건드리고 나서야 <<nnpc_he 'Eden'>>【이가】 당신을 알아본다.",
+			"<<TheStoic>>【이가】 고아원 밖에 서서 하늘을 올려다보고 있다. 당신이 이름을 부르자 <<nnpc_he 'Eden'>>【이가】 당신 쪽으로 돌아선다.",
+			"당신이 <<theStoic>>의 방문을 두드린다. <<nnpc_he 'Eden'>>【이가】 나오기까지 한참이 걸린다. <<nnpc_his 'Eden'>> 머리는 잔뜩 헝클어져 있고, 그대로 현관 쪽으로 걸어간다."
 		)>>
 	<</if>>
 	<br><br>
 
-	The two of you head out together.
+	둘은 함께 집을 나선다.
 <<else>>
-	You leave your room, ready for school.
+	당신은 방을 나선다. 학교 갈 준비는 끝났다.
 	<br><br>
 	<<if isQuietusFriendsAway(Time.date)>>
-		You walk down the main hall. Both <<theStoic>>'s and <<theFlinty>>'s rooms are empty. Nobody is waiting for you by the front door.
+		당신은 중앙 복도를 걷는다. <<theStoic>>【와과】 <<theFlinty>>의 방은 둘 다 비어 있다. 현관 앞에서 기다리는 사람은 아무도 없다.
 		<br><br>
 
-		You look down the hallway at the metal door. Then you head out alone.<<stress 6>><<gstress>>
+		당신은 복도 끝의 철문을 바라본다. 그러고는 혼자 집을 나선다.<<stress 6>><<gstress>>
 	<<elseif !$quietus.edenRefusedSchool>>
 		<<set $quietus.edenRefusedSchool to true>>
-		You knock on <<theStoic>>'s door. There is sound on the other side, but no response.
+		당신이 <<theStoic>>의 방문을 두드린다. 문 너머에서 인기척은 나지만 대답이 없다.
 		<br><br>
 
-		"Hey, it's time for school," you say. "Are... are you alright?"
+		"저기, 학교 갈 시간이야." 당신이 말한다. "괘, 괜찮은 거지?"
 		<br><br>
 
-		"I'm not coming," <<nnpc_he "Eden">> replies from the other side.
+		"안 가." <<nnpc_he "Eden">>【이가】 문 너머에서 대답한다.
 		<br><br>
 
-		"B-but—"
+		"그, 그래도—"
 		<br><br>
 
-		"<<print either("Go without me.", "I might come later.")>>"
+		"<<print either("나 빼고 가.", "나중에 갈지도 몰라.")>>"
 		<br><br>
 
-		You hesitate for a moment, then head out on your own.
+		당신은 잠시 망설이다가 혼자 집을 나선다.
 	<<else>>
-		You walk down the main hall. Nobody is waiting by the front door.
+		당신은 중앙 복도를 걷는다. 현관 앞에서 기다리는 사람은 아무도 없다.
 		<br><br>
 
-		You knock on <<theStoic>>'s door. There's no answer.
+		당신이 <<theStoic>>의 방문을 두드린다. 대답이 없다.
 		<br><br>
 
-		You head out alone.<<stress 6>><<gstress>>
+		당신은 혼자 집을 나선다.<<stress 6>><<gstress>>
 	<</if>>
 <</if>>
 <br><br>
-<<link [[Next|Quietus School Gates]]>><</link>>
+<<link [[다음|Quietus School Gates]]>><</link>>
 <br>
 
 
@@ -221,74 +220,74 @@
 <<set $outside to 1>><<set $location to "town">><<set _thermoDisable to true>><<effects>>
 <<set $quietus.skipNextEvent to false>>
 <<if $quietus.canGoOut and ($quietus.slotsLeft lt 1 or Time.hour gte 18)>>
-	It's getting late. You head back to the orphanage.
+	날이 저물어 간다. 당신은 고아원으로 돌아간다.
 	<br><br>
-	<<main_hall_icon>><<link [[Next|Quietus Orphanage]]>><</link>>
+	<<main_hall_icon>><<link [[다음|Quietus Orphanage]]>><</link>>
 	<br>
 <<else>>
 	<<if $quietus.daily.baileyLeavingForDocks>>
-		"<<print either("I'm needed at the docks today,", "I've got work,")>>" <<theFlinty>> says, already turning away. "<<print either("I'll see you tomorrow.", "Don't wait up.")>>"
+		"<<print either("오늘은 부두에 일손이 필요해.", "일이 있어.")>>" <<theFlinty>>【이가】 벌써 몸을 돌리며 말한다. "<<print either("내일 보자.", "기다리지 마.")>>"
 		<br><br>
 
 		<<if $quietus.edenDissociating>>
-			<<TheStoic>> doesn't seem to notice <<nnpc_him "Bailey">> go.
+			<<TheStoic>>【은는】 <<nnpc_him "Bailey">>【이가】 떠나는 것도 눈치채지 못한 듯하다.
 		<<else>>
-			<<TheStoic>> watches <<nnpc_him "Bailey">> leave with you.
+			<<TheStoic>>【은는】 <<nnpc_him "Bailey">>【이가】 당신과 헤어져 떠나는 모습을 지켜본다.
 		<</if>>
 		<<set $quietus.company.bailey to false>><<set $quietus.daily.baileyLeavingForDocks to false>>
 	<<elseif $quietus.company.bailey and $quietus.company.eden>>
 		<<if $quietus.edenDissociating>>
 			<<= either(
-				"<<TheStoic>> is wandering off. <<TheFlinty>> pulls <<nnpc_him 'Eden'>> back, muttering.",
-				"<<TheStoic>> is barely keeping up. <<TheFlinty>> nudges <<nnpc_him 'Eden'>> along without a word.",
-				"<<TheFlinty>> asks <<theStoic>> where <<nnpc_he 'Eden'>> wants to go. <<TheStoic>> says nothing."
+				"<<TheStoic>>【이가】 어디론가 멍하니 걸어간다. <<TheFlinty>>【은는】 투덜거리며 <<nnpc_him 'Eden'>>【을를】 끌어당긴다.",
+				"<<TheStoic>>【은는】 겨우 따라오고 있다. <<TheFlinty>>【은는】 아무 말 없이 <<nnpc_him 'Eden'>>【을를】 떠밀며 걷는다.",
+				"<<TheFlinty>>【이가】 <<theStoic>>에게 어디 가고 싶은지 묻는다. <<TheStoic>>【은는】 아무 말도 하지 않는다."
 			)>>
 		<<else>>
 			<<= either(
-				"<<TheFlinty>> and <<theStoic>> are arguing about where to go.",
-				"<<TheStoic>> snickers at a story <<theFlinty>> is telling <<nnpc_him 'Eden'>>.",
-				"<<TheFlinty>> is scanning the streets for something. <<TheStoic>> turns to you. \"Where to?\""
+				"<<TheFlinty>>【와과】 <<theStoic>>【이가】 어디로 갈지 두고 말다툼을 하고 있다.",
+				"<<TheStoic>>【은는】 <<theFlinty>>【이가】 <<nnpc_him 'Eden'>>에게 들려주는 이야기에 킥킥거린다.",
+				"<<TheFlinty>>【은는】 뭔가를 찾는 듯 거리를 두리번거린다. <<TheStoic>>【이가】 당신을 돌아본다. \"어디로 갈래?\""
 			)>>
 		<</if>>
 	<<elseif $quietus.company.eden>>
-		<<TheStoic>> walks beside you.
+		<<TheStoic>>【이가】 당신 곁에서 걷는다.
 	<<else>>
-		You're all alone today.
+		오늘은 당신 혼자다.
 	<</if>>
 	<br><br>
 	<<if $quietus.canGoOut and $quietus.slotsLeft gte 1 and $quietus.company.bailey and $quietus.company.eden>>
-		<<lakeicon>><<quietusOuting "Lake" "Quietus Lake">>
-		<<parkicon>><<quietusOuting "Park" "Quietus Park">>
-		<<arcadeicon>><<quietusOuting "Arcade" "Quietus Arcade">>
-		<<mericon>><<quietusOuting "Mer Street" "Quietus Mer Street">>
+		<<lakeicon>><<quietusOuting "호수" "Quietus Lake">>
+		<<parkicon>><<quietusOuting "공원" "Quietus Park">>
+		<<arcadeicon>><<quietusOuting "오락실" "Quietus Arcade">>
+		<<mericon>><<quietusOuting "메르 가" "Quietus Mer Street">>
 		<br>
 		<<if Time.isSchoolDay(Time.date)>>
-			You don't want to head back to the orphanage quite yet.
+			아직은 고아원으로 돌아가고 싶지 않다.
 		<<else>>
-			<<main_hall_icon>><<link [[Go home|Quietus Orphanage]]>><</link>>
+			<<main_hall_icon>><<link [[집으로 돌아간다|Quietus Orphanage]]>><</link>>
 		<</if>>
 		<br>
 	<<elseif $quietus.canGoOut and $quietus.slotsLeft gte 1 and $quietus.company.eden>>
 		<<if !$quietus.seen.includes("Quietus Docks")>>
-			<<mericon>><<quietusOuting "Mer Street" "Quietus Docks">>
+			<<mericon>><<quietusOuting "메르 가" "Quietus Docks">>
 		<<elseif !$quietus.seen.includes("Quietus Evening Refusal")>>
-			<<exiticon>><<link [[Go into town|Quietus Evening Refusal]]>><</link>>
+			<<exiticon>><<link [[마을로 나간다|Quietus Evening Refusal]]>><</link>>
 			<br>
 		<<else>>
-			<<exiticon>><span class="black quietus-crossed">Go into town</span>
+			<<exiticon>><span class="black quietus-crossed">마을로 나간다</span>
 			<br>
-			<<TheStoic>> doesn't want to go into town without <<theFlinty>>.
+			<<TheStoic>>【은는】 <<theFlinty>> 없이는 마을에 가고 싶어 하지 않는다.
 			<br>
 		<</if>>
 		<br>
-		<<main_hall_icon>><<link [[Go home|Quietus Orphanage]]>><</link>>
+		<<main_hall_icon>><<link [[집으로 돌아간다|Quietus Orphanage]]>><</link>>
 		<br>
 	<<else>>
 		<<if !$quietus.canGoOut>>
-			You're too scared to venture out without your friends.
+			친구들 없이는 겁이 나서 밖으로 나설 수가 없다.
 			<br><br>
 		<</if>>
-		<<main_hall_icon>><<link [[Go home|Quietus Orphanage]]>><</link>>
+		<<main_hall_icon>><<link [[집으로 돌아간다|Quietus Orphanage]]>><</link>>
 		<br>
 	<</if>>
 <</if>>
@@ -297,28 +296,28 @@
 :: Quietus Evening Refusal
 <<set $outside to 1>><<set $location to "town">><<set _thermoDisable to true>><<effects>>
 <<run recordQuietusEventSeen("Quietus Evening Refusal")>>
-<<TheStoic>> looks down the road, towards town. "I don't want to go anywhere in town. Not without <<nnpc_him "Bailey">>," <<nnpc_he "Eden">> says. "Let's go back to the orphanage."
+<<TheStoic>>【은는】 마을 쪽으로 난 길을 내려다본다. "난 마을엔 어디도 가고 싶지 않아. <<nnpc_him "Bailey">> 없이는." <<nnpc_he "Eden">>【이가】 말한다. "고아원으로 돌아가자."
 <br><br>
 
-<<main_hall_icon>><<link [[Go home|Quietus Orphanage]]>><</link>>
+<<main_hall_icon>><<link [[집으로 돌아간다|Quietus Orphanage]]>><</link>>
 <br>
 
 
 :: Quietus Lake
 <<set $outside to 1>><<set $location to "lake">><<set _thermoDisable to true>><<effects>>
 <<quietusPlace "lake" 100>>
-	You are at the shore of the lake.
+	당신은 호숫가에 있다.
 	<<if Weather.precipitation is "rain">>
-		The <<= Weather.isFrozen("lake") ? "ice" : "water">> is alive with motion as rain <<= Weather.isFrozen("lake") ? "bounces off" : "breaks">> its surface.
+		빗방울이 <<= Weather.isFrozen("lake") ? "얼음 위에서 튀어 오르며" : "수면을 깨뜨리며">> <<= Weather.isFrozen("lake") ? "얼음" : "물">> 위가 온통 살아 움직인다.
 	<<elseif Weather.precipitation is "snow">>
-		Snow <<= Weather.isFrozen("lake") ? "settles on the ice" : "drifts into the frigid water">>.
+		눈이 <<= Weather.isFrozen("lake") ? "얼음 위에 내려앉는다" : "차가운 물 위로 흩날린다">>.
 	<<elseif Weather.isFrozen("lake")>>
-		The ice is serene.
+		얼음 위는 고요하다.
 	<<else>>
-		The water is calm.
+		물은 잔잔하다.
 	<</if>>
 	<br><br>
-	<<link [[Head back|Quietus Evening]]>><</link>>
+	<<link [[돌아간다|Quietus Evening]]>><</link>>
 	<br>
 <</quietusPlace>>
 
@@ -327,17 +326,17 @@
 <<set $outside to 1>><<set $location to "park">><<set _thermoDisable to true>><<effects>>
 <<set _afterEvent to $quietus.skipNextEvent>>
 <<quietusPlace "park" 100>>
-	You are in the park. There are many people around.
+	당신은 공원에 있다. 주변에 사람이 많다.
 	<br><br>
 	<<if _afterEvent>>
 		<<if $quietus.slotsLeft lt 1>>
-			The three of you wander the park until the light starts to go.
+			셋은 해가 기울 때까지 공원을 거닌다.
 		<<else>>
-			The three of you wander the park a while longer.
+			셋은 공원을 조금 더 거닌다.
 		<</if>>
 		<br><br>
 	<</if>>
-	<<link [[Head back|Quietus Evening]]>><</link>>
+	<<link [[돌아간다|Quietus Evening]]>><</link>>
 	<br>
 <</quietusPlace>>
 
@@ -345,9 +344,9 @@
 :: Quietus Arcade
 <<set $outside to 0>><<set $location to "arcade">><<set _thermoDisable to true>><<effects>>
 <<quietusPlace "arcade" 100>>
-	You are in the amusement arcade on Starfish Street. The games and gambling machines beep and whirr.
+	당신은 스타피쉬 가의 오락실에 있다. 게임기와 도박 기계가 삑삑거리고 윙윙 돈다.
 	<br><br>
-	<<link [[Head back|Quietus Evening]]>><<endevent>><</link>>
+	<<link [[돌아간다|Quietus Evening]]>><<endevent>><</link>>
 	<br>
 <</quietusPlace>>
 
@@ -356,48 +355,48 @@
 <<set $outside to 1>><<set $location to "town">><<set _thermoDisable to true>><<effects>>
 <<set _afterEvent to $quietus.skipNextEvent>>
 <<quietusPlace "mer" 100>>
-	You are on Mer Street. The street is dominated by the docks and shipping industry.
+	당신은 메르 가에 있다. 이 거리는 부두와 해운업이 지배하고 있다.
 	<<if Time.dayState is "day">>
 		<<if Weather.precipitation is "rain">>
-			Part of the road is covered in wet sand.
+			길 일부가 젖은 모래로 덮여 있다.
 		<<elseif Weather.precipitation is "snow">>
-			There's too much salt for snow to collect here.
+			이곳은 소금기가 너무 많아 눈이 쌓이지 않는다.
 		<<else>>
-			There's a lot of noise coming from the dock.
+			부두 쪽에서 시끄러운 소리가 들려온다.
 		<</if>>
 	<<elseif Time.dayState is "dawn">>
 		<<if Weather.precipitation is "rain">>
-			Mist from the sea occasionally sprays over the road.
+			바다에서 밀려온 물안개가 이따금 길 위로 흩뿌려진다.
 		<<elseif Weather.isFreezing>>
-			You see movement on the dock, workers braving the morning chill.
+			부두에서 움직임이 보인다. 일꾼들이 아침의 한기를 무릅쓰고 있다.
 		<<else>>
-			You can already hear activity from the dock.
+			벌써 부두 쪽에서 일하는 소리가 들려온다.
 		<</if>>
 	<<elseif Time.dayState is "dusk">>
 		<<if Weather.precipitation is "rain">>
-			You can hear noise from the dock over the beating rain.
+			퍼붓는 빗소리 너머로 부두의 소음이 들려온다.
 		<<elseif Weather.precipitation is "snow">>
-			Slurry forms in the gutters.
+			배수로에 진창이 고인다.
 		<<else>>
-			The dock remains noisy, even at this hour.
+			이 시간에도 부두는 여전히 시끄럽다.
 		<</if>>
 	<<elseif Weather.precipitation is "rain">>
-		Mist stings your face.
+		물안개가 얼굴을 따갑게 때린다.
 	<<elseif Weather.precipitation is "snow">>
-		Slurry fills the gutters.
+		배수로가 진창으로 가득 차 있다.
 	<<else>>
-		You hear nothing but the sea.
+		바다 소리 말고는 아무것도 들리지 않는다.
 	<</if>>
 	<br><br>
 	<<if _afterEvent>>
 		<<if $quietus.slotsLeft lt 1>>
-			The three of you walk up and down Mer Street until the cold gets to you.
+			셋은 추위가 뼛속까지 스밀 때까지 메르 가를 이리저리 오간다.
 		<<else>>
-			The three of you walk up and down Mer Street a while longer.
+			셋은 메르 가를 조금 더 이리저리 오간다.
 		<</if>>
 		<br><br>
 	<</if>>
-	<<link [[Head back|Quietus Evening]]>><</link>>
+	<<link [[돌아간다|Quietus Evening]]>><</link>>
 	<br>
 <</quietusPlace>>
 
@@ -409,7 +408,7 @@
 	<<if ["afterFourthSale", "afterFifthSale"].includes(getQuietusStage(Time.date))>>
 		<<rng>>
 		<<if $rng lte (Time.dayState is "night" ? 4 : 2)>>
-			<span class="fading">Wet footprints lead down the hall.</span>
+			<span class="fading">젖은 발자국이 복도를 따라 이어져 있다.</span>
 			<br><br>
 		<</if>>
 	<</if>>
@@ -417,106 +416,106 @@
 		<<set $quietus.daily.trayChecked to true>>
 		<<rng>>
 		<<if $rng lte 50>>
-			The tray of food you left outside <<theStoic>>'s door is gone.
+			<<theStoic>>의 방문 앞에 두고 온 음식 쟁반이 사라졌다.
 		<<else>>
-			The tray of food is still outside <<theStoic>>'s door.
+			음식 쟁반이 아직 <<theStoic>>의 방문 앞에 그대로 놓여 있다.
 		<</if>>
 		<br><br>
 	<</if>>
 	<<if isQuietusBedtime(Time.date)>>
-		It's late. The hallway lights are off, and the other orphans have gone to their rooms.
+		늦은 시간이다. 복도의 불은 꺼져 있고, 다른 고아들은 각자의 방으로 들어갔다.
 		<br><br>
-		<<bedicon>><<link [[Bedroom (0:01)|Quietus Bedroom]]>><<pass 1>><</link>>
+		<<bedicon>><<link [[침실 (0:01)|Quietus Bedroom]]>><<pass 1>><</link>>
 		<br>
 	<<elseif !hasQuietusHomeActivityLeft()>>
-		You're ready to go to bed.
+		이제 잘 준비가 됐다.
 		<br><br>
 		<<set _untilBed to (21 - Time.hour) * 60 - Time.minute>>
-		<<bedicon>><<link `"Bedroom (" + getTimeString(_untilBed) + ")"` "Quietus Bedroom">><<pass _untilBed>><</link>>
+		<<bedicon>><<link `"침실 (" + getTimeString(_untilBed) + ")"` "Quietus Bedroom">><<pass _untilBed>><</link>>
 		<br>
 	<<else>>
 
 		<<switch getQuietusCompanyState()>>
 			<<case "both">>
 				<<= either(
-					"<<TheFlinty>> and <<theStoic>> are waiting for you by the stairs.",
-					"<<TheFlinty>> and <<theStoic>> talk in low voices while they wait for you.",
-					"<<TheFlinty>> watches your caretaker's office door. <<TheStoic>> stands close to you."
+					"<<TheFlinty>>【와과】 <<theStoic>>【이가】 계단 옆에서 당신을 기다리고 있다.",
+					"<<TheFlinty>>【와과】 <<theStoic>>【이가】 당신을 기다리며 낮은 목소리로 이야기를 나눈다.",
+					"<<TheFlinty>>【은는】 보호자의 사무실 문을 지켜보고 있다. <<TheStoic>>【은는】 당신 가까이에 서 있다."
 				)>>
 				<br><br>
 			<<case "bothEdenDissociating">>
 				<<= either(
-					"<<TheFlinty>> waits for you by the stairs. <<TheStoic>> stands behind <<nnpc_him 'Bailey'>>.",
-					"<<TheStoic>> hovers near the stairs. <<TheFlinty>> stays close to <<nnpc_him 'Eden'>>."
+					"<<TheFlinty>>【이가】 계단 옆에서 당신을 기다리고 있다. <<TheStoic>>【은는】 <<nnpc_him 'Bailey'>> 뒤에 서 있다.",
+					"<<TheStoic>>【이가】 계단 근처를 맴돈다. <<TheFlinty>>【은는】 <<nnpc_him 'Eden'>>의 곁을 떠나지 않는다."
 				)>>
 				<br><br>
 			<<case "eden" "edenDissociating">>
 				<<= either(
-					"<<TheStoic>> is waiting for you by the stairs.",
-					"<<TheStoic>> watches the caretaker's office door warily."
+					"<<TheStoic>>【이가】 계단 옆에서 당신을 기다리고 있다.",
+					"<<TheStoic>>【은는】 경계하는 눈으로 보호자의 사무실 문을 살핀다."
 				)>>
 				<br><br>
 		<</switch>>
 		<<if !isQuietusGardenDone($quietus.garden)>>
 			<<if Time.hour gte 18>>
-				<<gardenicon "till">><span class="black quietus-crossed">Work on the garden</span>
+				<<gardenicon "till">><span class="black quietus-crossed">정원을 가꾼다</span>
 				<br>
-				It's too dark to work on the garden.
+				정원 일을 하기에는 너무 어둡다.
 			<<else>>
-				<<gardenicon "till">><<link [[Work on the garden (3:00)|Quietus Garden Tend]]>><<pass 180>><<tiredness 18>><</link>><<gggtiredness>>
+				<<gardenicon "till">><<link [[정원을 가꾼다 (3:00)|Quietus Garden Tend]]>><<pass 180>><<tiredness 18>><</link>><<gggtiredness>>
 			<</if>>
 			<br>
 		<</if>>
 		<<if Time.date.midnight.between(getQuietusDay("decoratingStart").midnight, getQuietusDay("christmasEve").midnight)>>
 			<<cleareventpool>><<quietusEventList "christmasPrep">>
 			<<if _eventpool.length is 0>>
-				<<icon "main-hall-christmas.png">><span class="black quietus-crossed">Prepare for Christmas</span>
+				<<icon "main-hall-christmas.png">><span class="black quietus-crossed">크리스마스를 준비한다</span>
 				<br>
-				<span class="green">Everything is in great shape for Christmas.</span>
+				<span class="green">크리스마스 준비가 더할 나위 없이 끝났다.</span>
 			<<elseif $quietus.daily.christmasPrepped or Time.hour gte 19>>
-				<<icon "main-hall-christmas.png">><span class="black quietus-crossed">Prepare for Christmas</span>
+				<<icon "main-hall-christmas.png">><span class="black quietus-crossed">크리스마스를 준비한다</span>
 				<<if !$quietus.daily.christmasPrepped>>
 					<br>
-					The other orphans are getting ready for bed.
+					다른 고아들이 잘 준비를 하고 있다.
 				<</if>>
 			<<else>>
 				<<set _prepOpen to true>>
-				<<icon "main-hall-christmas.png">><<link [[Prepare for Christmas (3:00)|Quietus Christmas Prep]]>><<pass 180>><<tiredness 18>><<stress -6>><</link>><<gggtiredness>><<lstress>>
+				<<icon "main-hall-christmas.png">><<link [[크리스마스를 준비한다 (3:00)|Quietus Christmas Prep]]>><<pass 180>><<tiredness 18>><<stress -6>><</link>><<gggtiredness>><<lstress>>
 			<</if>>
 			<br>
 		<</if>>
 		<<if !$quietus.company.bailey and !$quietus.company.eden>>
 			<<if isQuietusEdenLockedIn(Time.date)>>
-				<<TheFlinty>> is at the docks. <<TheStoic>> has locked <<nnpc_himself "Eden">> in <<nnpc_his "Eden">> room.
+				<<TheFlinty>>【은는】 부두에 가 있다. <<TheStoic>>【은는】 <<nnpc_his "Eden">> 방에 <<nnpc_himself "Eden">>【을를】 가둬 놓았다.
 			<<else>>
-				<<TheStoic>> and <<theFlinty>> aren't here.
+				<<TheStoic>>【와과】 <<theFlinty>>【은는】 여기 없다.
 			<</if>>
 			<<if !((!isQuietusGardenDone($quietus.garden) and Time.hour lt 18) or _prepOpen)>>
 				<br>
-				<<bedicon>><<link [[Pass the rest of the day|Quietus Alone Day]]>><<passTimeUntil 21>><</link>>
+				<<bedicon>><<link [[남은 하루를 보낸다|Quietus Alone Day]]>><<passTimeUntil 21>><</link>>
 			<</if>>
 		<<elseif $quietus.company.bailey and $quietus.company.eden>>
-			<<socialiseicon>><<link [[Spend time with your friends|Quietus Friends]]>><</link>>
+			<<socialiseicon>><<link [[친구들과 시간을 보낸다|Quietus Friends]]>><</link>>
 		<<elseif $quietus.company.eden>>
-			<<socialiseicon>><<link [[Spend time with <<theStoic>>|Quietus Friends]]>><</link>>
+			<<socialiseicon>><<link [[<<theStoic>>【와과】 시간을 보낸다|Quietus Friends]]>><</link>>
 		<<else>> /* inaccessible */
-			<<socialiseicon>><<link [[Spend time with <<theFlinty>>|Quietus Friends]]>><</link>>
+			<<socialiseicon>><<link [[<<theFlinty>>【와과】 시간을 보낸다|Quietus Friends]]>><</link>>
 		<</if>>
 		<br>
 		<br>
-		<<officeicon>><span class="black quietus-crossed">Caretaker's office</span>
+		<<officeicon>><span class="black quietus-crossed">보호자의 사무실</span>
 		<br>
-		You don't want to go in there.
+		그곳에는 들어가고 싶지 않다.
 		<br>
-		<<bedicon>><<link [[Bedroom (0:01)|Quietus Bedroom]]>><<pass 1>><</link>>
+		<<bedicon>><<link [[침실 (0:01)|Quietus Bedroom]]>><<pass 1>><</link>>
 		<br>
-		<<bathroomicon>><<link [[Bathroom (0:01)|Quietus Bathroom]]>><<pass 1>><</link>>
+		<<bathroomicon>><<link [[화장실 (0:01)|Quietus Bathroom]]>><<pass 1>><</link>>
 		<br>
-		<<gardenicon>><<link [[Garden (0:01)|Quietus Garden]]>><<pass 1>><</link>>
+		<<gardenicon>><<link [[정원 (0:01)|Quietus Garden]]>><<pass 1>><</link>>
 		<br>
-		<<kitchenicon "stove">><<link [[Kitchen (0:01)|Quietus Kitchen]]>><<pass 1>><</link>>
+		<<kitchenicon "stove">><<link [[주방 (0:01)|Quietus Kitchen]]>><<pass 1>><</link>>
 		<br>
-		<<lofticon>><<link [[Loft (0:01)|Quietus Loft]]>><<pass 1>><</link>>
+		<<lofticon>><<link [[다락방 (0:01)|Quietus Loft]]>><<pass 1>><</link>>
 		<br>
 	<</if>>
 <</quietusPlace>>
@@ -525,36 +524,36 @@
 :: Quietus Garden
 <<set $outside to 1>><<set $location to "home">><<set _thermoDisable to true>><<effects>>
 <<quietusPlace "garden" `$quietus.daily.roomEvents.includes("garden") ? 0 : 50`>>
-	You are in the garden behind the orphanage. <<quietusGardenText>>
+	당신은 고아원 뒤편의 정원에 있다. <<quietusGardenText>>
 	<<if ["afterFourthSale", "afterFifthSale"].includes(getQuietusStage(Time.date))>>
 		<<rng>>
 		<<if $rng lte (Time.dayState is "night" ? 4 : 2)>>
-			<span class="fading">Something white moves by the fence.</span>
+			<span class="fading">울타리 옆에서 하얀 무언가가 움직인다.</span>
 		<</if>>
 	<</if>>
 	<br><br>
 	<<switch getQuietusCompanyState()>>
 		<<case "both">>
 			<<= either(
-				"<<TheFlinty>> and <<theStoic>> stand with you at the edge of the plots.",
-				"<<TheFlinty>> kicks at the soil. <<TheStoic>> crouches to look at something.",
-				"<<TheFlinty>> watches the back door while <<theStoic>> looks over the fence."
+				"<<TheFlinty>>【와과】 <<theStoic>>【이가】 당신과 함께 밭 가장자리에 서 있다.",
+				"<<TheFlinty>>【은는】 흙을 걷어찬다. <<TheStoic>>【은는】 쭈그려 앉아 뭔가를 들여다본다.",
+				"<<TheFlinty>>【은는】 뒷문을 지켜보고, <<theStoic>>【은는】 울타리 너머를 살핀다."
 			)>>
 			<br><br>
 		<<case "bothEdenDissociating">>
 			<<= either(
-				"<<TheStoic>> stands by the fence with <<theFlinty>>.",
-				"<<TheFlinty>> walks along the plots. <<TheStoic>> follows a few steps behind."
+				"<<TheStoic>>【이가】 <<theFlinty>>【와과】 함께 울타리 옆에 서 있다.",
+				"<<TheFlinty>>【이가】 밭을 따라 걷는다. <<TheStoic>>【은는】 몇 걸음 뒤에서 따라간다."
 			)>>
 			<br><br>
 		<<case "eden" "edenDissociating">>
 			<<= either(
-				"<<TheStoic>> stands with you by the plots.",
-				"<<TheStoic>> is by the fence, looking at the trees."
+				"<<TheStoic>>【이가】 당신과 함께 밭 옆에 서 있다.",
+				"<<TheStoic>>【은는】 울타리 옆에서 나무들을 바라보고 있다."
 			)>>
 			<br><br>
 	<</switch>>
-	<<main_hall_icon>><<link [[Go inside (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
+	<<main_hall_icon>><<link [[안으로 들어간다 (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
 	<br>
 <</quietusPlace>>
 
@@ -564,40 +563,40 @@
 <<switch getQuietusCompanyState()>>
 	<<case "both">>
 		<<= either(
-			`"What are we doing?" <<theFlinty>> asks you and <<theStoic>>.`,
-			`"You pick," <<theFlinty>> says to you. <<TheStoic>> waits for you to decide.`,
-			`"Are we staying in or going out?" <<theStoic>> asks you. <<TheFlinty>> waits for you to decide.`
+			`"우리 뭐 해?" <<theFlinty>>【이가】 당신과 <<theStoic>>에게 묻는다.`,
+			`"네가 골라." <<theFlinty>>【이가】 당신에게 말한다. <<TheStoic>>【은는】 당신이 정하기를 기다린다.`,
+			`"안에 있을래, 나갈래?" <<theStoic>>【이가】 당신에게 묻는다. <<TheFlinty>>【은는】 당신이 정하기를 기다린다.`
 		)>>
 	<<case "bothEdenDissociating">>
 		<<= either(
-			`"What do you want to do?" <<theFlinty>> asks. <<TheStoic>> stands beside <<nnpc_him "Bailey">>.`,
-			`"You pick," <<theFlinty>> says. <<TheStoic>> waits with <<nnpc_him "Bailey">>.`
+			`"뭐 하고 싶어?" <<theFlinty>>【이가】 묻는다. <<TheStoic>>【은는】 <<nnpc_him "Bailey">> 옆에 서 있다.`,
+			`"네가 골라." <<theFlinty>>【이가】 말한다. <<TheStoic>>【은는】 <<nnpc_him "Bailey">>【와과】 함께 기다린다.`
 		)>>
 	<<case "eden" "edenDissociating">>
 		<<= either(
-			`"What do you want to do?" <<theStoic>> asks.`,
-			`<<TheStoic>> waits for you to decide.`
+			`"뭐 하고 싶어?" <<theStoic>>【이가】 묻는다.`,
+			`<<TheStoic>>【은는】 당신이 정하기를 기다린다.`
 		)>>
 <</switch>>
 <br><br>
 <<if hasQuietusHomeActivityLeft()>>
-	<<socialiseicon>><<link [[Hang out at the orphanage (3:00)|Quietus Friends Stay In]]>><<pass 180>><<stress -12>><<trauma -6>><</link>><<llstress>><<ltrauma>>
+	<<socialiseicon>><<link [[고아원에서 어울린다 (3:00)|Quietus Friends Stay In]]>><<pass 180>><<stress -12>><<trauma -6>><</link>><<llstress>><<ltrauma>>
 	<br>
 <</if>>
 <<if $quietus.canGoOut and $quietus.slotsLeft gte 1 and Time.hour lt 18>>
 	<<if $quietus.company.bailey>>
-		<<exiticon>><<link [[Go into town|Quietus Evening]]>><</link>>
+		<<exiticon>><<link [[마을로 나간다|Quietus Evening]]>><</link>>
 	<<elseif !$quietus.seen.includes("Quietus Evening Refusal")>>
-		<<exiticon>><<link [[Go into town|Quietus Evening Refusal]]>><</link>>
+		<<exiticon>><<link [[마을로 나간다|Quietus Evening Refusal]]>><</link>>
 	<<else>>
-		<<exiticon>><span class="black quietus-crossed">Go into town</span>
+		<<exiticon>><span class="black quietus-crossed">마을로 나간다</span>
 		<br>
-		<<TheStoic>> doesn't want to go into town without <<theFlinty>>.
+		<<TheStoic>>【은는】 <<theFlinty>> 없이는 마을에 가고 싶어 하지 않는다.
 	<</if>>
 	<br>
 <</if>>
 <br>
-<<main_hall_icon>><<link [[Main hall (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
+<<main_hall_icon>><<link [[중앙 홀 (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
 <br>
 
 
@@ -619,7 +618,7 @@
 	<<= pickQuietusEvent(_eventpool).content>>
 <</if>>
 <br><br>
-<<main_hall_icon>><<link [[Main hall (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
+<<main_hall_icon>><<link [[중앙 홀 (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
 <br>
 
 
@@ -629,36 +628,36 @@
 <<if $quietus.company.bailey and $quietus.company.eden>>
 	<<if $quietus.edenDissociating>>
 		<<= either(
-			"<<TheFlinty>> digs beside you. <<TheStoic>> sits on the back step.",
-			"<<TheFlinty>> does the heavy digging. <<TheStoic>> stands by the fence."
+			"<<TheFlinty>>【이가】 당신 옆에서 땅을 판다. <<TheStoic>>【은는】 뒷계단에 앉아 있다.",
+			"<<TheFlinty>>【이가】 힘쓰는 땅 파기를 도맡는다. <<TheStoic>>【은는】 울타리 옆에 서 있다."
 		)>>
 	<<else>>
 		<<= either(
-			"<<TheFlinty>> takes the spade from you and does the heavy digging. <<TheStoic>> clears the stones behind <<nnpc_him 'Bailey'>>.",
-			"<<TheFlinty>> digs beside you. <<TheStoic>> carries the weeds to the pile."
+			"<<TheFlinty>>【이가】 당신에게서 삽을 받아 들고 힘쓰는 땅 파기를 도맡는다. <<TheStoic>>【은는】 <<nnpc_him 'Bailey'>> 뒤에서 돌을 치운다.",
+			"<<TheFlinty>>【이가】 당신 옆에서 땅을 판다. <<TheStoic>>【은는】 뽑은 잡초를 쌓아 둔 곳으로 나른다."
 		)>>
 	<</if>>
 <<elseif $quietus.company.eden>>
 	<<if $quietus.edenDissociating>>
 		<<= either(
-			"<<TheStoic>> sits on the back step while you work.",
-			"<<TheStoic>> holds a trowel and watches you work."
+			"당신이 일하는 동안 <<TheStoic>>【은는】 뒷계단에 앉아 있다.",
+			"<<TheStoic>>【은는】 모종삽을 쥔 채 당신이 일하는 모습을 지켜본다."
 		)>>
 	<<else>>
 		<<= either(
-			"<<TheStoic>> kneels beside you and pulls weeds.",
-			"<<TheStoic>> holds the bucket while you work."
+			"<<TheStoic>>【이가】 당신 옆에 무릎을 꿇고 잡초를 뽑는다.",
+			"당신이 일하는 동안 <<TheStoic>>【이가】 양동이를 들어 준다."
 		)>>
 	<</if>>
 <<else>>
 	<<= either(
-		"You work alone.",
-		"No one else is out here. Your breath fogs in the cold."
+		"당신은 혼자 일한다.",
+		"이곳에는 아무도 없다. 추위 속에서 당신의 숨이 하얗게 서린다."
 	)>>
 <</if>>
 <<if getQuietusCompanyState() isnot "alone">><<stress -3>><<lstress>><</if>>
 <br><br>
-<<link [[Next|Quietus Orphanage]]>><<set $quietus.skipNextEvent to true>><</link>>
+<<link [[다음|Quietus Orphanage]]>><<set $quietus.skipNextEvent to true>><</link>>
 <br>
 
 
@@ -666,46 +665,46 @@
 <<set $outside to 0>><<set $location to "home">><<set _thermoDisable to true>><<quietusOutfit "sleep">><<canvas-model-override "clear">><<effects>>
 <<set _tomorrow to getQuietusTomorrow(Time.date)>>
 <<if isQuietusNight("christmasEve", Time.date)>>
-	You change into your pyjamas and climb into bed, but you don't close your eyes. Once the other orphans are asleep, <<theFlinty>> and <<theStoic>> will come for you, and the three of you will fill the stockings.
+	당신은 잠옷으로 갈아입고 침대에 오르지만 눈을 감지 않는다. 다른 고아들이 잠들면 <<theFlinty>>【와과】 <<theStoic>>【이가】 당신을 데리러 올 것이고, 셋이서 양말을 채울 것이다.
 <<elseif isQuietusNight("loftTalk", Time.date) or isQuietusNight("lastNight", Time.date)>>
-	You change into your pyjamas and gather up your blanket. You stay awake. Tonight, you're meeting <<theFlinty>> and <<theStoic>> in the loft.
+	당신은 잠옷으로 갈아입고 담요를 챙긴다. 잠들지 않고 깨어 있는다. 오늘 밤 당신은 다락방에서 <<theFlinty>>【와과】 <<theStoic>>【을를】 만나기로 했다.
 <<elseif isQuietusSaleExpected(_tomorrow)>>
-	You change into your pyjamas and climb into bed. Tomorrow is Saturday. Sleep is a long time coming.
+	당신은 잠옷으로 갈아입고 침대에 눕는다. 내일은 토요일이다. 잠은 좀처럼 오지 않는다.
 <<elseif Time.isSchoolDay(_tomorrow)>>
-	You change into your pyjamas and set your alarm for school. The bed creaks as you climb in.
+	당신은 잠옷으로 갈아입고 학교에 갈 알람을 맞춘다. 침대에 오르자 삐걱 소리가 난다.
 <<elseif _tomorrow.weekDay is 7>>
-	You change into your pyjamas and climb into bed.
+	당신은 잠옷으로 갈아입고 침대에 눕는다.
 <<else>>
-	You change into your pyjamas and climb into bed. There's no school tomorrow, so you leave your alarm off.
+	당신은 잠옷으로 갈아입고 침대에 눕는다. 내일은 학교에 가지 않으니 알람은 켜 두지 않는다.
 <</if>>
 <br><br>
 <<if isQuietusNight("christmasEve", Time.date)>>
-	<<link [[Wait for the others|Quietus Stockings]]>><<if Time.hour gte 5 and Time.hour lt 23>><<passTimeUntil 23>><</if>><</link>>
+	<<link [[다른 사람들을 기다린다|Quietus Stockings]]>><<if Time.hour gte 5 and Time.hour lt 23>><<passTimeUntil 23>><</if>><</link>>
 <<elseif isQuietusNight("loftTalk", Time.date)>>
-	<<link [[Wait for the others|Quietus Loft Talk]]>><<if Time.hour gte 5 and Time.hour lt 23>><<passTimeUntil 23>><</if>><</link>>
+	<<link [[다른 사람들을 기다린다|Quietus Loft Talk]]>><<if Time.hour gte 5 and Time.hour lt 23>><<passTimeUntil 23>><</if>><</link>>
 <<elseif isQuietusNight("lastNight", Time.date)>>
-	<<link [[Wait for the others|Quietus Last Night]]>><<if Time.hour gte 5 and Time.hour lt 23>><<passTimeUntil 23>><</if>><</link>>
+	<<link [[다른 사람들을 기다린다|Quietus Last Night]]>><<if Time.hour gte 5 and Time.hour lt 23>><<passTimeUntil 23>><</if>><</link>>
 <<elseif isQuietusEdenLockedIn(Time.date) and !$quietus.seen.includes("Quietus Sleep Footsteps")>>
-	<<link [[Sleep|Quietus Sleep Footsteps]]>><<run recordQuietusEventSeen("Quietus Sleep Footsteps")>><</link>>
+	<<link [[잔다|Quietus Sleep Footsteps]]>><<run recordQuietusEventSeen("Quietus Sleep Footsteps")>><</link>>
 <<else>>
-	<<link [[Sleep|Quietus Wake]]>><<passTimeUntil `getQuietusWakeHour(Time.date)`>><<tiredness -1000>><</link>>
+	<<link [[잔다|Quietus Wake]]>><<passTimeUntil `getQuietusWakeHour(Time.date)`>><<tiredness -1000>><</link>>
 <</if>>
 <br>
 
 
 :: Quietus Bedroom
 <<set $outside to 0>><<set $location to "home">><<set _thermoDisable to true>><<effects>>
-You are in your bedroom.
+당신은 침실에 있다.
 <<if $quietus.seen.includes("Quietus Christmas Prep Treats") and Time.date.midnight.timeStamp lt getQuietusDay("christmas").midnight.timeStamp>>
-	<span class="green">The treats are sorted into piles under your bed.</span>
+	<span class="green">간식이 침대 밑에 종류별로 나뉘어 쌓여 있다.</span>
 <</if>>
 <<if isQuietusDay("christmasEve", Time.date)>>
-	Tonight, once everyone is asleep, you're filling the stockings.
+	오늘 밤, 모두가 잠들면 당신은 양말을 채울 것이다.
 <</if>>
 <<if ["afterFourthSale", "afterFifthSale"].includes(getQuietusStage(Time.date))>>
 	<<rng>>
 	<<if $rng lte (Time.dayState is "night" ? 4 : 2)>>
-		<span class="fading"><<= either("The glass of water by your bed ripples.", "A handprint fades from the window.")>></span>
+		<span class="fading"><<= either("침대 옆의 물컵에 물결이 인다.", "창문에 찍힌 손자국이 희미해진다.")>></span>
 	<</if>>
 <</if>>
 <br><br>
@@ -713,21 +712,21 @@ You are in your bedroom.
 	<<switch getQuietusCompanyState()>>
 		<<case "both">>
 			<<= either(
-				"<<TheFlinty>> sits on your bed. <<TheStoic>> takes the chair at your desk.",
-				"<<TheFlinty>> lies across the end of your bed. <<TheStoic>> sits on the floor beside it.",
-				"<<TheFlinty>> looks through your book bag without asking. <<TheStoic>> elbows <<nnpc_him 'Bailey'>> and tells <<nnpc_him 'Bailey'>> to leave it alone."
+				"<<TheFlinty>>【이가】 당신의 침대에 걸터앉는다. <<TheStoic>>【은는】 당신의 책상 의자에 앉는다.",
+				"<<TheFlinty>>【이가】 침대 끝에 가로로 드러눕는다. <<TheStoic>>【은는】 그 옆 바닥에 앉는다.",
+				"<<TheFlinty>>【이가】 허락도 없이 당신의 책가방을 뒤진다. <<TheStoic>>【이가】 <<nnpc_him 'Bailey'>>【을를】 팔꿈치로 찌르며 그냥 두라고 말한다."
 			)>>
 			<br><br>
 		<<case "bothEdenDissociating">>
 			<<= either(
-				"<<TheStoic>> sits on your bed and looks at the floor. <<TheFlinty>> sits beside <<nnpc_him 'Eden'>>.",
-				"<<TheStoic>> sits at your desk with <<nnpc_his 'Eden'>> head down. <<TheFlinty>> keeps close to <<nnpc_him 'Eden'>>."
+				"<<TheStoic>>【이가】 당신의 침대에 앉아 바닥만 바라본다. <<TheFlinty>>【은는】 <<nnpc_him 'Eden'>> 옆에 앉는다.",
+				"<<TheStoic>>【이가】 당신의 책상에 앉아 고개를 떨군다. <<TheFlinty>>【은는】 <<nnpc_him 'Eden'>>의 곁을 떠나지 않는다."
 			)>>
 			<br><br>
 		<<case "eden" "edenDissociating">>
 			<<= either(
-				"<<TheStoic>> sits on the edge of your bed.",
-				"<<TheStoic>> stares out of the window."
+				"<<TheStoic>>【이가】 당신의 침대 가장자리에 앉는다.",
+				"<<TheStoic>>【은는】 창밖을 멍하니 바라본다."
 			)>>
 			<br><br>
 	<</switch>>
@@ -746,11 +745,11 @@ You are in your bedroom.
 <<else>>
 	<<set _bedtimePassage to "Quietus Sleep">>
 <</if>>
-<<bedicon "zzz">><<link `isQuietusBedtime(Time.date) ? "Go to bed" : "Go to bed early"` _bedtimePassage>><<if !isQuietusBedtime(Time.date)>><<passTimeUntil 21>><</if>><</link>>
+<<bedicon "zzz">><<link `isQuietusBedtime(Time.date) ? "잠자리에 든다" : "일찍 잠자리에 든다"` _bedtimePassage>><<if !isQuietusBedtime(Time.date)>><<passTimeUntil 21>><</if>><</link>>
 <br>
 <<if !isQuietusBedtime(Time.date)>>
 	<br>
-	<<main_hall_icon>><<link [[Main hall (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
+	<<main_hall_icon>><<link [[중앙 홀 (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
 	<br>
 <</if>>
 
@@ -758,29 +757,29 @@ You are in your bedroom.
 :: Quietus Bathroom
 <<set $outside to 0>><<set $location to "home">><<set _thermoDisable to true>><<effects>>
 <<quietusPlace "bathroom" `$quietus.daily.roomEvents.includes("bathroom") ? 0 : 50`>>
-	You are in the bathroom.
+	당신은 화장실에 있다.
 	<<if ["afterFourthSale", "afterFifthSale"].includes(getQuietusStage(Time.date))>>
 		<<rng>>
 		<<if $rng lte (Time.dayState is "night" ? 4 : 2)>>
-			<span class="fading"><<= either("Something pale slips down the drain.", "There are two faces in the mirror.")>></span>
+			<span class="fading"><<= either("창백한 무언가가 배수구로 미끄러져 내려간다.", "거울 속에 얼굴이 둘 있다.")>></span>
 		<</if>>
 	<</if>>
 	<br><br>
 	<<switch getQuietusCompanyState()>>
 		<<case "both">>
 			<<= either(
-				"<<TheFlinty>> and <<theStoic>> wait in the hallway outside.",
-				"You can hear <<theFlinty>> and <<theStoic>> talking in the hallway outside."
+				"<<TheFlinty>>【와과】 <<theStoic>>【이가】 바깥 복도에서 기다린다.",
+				"바깥 복도에서 <<theFlinty>>【와과】 <<theStoic>>【이가】 이야기하는 소리가 들린다."
 			)>>
 			<br><br>
 		<<case "bothEdenDissociating">>
-			<<TheFlinty>> and <<theStoic>> wait in the hallway outside.
+			<<TheFlinty>>【와과】 <<theStoic>>【이가】 바깥 복도에서 기다린다.
 			<br><br>
 		<<case "eden" "edenDissociating">>
-			<<TheStoic>> waits in the hallway outside.
+			<<TheStoic>>【이가】 바깥 복도에서 기다린다.
 			<br><br>
 	<</switch>>
-	<<main_hall_icon>><<link [[Main hall (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
+	<<main_hall_icon>><<link [[중앙 홀 (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
 	<br>
 <</quietusPlace>>
 
@@ -788,43 +787,43 @@ You are in your bedroom.
 :: Quietus Kitchen
 <<set $outside to 0>><<set $location to "home">><<set _thermoDisable to true>><<effects>>
 <<quietusPlace "kitchen" `$quietus.daily.roomEvents.includes("kitchen") ? 0 : 50`>>
-	You are in the orphanage kitchen. High cupboards line the walls, above worn wooden counters. A couple of ovens sit beside each other, opposite a fridge, and a large freezer.
+	당신은 고아원 부엌에 있다. 벽에는 높은 찬장이 늘어서 있고, 그 아래에는 낡은 나무 조리대가 있다. 냉장고와 커다란 냉동고 맞은편에는 오븐 두 개가 나란히 놓여 있다.
 	<<if $quietus.seen.includes("Quietus Christmas Prep Kitchen") and Time.date.midnight.timeStamp lt getQuietusDay("christmas").midnight.timeStamp>>
-		<span class="green">The kitchen is clean and ready for Christmas.</span>
+		<span class="green">부엌은 깨끗하게 정리되어 크리스마스 준비를 마쳤다.</span>
 	<</if>>
 	<<if ["afterFourthSale", "afterFifthSale"].includes(getQuietusStage(Time.date))>>
 		<<rng>>
 		<<if $rng lte (Time.dayState is "night" ? 4 : 2)>>
-			<span class="fading">Something white passes the window.</span>
+			<span class="fading">하얀 무언가가 창가를 스쳐 지나간다.</span>
 		<</if>>
 	<</if>>
 	<br><br>
 	<<switch getQuietusCompanyState()>>
 		<<case "both">>
 			<<= either(
-				"<<TheFlinty>> wrinkles <<nnpc_his 'Bailey'>> nose at the contents of the pantry. <<TheStoic>> tells <<nnpc_him 'Bailey'>> to be less picky and gets jabbed in the side.",
-				"<<TheFlinty>> barks at an orphan to be less wasteful. <<TheStoic>> chuckles to <<nnpc_himself 'Eden'>> as the orphan scampers away.",
-				"<<TheFlinty>> and <<theStoic>> are looking through the fridge together."
+				"<<TheFlinty>>【은는】 식료품 저장고 안을 보고 <<nnpc_his 'Bailey'>> 코를 찡그린다. <<TheStoic>>【이가】 가리지 좀 말라고 말하다가 옆구리를 쿡 찔린다.",
+				"<<TheFlinty>>【이가】 한 고아에게 음식을 낭비하지 말라고 호통을 친다. 그 고아가 쪼르르 달아나자 <<TheStoic>>【은는】 혼자 킥킥 웃는다.",
+				"<<TheFlinty>>【와과】 <<theStoic>>【이가】 함께 냉장고를 뒤지고 있다."
 			)>>
 			<br><br>
 		<<case "bothEdenDissociating">>
 			<<= either(
-				"<<TheFlinty>> puts a glass of water in front of <<theStoic>>, then goes back to looking through the fridge.",
-				"<<TheStoic>> sits at a table, staring at nothing. <<TheFlinty>> places " + either("an apple", "an orange", "a banana") + " in front of <<nnpc_him 'Eden'>>."
+				"<<TheFlinty>>【은는】 <<theStoic>> 앞에 물 한 잔을 놓아 주고는 다시 냉장고를 뒤진다.",
+				"<<TheStoic>>【은는】 식탁에 앉아 허공을 바라본다. <<TheFlinty>>【은는】 <<nnpc_him 'Eden'>> 앞에 " + either("사과", "오렌지", "바나나") + " 하나를 놓아 준다."
 			)>>
 			<br><br>
 		<<case "eden" "edenDissociating">>
 			<<= either(
-				"<<TheStoic>> stands at the sink with the tap running.",
-				"<<TheStoic>> sits at a table, holding <<nnpc_his 'Eden'>> book."
+				"<<TheStoic>>【이가】 수도꼭지를 틀어 놓은 채 싱크대 앞에 서 있다.",
+				"<<TheStoic>>【은는】 <<nnpc_his 'Eden'>> 책을 든 채 식탁에 앉아 있다."
 			)>>
 			<br><br>
 	<</switch>>
 	<<if isQuietusEdenLockedIn(Time.date) and !$quietus.daily.trayLeftAt and !isQuietusBedtime(Time.date)>>
-		<<kitchenicon>><<link [[Make <<theStoic>> some food (0:30)|Quietus Kitchen Tray]]>><<pass 30>><</link>>
+		<<kitchenicon>><<link [[<<theStoic>>에게 줄 음식을 만든다 (0:30)|Quietus Kitchen Tray]]>><<pass 30>><</link>>
 		<br>
 	<</if>>
-	<<main_hall_icon>><<link [[Main hall (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
+	<<main_hall_icon>><<link [[중앙 홀 (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
 	<br>
 <</quietusPlace>>
 
@@ -832,135 +831,135 @@ You are in your bedroom.
 :: Quietus Loft
 <<set $outside to 0>><<set $location to "home">><<set _thermoDisable to true>><<effects>>
 <<quietusPlace "loft" `$quietus.daily.roomEvents.includes("loft") ? 0 : 50`>>
-	You are in the loft above the orphanage. A wide hall runs down the centre. Corridors leading to other rooms line the sides. Dusty boxes pile high.
+	당신은 고아원 위 다락방에 있다. 중앙에는 넓은 복도가 있고, 양옆으로는 다른 방으로 이어지는 복도들이 늘어서 있다. 먼지 쌓인 상자들이 높이 쌓여 있다.
 	<<if ["afterFourthSale", "afterFifthSale"].includes(getQuietusStage(Time.date))>>
 		<<rng>>
 		<<if $rng lte (Time.dayState is "night" ? 4 : 2)>>
-			<span class="fading">A pale figure stands between the boxes.</span>
+			<span class="fading">창백한 형체가 상자들 사이에 서 있다.</span>
 		<</if>>
 	<</if>>
 	<br><br>
 	<<switch getQuietusCompanyState()>>
 		<<case "both">>
 			<<= either(
-				"<<TheFlinty>> sneezes from the dust. <<TheStoic>> laughs at <<nnpc_him 'Bailey'>>.",
-				"<<TheFlinty>> and <<theStoic>> stack boxes to see how high they can go.",
-				"<<TheFlinty>> and <<theStoic>> look through the contents of old boxes together."
+				"<<TheFlinty>>【이가】 먼지 때문에 재채기를 한다. <<TheStoic>>【은는】 <<nnpc_him 'Bailey'>>【을를】 보고 웃는다.",
+				"<<TheFlinty>>【와과】 <<theStoic>>【이가】 상자를 얼마나 높이 쌓을 수 있는지 내기하며 쌓아 올린다.",
+				"<<TheFlinty>>【와과】 <<theStoic>>【이가】 함께 오래된 상자 속을 뒤져 본다."
 			)>>
 			<br><br>
 		<<case "bothEdenDissociating">>
-			<<TheFlinty>> brushes dust off <<nnpc_his "Bailey">> sleeves. <<TheStoic>> stands by the hatch.
+			<<TheFlinty>>【이가】 <<nnpc_his "Bailey">> 소매에 묻은 먼지를 털어 낸다. <<TheStoic>>【은는】 출입구 옆에 서 있다.
 			<br><br>
 		<<case "eden" "edenDissociating">>
 			<<= either(
-				"<<TheStoic>> stands by the hatch.",
-				"<<TheStoic>> looks at the boxes."
+				"<<TheStoic>>【이가】 출입구 옆에 서 있다.",
+				"<<TheStoic>>【이가】 상자들을 바라본다."
 			)>>
 			<br><br>
 	<</switch>>
 	<<if !isQuietusBedtime(Time.date)>>
-		<<lofticon>><<link [[Hiding spot (0:01)|Quietus Loft Hiding Spot]]>><<pass 1>><</link>>
+		<<lofticon>><<link [[은신처 (0:01)|Quietus Loft Hiding Spot]]>><<pass 1>><</link>>
 		<br>
 	<</if>>
-	<<main_hall_icon>><<link [[Main hall (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
+	<<main_hall_icon>><<link [[중앙 홀 (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
 	<br>
 <</quietusPlace>>
 
 
 :: Quietus Loft Hiding Spot
 <<set $outside to 0>><<set $location to "home">><<set _thermoDisable to true>><<effects>>
-You are in your hiding spot behind the loft wall. Light comes in through a small window.
+당신은 다락방 벽 뒤의 은신처에 있다. 작은 창으로 빛이 들어온다.
 <br><br>
 <<switch getQuietusCompanyState()>>
 	<<case "both">>
-		<<TheFlinty>> and <<theStoic>> squeeze in after you. There's barely room for three.
+		<<TheFlinty>>【와과】 <<theStoic>>【이가】 당신을 따라 비집고 들어온다. 셋이 앉기에는 간신히 빠듯한 공간이다.
 		<br><br>
 	<<case "bothEdenDissociating">>
-		<<TheFlinty>> and <<theStoic>> squeeze in after you. <<TheStoic>> sits with <<nnpc_his "Eden">> knees drawn up.
+		<<TheFlinty>>【와과】 <<theStoic>>【이가】 당신을 따라 비집고 들어온다. <<TheStoic>>【은는】 <<nnpc_his "Eden">> 무릎을 끌어안고 앉는다.
 		<br><br>
 	<<case "eden" "edenDissociating">>
 		<<= either(
-			"<<TheStoic>> squeezes in after you and sits with <<nnpc_his 'Eden'>> back to the wall.",
-			"<<TheStoic>> squeezes in after you and sits with <<nnpc_his 'Eden'>> knees drawn up."
+			"<<TheStoic>>【이가】 당신을 따라 비집고 들어와 벽에 등을 기대고 앉는다.",
+			"<<TheStoic>>【이가】 당신을 따라 비집고 들어와 <<nnpc_his 'Eden'>> 무릎을 끌어안고 앉는다."
 		)>>
 		<br><br>
 <</switch>>
-<<lofticon>><<link [[Climb out (0:01)|Quietus Loft]]>><<pass 1>><</link>>
+<<lofticon>><<link [[기어 나간다 (0:01)|Quietus Loft]]>><<pass 1>><</link>>
 <br>
 
 
 :: Quietus Stay In Bailey Room
-<<TheFlinty>> takes the two of you to <<nnpc_his "Bailey">> room.
+<<TheFlinty>>【이가】 두 사람을 <<nnpc_his "Bailey">> 방으로 데려간다.
 <br><br>
 
-The room is spartan. The bed is made. A school bag hangs from the wardrobe, and school books are stacked square on the desk.
+방은 휑하다. 침대는 정돈되어 있다. 옷장에는 책가방이 걸려 있고, 책상 위에는 교과서가 반듯하게 쌓여 있다.
 <br><br>
 
-The lotus crown hangs from a hook, the petals starting to curl at the edges. <<TheStoic>> sees it too and smiles wryly.
+연꽃 화관이 고리에 걸려 있다. 꽃잎 가장자리가 말려들기 시작했다. <<TheStoic>>도 그것을 보고 씁쓸하게 웃는다.
 <br><br>
 
-<<TheFlinty>> catches you looking. "What?"
+<<TheFlinty>>【이가】 당신이 보고 있는 것을 눈치챈다. "왜?"
 <br><br>
 
-You say nothing. You sit on the floor with your back against the bed and pull out your homework. <<TheStoic>> takes the chair and opens a book.
+당신은 아무 말도 하지 않는다. 바닥에 앉아 침대에 등을 기대고 숙제를 꺼낸다. <<TheStoic>>【은는】 의자에 앉아 책을 펼친다.
 <br><br>
 
-<<TheFlinty>> does <<nnpc_his "Bailey">> homework on the bed behind you. Every so often you feel <<nnpc_his "Bailey">> knee bump your shoulder. The three of you stay there for the rest of the evening.
+<<TheFlinty>>【은는】 당신 뒤의 침대 위에서 <<nnpc_his "Bailey">> 숙제를 한다. 이따금 <<nnpc_his "Bailey">> 무릎이 당신의 어깨에 툭 부딪힌다. 셋은 남은 저녁 내내 그곳에 머문다.
 
 
 :: Quietus Docks
 <<set $outside to 1>><<set $location to "docks">><<set _thermoDisable to true>><<effects>><<generate1>><<person1>><<quietusFace "nervous">>
 <<run recordQuietusEventSeen("Quietus Docks")>>
-You and <<theStoic>> walk down Mer Street, towards the docks. They're busy with dockers hauling crates between the ships and the warehouses.
+당신은 <<theStoic>>【와과】 함께 메르 가를 따라 부두 쪽으로 걸어간다. 부두는 인부들이 배와 창고 사이로 상자를 나르느라 분주하다.
 <br><br>
 
-You spot <<theFlinty>> standing beside a stack of crates, smoking a cigarette. <<nnpc_Hes "Bailey">> talking to a <<person>> who doesn't look very nice.
+<<theFlinty>>【이가】 상자 더미 옆에 서서 담배를 피우고 있는 모습이 보인다. <<nnpc_Hes "Bailey">> 인상이 썩 좋지 않은 <<person>>【와과】 이야기하고 있다.
 <br><br>
 
-<<TheFlinty>> frowns upon seeing you. <<nnpc_He "Bailey">> drops the cigarette and stubs it out before walking up to you. <<nnpc_He "Bailey">> takes you both by the arm and turns you away from the crates. "What are you doing here?" <<nnpc_He "Bailey">> doesn't wait for an answer. "Don't bother me at work again."
+<<TheFlinty>>【은는】 당신을 보고 얼굴을 찡그린다. <<nnpc_He "Bailey">>【은는】 담배를 떨어뜨려 비벼 끄고는 당신에게 다가온다. <<nnpc_He "Bailey">>【은는】 둘의 팔을 붙잡아 상자 더미에서 멀어지도록 돌려세운다. "여기서 뭐 하는 거야?" <<nnpc_He "Bailey">>【은는】 대답을 기다리지도 않는다. "일할 때는 다시 찾아오지 마."
 <br><br>
 
-You open your mouth to say something, but <<nnpc_he "Bailey">> stops you with a glare. "Promise me."
+당신이 입을 열어 뭐라고 말하려 하지만, <<nnpc_he "Bailey">>【이가】 눈을 부라려 막는다. "약속해."
 <br><br>
 
-"O-okay. I promise." You and <<theStoic>> both nod.
+"아, 알았어. 약속할게." 당신과 <<theStoic>>【은는】 나란히 고개를 끄덕인다.
 <br><br>
 
-<<nnpc_He "Bailey">> lets go, then turns away to walk back to the <<person>>.
+<<nnpc_He "Bailey">>【은는】 손을 놓고 몸을 돌려 <<person>>에게 돌아간다.
 <br><br>
 
-You and <<theStoic>> exchange uneasy looks. You spend a few hours hanging out on the promenade before heading back to the orphanage.
+당신과 <<theStoic>>【은는】 불안한 눈빛을 주고받는다. 당신은 몇 시간 동안 산책로에서 시간을 보낸 뒤 고아원으로 돌아간다.
 <br><br>
 
-<<link [[Next|Quietus Orphanage]]>><<endevent>><</link>>
+<<link [[다음|Quietus Orphanage]]>><<endevent>><</link>>
 <br>
 
 
 :: Quietus Kitchen Tray
 <<set $outside to 0>><<set $location to "home">><<set _thermoDisable to true>><<effects>>
 <<set $quietus.daily.trayLeftAt to Time.hour>>
-You prepare <<theStoic>> a tray of food out of what you can scrounge from the kitchen. Then you bring it to <<nnpc_his "Eden">> door and knock.
+당신은 부엌에서 긁어모을 수 있는 것으로 <<theStoic>>에게 줄 음식 쟁반을 차린다. 그러고는 <<nnpc_his "Eden">> 방문 앞으로 가서 노크한다.
 <br><br>
 
-"It's me," you say. You knock again. There's no answer.
+"나야." 당신이 말한다. 다시 노크한다. 대답이 없다.
 <br><br>
 
-You leave the tray of food outside <<nnpc_his "Eden">> door.
+당신은 음식 쟁반을 <<nnpc_his "Eden">> 방문 앞에 두고 간다.
 <br><br>
 
-<<main_hall_icon>><<link [[Next|Quietus Orphanage]]>><</link>>
+<<main_hall_icon>><<link [[다음|Quietus Orphanage]]>><</link>>
 <br>
 
 
 :: Quietus Sleep Footsteps
 <<set $outside to 0>><<set $location to "home">><<set _thermoDisable to true>><<effects>>
-You're lying awake when you hear the front door open and footsteps stomping down the hall. You know them.
+눈을 뜬 채 누워 있는데, 현관문이 열리고 복도를 쿵쿵 울리며 걸어오는 발소리가 들린다. 당신은 그 소리를 안다.
 <br><br>
 
-The footsteps grow quieter as they approach your door. You think you hear them stop right outside. You hold your breath. The footsteps move on.
+발소리는 당신의 방문에 가까워질수록 작아진다. 바로 문밖에서 멈춘 것 같다. 당신은 숨을 죽인다. 발소리가 지나간다.
 <br><br>
 
-<<link [[Sleep|Quietus Wake]]>><<passTimeUntil `getQuietusWakeHour(Time.date)`>><<tiredness -1000>><</link>>
+<<link [[잔다|Quietus Wake]]>><<passTimeUntil `getQuietusWakeHour(Time.date)`>><<tiredness -1000>><</link>>
 <br>
 
 
@@ -970,39 +969,39 @@ The footsteps grow quieter as they approach your door. You think you hear them s
 <<cleareventpool>><<quietusEventList "christmasPrep">>
 <<= pickQuietusEvent(_eventpool).content>>
 <br><br>
-<<main_hall_icon>><<link [[Main hall (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
+<<main_hall_icon>><<link [[중앙 홀 (0:01)|Quietus Orphanage]]>><<pass 1>><</link>>
 <br>
 
 
 :: Quietus Alone Day
 <<set $outside to 0>><<set $location to "home">><<set _thermoDisable to true>><<effects>><<quietusFace "sad">>
 <<if getQuietusStage(Time.date) is "beforeLastSale">>
-	You spend the rest of the day in your room, studying and keeping busy.
+	당신은 남은 하루를 방에서 공부하며 바쁘게 보낸다.
 	<br><br>
 
-	You hear <<theFlinty>> come in late. <<TheStoic>>'s door stays shut.
+	<<theFlinty>>【이가】 늦게 들어오는 소리가 들린다. <<TheStoic>>의 방문은 굳게 닫힌 채다.
 	<br><br>
 
-	Every so often, you open your desk drawer and look at the knife.<<control 10>><<gcontrol>>
+	이따금 당신은 책상 서랍을 열어 칼을 바라본다.<<control 10>><<gcontrol>>
 <<else>>
 	<<= either(
-		"You spend the rest of the day reading on your bed.",
-		"You tidy your room, then sit by the window and watch the street until it gets dark.",
-		"You help in the kitchen until dinner. Afterwards, you go back to your room."
+		"당신은 남은 하루를 침대에서 책을 읽으며 보낸다.",
+		"당신은 방을 정리하고 창가에 앉아 어두워질 때까지 거리를 바라본다.",
+		"당신은 저녁 식사 때까지 주방 일을 돕는다. 식사 후에는 방으로 돌아간다."
 	)>>
 	<br><br>
 
 	<<if isQuietusFriendsAway(Time.date)>>
-		You wonder where <<theFlinty>> and <<theStoic>> are tonight, and if they're alright.
+		당신은 오늘 밤 <<theFlinty>>【와과】 <<theStoic>>【이가】 어디에 있는지, 무사한지 궁금해진다.
 	<<elseif isQuietusDay("newYear", Time.date)>>
-		You think about <<theStoic>>, wherever the caretaker took <<nnpc_him "Eden">>.
+		당신은 <<theStoic>>【을를】 생각한다. 보호자가 <<nnpc_him "Eden">>【을를】 어디로 데려갔는지는 알 수 없다.
 	<<elseif isQuietusDay("lastSunday", Time.date)>>
-		You hear <<theFlinty>> come in late. <<TheStoic>>'s door stays shut.
+		<<theFlinty>>【이가】 늦게 들어오는 소리가 들린다. <<TheStoic>>의 방문은 굳게 닫힌 채다.
 	<<else>>
-		<<TheStoic>>'s door stays shut. You don't know when <<theFlinty>> will be back.
+		<<TheStoic>>의 방문은 굳게 닫힌 채다. <<theFlinty>>【이가】 언제 돌아올지 당신은 알 수 없다.
 	<</if>>
 <</if>>
 <br><br>
 
-<<bedicon>><<link [[Get ready for bed|Quietus Bedroom]]>><</link>>
+<<bedicon>><<link [[잘 준비를 한다|Quietus Bedroom]]>><</link>>
 <br>
