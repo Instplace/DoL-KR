@@ -3252,7 +3252,7 @@
 	<<elseif _visibleTails.includes("bird")>>
 		<<His>>【이가】 당신의 꼬리깃 사이로 손가락을 움직인다. 당신은 <<he>>【이가】 손을 떼자마자 꼬리를 튕겨 흐트러진 깃털을 정돈하려 한다.
 	<<else>>
-		<<His>> hand touches nothing, a look of confusion washes over <<his>> face. <span class="red">"Looks like a bug has happened, please report this in the degrees of lewdity discord server."</span>
+		<<His>> 손은 아무것에도 닿지 않고, <<his>> 얼굴에 당혹스러운 기색이 번진다. <span class="red">"버그가 발생한 것 같습니다. Degrees of Lewdity 디스코드 서버에 제보해 주세요."</span>
 	<</if>>
 <<elseif $selectedtfpart is "wings">>
 	접촉에 살짝 몸을 떨며 날개를 펼친다.

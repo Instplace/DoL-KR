@@ -2921,7 +2921,7 @@
 				"곰 말이야. 놈들 앞에서는 우린 그저 맛있고 연한 한 입 거리에 불과하다고."
 			<<else>>
 				...어... $gwylan.rescue.failed? 잠깐, 너 다시 싸우고 있었던 거 맞지? 누구랑?" 그윌란은 <<nnpc_his "Gwylan">> 뒷목을 문지른다. "<span class="red">에휴. 여기 버그가 난 것 같은데.</span>"
-				<<nnpc_He "Gwylan">>【은는】 <<nnpc_his "Gwylan">> 고개를 젓는다. "<<gwylanCommand "이걸 the discord server with a save에게 제보해 줘">>, 시간 날 때 말이야. 알겠지?"
+				<<nnpc_He "Gwylan">>【은는】 <<nnpc_his "Gwylan">> 고개를 젓는다. "<<gwylanCommand "이걸 세이브 파일이랑 같이 디스코드 서버에 제보해 줘">>, 시간 날 때 말이야. 알겠지?"
 			<</if>>
 		<</if>>
 	<</if>>
