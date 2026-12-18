@@ -3,7 +3,7 @@
 
 <<widget "kitchenDisplay">>
 	<details class="journal kitchenJournal" open @data-dropdown-id="'journal' + $passage.replace(/\W/g, '')">
-		<summary class="journal link-internal"><span class="numbered-label-text">$passage</span></summary>
+		<summary class="journal link-internal"><span class="numbered-label-text"><<print ({"Kitchen": "주방", "Eden Kitchen": "오두막 주방", "Farm Kitchen": "농장 주방", "Orphanage Loft Kitchen": "다락방 주방", "Soup Kitchen Kitchen": "무료 급식소 주방", "Housekeeping Classroom": "가사 교실"})[$passage] || "주방">></span></summary>
 		<div id="kitchenDisplay" class="food_ui no-numberify">
 			<div id="body">
 				<div id="mainSection">

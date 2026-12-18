@@ -181,7 +181,7 @@
 			<</if>>
 			<<for _slot range Object.keys($randomEquipConfigure)>>
 				<<capture _slot>>
-					<label><<checkbox "$randomEquipConfigure[_slot]" false true autocheck>> <<print _slot.replace("_"," ")>></label><br>
+					<label><<checkbox "$randomEquipConfigure[_slot]" false true autocheck>> <<print ({face: "얼굴", feet: "신발", head: "머리", hands: "장갑", legs: "다리", lower: "하의", neck: "목", under_lower: "속옷 하의", under_upper: "속옷 상의", upper: "상의"})[_slot] || _slot.replace("_"," ")>></label><br>
 				<</capture>>
 			<</for>>
 		</div>

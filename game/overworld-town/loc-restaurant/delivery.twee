@@ -1558,9 +1558,9 @@
 "따라와 봐." <<person2>><<person>>【이가】 당신의 귓가에 말한다. 비웃는 기색이 들린다. "이기면 팁을 더 크게 줄게."
 <br><br>
 
-<<link [[정정당당하게 한다|Delivery Barb Game Fair]]>><</link>><<skill_difficulty `currentSkillValue("handskill")` "Hand Skill" 600 1000>>
+<<link [[정정당당하게 한다|Delivery Barb Game Fair]]>><</link>><<skill_difficulty `currentSkillValue("handskill")` "손 스킬" 600 1000>>
 <br>
-<<link [[주의를 흩뜨린다|Delivery Barb Game Distract]]>><</link>><<promiscuityLabel 1>><<skill_difficulty `currentSkillValue("handskill")` "Hand Skill" 1 400>>
+<<link [[주의를 흩뜨린다|Delivery Barb Game Distract]]>><</link>><<promiscuityLabel 1>><<skill_difficulty `currentSkillValue("handskill")` "손 스킬" 1 400>>
 <br>
 
 
@@ -2102,7 +2102,7 @@
 		<<person2>><<link [[<<sister_npc>>에게 관대하게 봐주라고 조언한다|Delivery Wolf Advise]]>><</link>>
 		<br>
 	<</if>>
-	<<link [[<<monk>>에게 자비를 베풀어 달라고 청한다|Delivery Wolf Mercy]]>><</link>><<skill_difficulty `currentSkillValue("history")` "History" 1 600>>
+	<<link [[<<monk>>에게 자비를 베풀어 달라고 청한다|Delivery Wolf Mercy]]>><</link>><<skill_difficulty `currentSkillValue("history")` "역사" 1 600>>
 	<br>
 	<<link [[침묵한다|Delivery Wolf Silent]]>><</link>><<difficulty 50>>
 	<br>
@@ -2288,7 +2288,7 @@
 <<promiscuityMessage 2>>
 
 <<if hasSexStat("promiscuity", 3)>>
-	<<link [[<<his>> 젖꼭지를 빤다|Delivery Nightingale Suck]]>><</link>><<promiscuityLabel 3>><<skill_difficulty `currentSkillValue("oralskill")` "Oral Skill" 1 600>>
+	<<link [[<<his>> 젖꼭지를 빤다|Delivery Nightingale Suck]]>><</link>><<promiscuityLabel 3>><<skill_difficulty `currentSkillValue("oralskill")` "입 스킬" 1 600>>
 	<br>
 <</if>>
 <<link [[먹는다|Delivery Nightingale Eat 2]]>><</link>>

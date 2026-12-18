@@ -864,7 +864,7 @@
 <<ind>><<link [[물러난다|School Boy's Toilets]]>><<onMirrorExit>><</link>>
 <br>
 
-<<mirror "mirror" "public">>
+<<mirror "거울" "public">>
 <br><br>
 
 :: School Girl's Toilets Mirror
@@ -873,5 +873,5 @@
 <<ind>><<link [[물러난다|School Girl's Toilets]]>><<onMirrorExit>><</link>>
 <br>
 
-<<mirror "mirror" "public">>
+<<mirror "거울" "public">>
 <br><br>

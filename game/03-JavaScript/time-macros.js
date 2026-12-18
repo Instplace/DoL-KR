@@ -131,11 +131,11 @@ function printTime(minutes, numbersOnly) {
 		// ex: "(0:10)"
 		return "(" + hours + ":" + (leftoverMinutes < 10 ? "0" : "") + leftoverMinutes + ")";
 	} else {
-		// ex: "5 hours and 29 minutes"
+		// ex: "5시간 29분" (영어: "5 hours and 29 minutes")
 		const array = [];
-		if (hours) array.push(`${hours} ${hours === 1 ? "hour" : "hours"}`);
-		if (leftoverMinutes) array.push(`${leftoverMinutes} ${leftoverMinutes === 1 ? "minute" : "minutes"}`);
-		return array.join(" and ");
+		if (hours) array.push(`${hours}시간`);
+		if (leftoverMinutes) array.push(`${leftoverMinutes}분`);
+		return array.join(" ");
 	}
 }
 window.printTime = printTime;

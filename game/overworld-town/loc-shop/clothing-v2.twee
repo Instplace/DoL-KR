@@ -1524,7 +1524,7 @@
 	<<if $_comfortableMaxWarmth isnot null>>
 		<span class="warmth-zone-label orange" @style="'left: ' + getWarmthScalePercent($_comfortableMax) + '%'"><<print $_comfortableMaxWarmth>></span>
 	<</if>>
-	<img class="warmth-indicator" src="img/ui/clothes/warmth-indicator.png" @style="'left: ' + getWarmthIndicatorPercent($_warmthNow) + '%'" @tooltip="($_warmthWithChoice is $_warmthNow ? 'Warmth: ' : 'New warmth: ') + $_warmthWithChoice" tooltip-delay="200" />
+	<img class="warmth-indicator" src="img/ui/clothes/warmth-indicator.png" @style="'left: ' + getWarmthIndicatorPercent($_warmthNow) + '%'" @tooltip="($_warmthWithChoice is $_warmthNow ? '보온성: ' : '새 보온성: ') + $_warmthWithChoice" tooltip-delay="200" />
 	<<if $_warmthWithChoice isnot $_warmthNow>>
 		<img class="warmth-indicator-arrow" src="img/ui/clothes/small-arrow.png" @style="'left: ' + getWarmthIndicatorPercent($_warmthWithChoice) + '%'" />
 	<</if>>

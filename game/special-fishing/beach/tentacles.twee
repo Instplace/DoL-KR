@@ -452,7 +452,7 @@
 	<</link>><<promiscuityLabel 3>>
 	<br>
 <<else>>
-	<<insufficientStat "promiscuity" "to take it further">>
+	<<insufficientStat "promiscuity" "더 나아가기엔">>
 	<br>
 <</if>>
 <<link [[다가간다|Fishing Beach Rescue Towel Retrieve Kiss Campfire]]>><</link>>

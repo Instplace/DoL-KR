@@ -1603,7 +1603,7 @@
 <<ind>><<link [[물러난다|Men's Toilets]]>><<onMirrorExit>><</link>>
 <br>
 
-<<mirror "mirror" "public">>
+<<mirror "거울" "public">>
 <br><br>
 
 :: Women's Toilets Mirror
@@ -1612,5 +1612,5 @@
 <<ind>><<link [[물러난다|Women's Toilets]]>><<onMirrorExit>><</link>>
 <br>
 
-<<mirror "mirror" "public">>
+<<mirror "거울" "public">>
 <br><br>

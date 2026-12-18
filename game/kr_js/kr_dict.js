@@ -1157,6 +1157,8 @@ window.KR.dict = {
   "sailor collar lolita dress skirt": "세일러 칼라 롤리타 드레스 치마",
   "pleated plaid skirt": "체크무늬 주름치마",
   "short pleated plaid skirt": "짧은 체크무늬 주름치마",
+  "short leated plaid skirt": "짧은 체크무늬 주름치마",
+  "The teacher": "선생님",
   "long pleated plaid skirt": "긴 체크무늬 주름치마",
   "lace pajamas bottom": "레이스 파자마 하의",
   "techwear cargo pants": "테크웨어 카고 팬츠",
