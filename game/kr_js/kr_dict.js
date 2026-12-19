@@ -1355,6 +1355,7 @@ window.KR.getNpcRoleKr = function(role) {
         guard: "경비원", captain: "대장", creature: "생물", abomination: "흉물",
         dancer: "댄서", cameraman: "촬영기사", camerawoman: "촬영기사", thug: "불량배",
         fanboy: "광팬", fangirl: "광팬",
+        receptionist: "접수원",
         nurse: "간호사", pirate: "해적", inmate: "수감자", janitor: "청소부"
     };
     return map[role] || role;
@@ -1726,6 +1727,8 @@ window.KR.getDescriptionKr = function(text) {
         "starstruck": "황홀해하는", "thug": "깡패", "veteran": "베테랑",
         "waiter": "웨이터", "waitress": "웨이트리스",
         "stern-looking": "인상이 험악한",
+        /* 역할 묘사어 (generateRole) */
+        "bored": "지루해하는", "brisk": "활기찬", "heavy": "육중한", "office": "사무실", "receptionist": "접수원",
         "man": "남자", "woman": "여자", "boy": "소년", "girl": "소녀", "plant": "식물",
     };
     if (dict[text]) return dict[text];
