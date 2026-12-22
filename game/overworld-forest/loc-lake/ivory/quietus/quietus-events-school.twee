@@ -1,3 +1,4 @@
+
 :: Quietus Toilet Wrong Door
 <<set _thermoDisable to true>><<effects>>
 당신은 멍하니 손잡이로 손을 뻗어 문을 밀어 열려 한다.
@@ -618,7 +619,7 @@
 
 
 :: Quietus Green Sirris
-<<set _npcClothesPreset to "school">><<generateNPC 1 "t" `C.npc.Sirris.pronoun is "m" ? "f" : "m"` `C.npc.Sirris.pronoun is "m" ? "f" : "m"`>>
+<<generateNPC 1 "a" `C.npc.Sirris.pronoun is "m" ? "f" : "m"` `C.npc.Sirris.pronoun is "m" ? "f" : "m"`>>
 <<if $quietus.company.bailey and $quietus.company.eden>>
 	<<TheFlinty>>【은는】 나무 그루터기에 앉아 울타리를 지켜보고, <<theStoic>>【은는】 풀밭에 털썩 주저앉아 <<nnpc_his "Eden">> <<if C.npc.Eden.pronoun is "f">>치마<<else>>바지<</if>>에 풀물을 들인다. 당신은 두 사람 옆 풀밭에 앉아 <<if $player.gender is "m">>바지<<else>>치마<</if>>를 엉덩이 밑에서 매만진다.
 	<br><br>
@@ -633,7 +634,7 @@
 	<br><br>
 <</if>>
 
-근처에서 어울리는 학생 두 명이 보인다. 한 명은 과학 수업에서 본 <<theStudious>>【이】지만, 다른 한 명은 모르는 아이다. <<nnpc_He "Sirris">>【은는】 벤치에 앉은 <<person1>><<sirrisLover>>【을를】 향해 몸을 기울이고 무언가를 속삭이는데, 그 말에 <<person1>><<him>>【이가】 웃음을 터뜨리며 살짝 얼굴을 붉힌다. 두 사람의 행복이 전염된다.<<stress -6>><<lstress>>
+근처에서 어울리는 두 사람이 보인다. 한 명은 과학 수업을 돕는 <<theStudious>>【이】고, 다른 한 명도 조교다. <<nnpc_He "Sirris">>【은는】 벤치에 앉은 <<person1>><<sirrisLover>>【을를】 향해 몸을 기울이고 무언가를 속삭이는데, 그 말에 <<person1>><<him>>【이가】 웃음을 터뜨리며 얼굴을 붉힌다. 두 사람의 행복이 전염된다.<<stress -6>><<lstress>>
 <br><br>
 
 <<if $quietus.company.eden>>
@@ -3436,7 +3437,7 @@
 
 
 :: Quietus School Entry Sirris Couple
-<<set _npcClothesPreset to "school">><<generateNPC 2 "t" `C.npc.Sirris.pronoun is "m" ? "f" : "m"` `C.npc.Sirris.pronoun is "m" ? "f" : "m"`>>
+<<generateNPC 2 "a" `C.npc.Sirris.pronoun is "m" ? "f" : "m"` `C.npc.Sirris.pronoun is "m" ? "f" : "m"`>>
 
 포장된 길 앞쪽에서 <<theStudious>>【와과】 <<person2>><<sirrisLover>>【이가】 맞잡은 손을 흔들며 정문 쪽으로 깡충깡충 뛰어간다.
 <br><br>
@@ -4322,13 +4323,13 @@
 
 :: Quietus Canteen Epilogue Sirris
 <<generates1>><<person1>>
-과학 수업에서 본 <<theStudious>>【이가】 다른 학생 무리와 한 식탁에 앉아 있는 것이 눈에 띈다.
+과학 수업의 조교인 <<theStudious>>【이가】 다른 학생 무리와 한 식탁에 앉아 있는 것이 눈에 띈다.
 <br><br>
 
-"넌 어때?" <<person>>【이가】 <<nnpc_him "Sirris">> 쪽으로 몸을 돌린다. "졸업하고 뭐 할 거야?"
+"넌 어때?" <<person>>【이가】 <<nnpc_him "Sirris">> 쪽으로 몸을 돌린다. "아직도 선생님이 되려고?"
 <br><br>
 
-"교육학을 공부할 것 같아... 그런데..."
+"응... 그런데..."
 <br><br>
 
 "그런데?"
@@ -4337,7 +4338,7 @@
 "아무것도 아냐."
 <br><br>
 
-"그래... 혹시 너의 그 귀여운 <<= C.npc.Sirris.pronoun is "m" ? "여자 친구" : "남자 친구">>【와과】 관련 있는 거 아니야?"
+"그래... 혹시 너의 그 <<= C.npc.Sirris.pronoun is "m" ? "여자 친구" : "남자 친구">>【와과】 관련 있는 거 아니야? 좋은 사람을 만났잖아."
 <br><br>
 
 <<TheStudious>>【은는】 얼굴을 붉히며 그 말을 웃어넘긴다.

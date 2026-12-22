@@ -201,7 +201,7 @@
 :: Forest Shop Locked
 <<set $location to "forest_shop">><<effects>>
 
-<<if $gwylan.yearningLetter is "seen" and C.npc.Gwylan.state is "scorned" and !isGwylanAbsent()>>
+<<if $gwylan?.yearningLetter is "seen" and C.npc.Gwylan.state is "scorned" and !isGwylanAbsent()>>
 	문으로 손을 뻗는다. 문이 삐걱거리며 열린다. 잠금이 풀리는 소리는 듣지 못했다.
 	<br><br>
 

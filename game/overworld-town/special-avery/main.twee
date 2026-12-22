@@ -5535,7 +5535,7 @@
 		입가에 미소가 번지는 것이 느껴진다<<if !$speech_attitude_avery and $speech_attitude is "bratty">>, 입으로 내뱉은 말과는 달리<</if>>.
 	<</if>>
 	<br><br>
-	<<His>> 미소가 더 짙어지고, <<he>>【은는】 <<his>> 몸을 두른 당신의 팔 하나를 토닥인다. "내가 안전하게 지켜 줄게요, <<pcpetname "Avery">>." <<he>>【이가】 말하며 <<if $averyromance>>윙크를 하고 <</if>><<laugh>>. <<glove>><<npcincr Avery love 1>>
+	<<His>> 미소가 더 짙어지고, <<he>>【은는】 <<hers>> 몸을 두른 당신의 팔 하나를 토닥인다. "내가 안전하게 지켜 줄게요, <<pcpetname "Avery">>." <<he>>【이가】 말하며 <<if $averyromance>>윙크를 하고 <</if>><<laugh>>. <<glove>><<npcincr Avery love 1>>
 	<br><br>
 	<<link [[다음|Avery Helicopter 3]]>><<set $phase to 2>><<set $phase2 to 1>><</link>>
 	<br>

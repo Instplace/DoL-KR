@@ -3040,7 +3040,7 @@
 <</widget>>
 
 <<widget "gwylanRescueNotice">>
-	<<if !Memories.Gwylan.has("forestRescue") or Memories.Gwylan.has("ritualSex") and ($worn.neck.name is "familiar collar" and !$gwylan.rescue.seen.includes("collarScream") or $fox gte 6 and !$gwylan.rescue.seen.includes("foxScream"))>>
+	<<if !Memories.Gwylan.has("forestRescue") or Memories.Gwylan.has("ritualSex") and ($worn.neck.name is "familiar collar" and !$gwylan?.rescue.seen.includes("collarScream") or $fox gte 6 and !$gwylan?.rescue.seen.includes("foxScream"))>>
 		<<set _gwylanRescueNotice to true>>
 		<<nnpc_He "Gwylan">>【은는】 걸어가려다 말고, 우뚝 서서 몸을 돌린다. "그나저나." <<nnpc_he "Gwylan">>【이가】 말한다.
 		<<if !Memories.Gwylan.has("forestRescue")>>
@@ -3059,13 +3059,13 @@
 			<span class="gold">호수 초입 너머로 더 멀리 가면, 네 목소리를 들을 수 없게 돼.</span> 명심해 둬."
 		<<elseif !Memories.Gwylan.has("ritualSex")>>
 			<!-- Do nothing -->
-		<<elseif $worn.neck.name is "familiar collar" and $fox gte 6 and !$gwylan.rescue.seen.includesAny("collarScream","foxScream")>>
+		<<elseif $worn.neck.name is "familiar collar" and $fox gte 6 and !$gwylan?.rescue.seen.includesAny("collarScream","foxScream")>>
 			<<set $gwylan.rescue.seen.pushUnique("collarScream","foxScream")>>
 			<<nnpc_He "Gwylan">>【은는】 애정 어린 손길로 당신의 목걸이를 쓸어내린다. "이걸 차고 있는 한, <span class="forest-green">숲 전체에서 네 목소리를 들을 수 있을 거야.</span> 그리고 목걸이가 없더라도 지금처럼 <span class="orange">여우스러움</span>을 지니고 있다면, 숲 깊은 곳의 경계선까지는 네 목소리를 들을 수 있어. 명심해 둬."
-		<<elseif $worn.neck.name is "familiar collar" and !$gwylan.rescue.seen.includes("collarScream")>>
+		<<elseif $worn.neck.name is "familiar collar" and !$gwylan?.rescue.seen.includes("collarScream")>>
 			<<set $gwylan.rescue.seen.pushUnique("collarScream")>>
 			<<nnpc_He "Gwylan">>【은는】 애정 어린 손길로 당신의 목걸이를 쓸어내린다. "이걸 차고 있는 한, <span class="forest-green">숲 전체에서 네 목소리를 들을 수 있을 거야.</span> 명심해 둬."
-		<<elseif $fox gte 6 and !$gwylan.rescue.seen.includes("foxScream")>>
+		<<elseif $fox gte 6 and !$gwylan?.rescue.seen.includes("foxScream")>>
 			<<set $gwylan.rescue.seen.pushUnique("foxScream")>>
 			"지금처럼 <span class="orange">여우스러움</span>을 지니고 있다면, 숲 깊은 곳의 경계선까지는 네 목소리를 들을 수 있어. 명심해 둬."
 		<</if>>

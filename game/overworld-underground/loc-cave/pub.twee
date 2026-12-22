@@ -392,16 +392,16 @@
 	나무 벽 뒤로 숨어 <<nudity>>【을를】 가린다. 판자 사이 틈으로 엿본다.
 	<br><br>
 <</if>>
-<<if $exposed lte 0 or hasSexStat("exhibitionism", 5)>>
-	<<if $daily.dancepub is undefined>>
-		<<stripclubicon>><<link [[댄서로 일한다|Smuggler Pub Work Dance]]>><<set $dancestart to 1>><<set $daily.dancepub to 1>><<stress -4>><<tiredness 4>><</link>><<if $exposed gte 1>><<exhibitionismLabel 5>><<set $phase to "exhib">><<else>><<set $phase to "none">><</if>><<lstress>><<gtiredness>>
-		<br>
-	<<else>>
-		<span class="blue">오늘은 이미 여기서 춤을 췄다. 밀수꾼들이 들썩이고 있어서, 한 번 더 나서면 문제가 생길 것이다.</span>
-		<br>
-	<</if>>
-<</if>>
 <<if $exposed gte 1>>
+	<<if hasSexStat("exhibitionism", 5)>>
+		<<if $daily.dancepub is undefined>>
+			<<stripclubicon>><<link [[댄서로 일한다|Smuggler Pub Work Dance]]>><<set $dancestart to 1>><<set $daily.dancepub to 1>><<stress -4>><<tiredness 4>><</link>><<if $exposed gte 1>><<exhibitionismLabel 5>><<set $phase to "exhib">><<else>><<set $phase to "none">><</if>><<lstress>><<gtiredness>>
+			<br>
+		<<else>>
+			<span class="blue">오늘은 이미 여기서 춤을 췄다. 밀수꾼들이 들썩이고 있어서, 한 번 더 나서면 문제가 생길 것이다.</span>
+			<br>
+		<</if>>
+	<</if>>
 	<<if hasSexStat("exhibitionism", 5)>>
 		<<ind>><<link [[옷을 구걸한다 (0:01)|Smuggler Pub Beg Clothing Approach]]>><<set $phase to "show">><</link>><<if $daily.smugglerClothing is undefined>><<exhibitionismLabel 5>><</if>>
 		<br>
@@ -437,6 +437,13 @@
 		<<link [[다음|Smuggler Pub Wren Intro]]>><<run Memories.Wren.add("metPcAtSmugglerPub")>><</link>>
 		<br>
 	<<else>>
+		<<if $daily.dancepub is undefined>>
+			<<stripclubicon>><<link [[댄서로 일한다|Smuggler Pub Work Dance]]>><<set $dancestart to 1>><<set $daily.dancepub to 1>><<stress -4>><<tiredness 4>><</link>><<if $exposed gte 1>><<exhibitionismLabel 5>><<set $phase to "exhib">><<else>><<set $phase to "none">><</if>><<lstress>><<gtiredness>>
+			<br>
+		<<else>>
+			<span class="blue">오늘은 이미 여기서 춤을 췄다. 밀수꾼들이 들썩이고 있어서, 한 번 더 나서면 문제가 생길 것이다.</span>
+			<br>
+		<</if>>
 		<<if $landry.blackBox.location is "sewers" and !$landry.blackBox.pcHasBox and [undefined, "smugglers"].includes($landry.blackBox.guardedBy)>>
 			<<crimeicon "black box">><<link [[랜드리의 블랙박스를 찾는다|Smuggler Pub Box]]>><</link>>
 			<br>
@@ -714,7 +721,7 @@
 	당신은 무대를 떠난다. 공연에 <<if $dance.time gte 20>>녹초가 된<<else>>지친<</if>> 몸으로 잠시 숨을 고르며 팔다리를 쭉 편다. 피부 위의 땀이 식고, 당신은 몸을 가눈다.
 	<br><br>
 	
-	<<link [[`다음 (${getTimeString($dance.time)})`|Smuggler Pub]]>><<clotheson>><<endevent>><</link>>
+	<<link [[`다음 (${getTimeString($dance.time)})`|Smuggler Pub]]>><<clotheson>><<endevent>><<pass `$dance.time`>><<unset $dance.time>><</link>>
 <</if>>
 
 :: Smuggler Pub Work Dance Drink

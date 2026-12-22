@@ -1379,15 +1379,15 @@
 
 :: Brothel Shower Masturbation
 <<effects>><<set _enableSexToys to true>>
-<<if $masturbationstart is 1 || $masturbationstart is 2>>
+<<if $masturbationstart is 1>>
 	<<if hasSexStat("exhibitionism", 5)>>
-	누군가 당신을 보길 바라며, 당신은 목소리를 억누르거나 자신이 하는 일을 숨기려 하지 않는다. <<if $masturbationstart is 2>><<exhibitionismMessage 4>><</if>>
+		누군가 당신을 보길 바라며, 당신은 목소리를 억누르거나 자신이 하는 일을 숨기려 하지 않는다.<<exhibitionismMessage 4>>
 	<<elseif hasSexStat("exhibitionism", 4)>>
-	너무 자세히 보지만 않는다면, 방 안에 누가 있든 당신은 전혀 신경 쓰지 않는다. <<if $masturbationstart is 2>><<exhibitionismMessage 3>><</if>>
+		너무 자세히 보지만 않는다면, 방 안에 누가 있든 당신은 전혀 신경 쓰지 않는다.<<exhibitionismMessage 3>>
 	<<elseif hasSexStat("exhibitionism", 3)>>
-	이렇게 많은 사람들 곁에 있는 게 완전히 편하지는 않지만, 그들이 당신 쪽을 흘끗 보는 건 그리 걱정되지 않는다. <<if $masturbationstart is 2>><<exhibitionismMessage 2>><</if>>
+		이렇게 많은 사람들 곁에 있는 게 완전히 편하지는 않지만, 그들이 당신 쪽을 흘끗 보는 건 그리 걱정되지 않는다.<<exhibitionismMessage 2>>
 	<<else>>
-		당신은 다른 댄서들을 최대한 보지 않으려 하고, 아무도 당신 쪽을 보지 않길 바라며 자신이 하는 일을 숨긴다. <<if $masturbationstart is 2>><<exhibitionismMessage 1>><</if>>
+		당신은 다른 댄서들을 최대한 보지 않으려 하고, 아무도 당신 쪽을 보지 않길 바라며 자신이 하는 일을 숨긴다.<<exhibitionismMessage 1>>
 	<</if>>
 	<<set $masturbationstart to 0>>
 	<<set $masturbationstat += 1>>

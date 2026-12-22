@@ -1200,7 +1200,7 @@
 	<<edenFluidsCheck>>
 <</if>>
 
-<<if $edenCagedEscape and Time.hour gte 7>>
+<<if $edenCagedEscape and Time.hour gte 6>>
 	당신이 오두막으로 다가가자 에덴이 고개를 든다. <<He>>【은는】 당신을 보고는 화들짝 놀란다. "거기 있었군!" <<he>>【이가】 소리치며 당신에게 서둘러 다가온다. "이 말 안 듣는 걸레년, 넌 이제 큰일났어."
 	<br><br>
 

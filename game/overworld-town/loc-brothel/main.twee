@@ -1055,6 +1055,8 @@
 
 :: Brothel Dance Rape
 <<if $corruptionDancing is 2>>
+	<<set $enemyno to 0>>
+	<<run V.NPCList.forEach(npc => {if (npc.name) V.enemyno++})>>
 	<<unset $corruptionDancing>>
 	<<set $molestationstart to 0>>
 	<<consensual>>
@@ -1062,6 +1064,8 @@
 	<<neutral 1>>
 	<<maninit>>
 <<elseif $molestationstart is 1>>
+	<<set $enemyno to 0>>
+	<<run V.NPCList.forEach(npc => {if (npc.name) V.enemyno++})>>
 	<<unset $corruptionDancing>>
 	<<set $molestationstart to 0>>
 	<<controlloss>>
@@ -1876,18 +1880,22 @@
 :: Brothel Shower
 <<effects>><<set $location to "brothel">><<set $outside to 0>>
 
-<<if Time.dayState isnot "day" and Time.dayState isnot "dawn" and $rng % 3>>창관은 바빴고 샤워실도 마찬가지였다. 샤워기에서 숨이 멎을 듯한 얼음장 같은 찬물이 뿜어져 나온다. 당신은 찬물 샤워가 안 하는 것보다는 낫다고 생각하고, 그냥 씻는다.
+<<if Time.dayState isnot "day" and Time.dayState isnot "dawn" and $rng % 3>>
+	창관은 바빴고 샤워실도 마찬가지였다. 샤워기에서 숨이 멎을 듯한 얼음장 같은 찬물이 뿜어져 나온다. 당신은 찬물 샤워가 안 하는 것보다는 낫다고 생각하고, 그냥 씻는다.
 	<<larousal>>
 	<br><br>
-<<elseif Time.dayState isnot "night" and $rng % 2>>샤워기에서 숨이 멎을 듯한 얼음장 같은 찬물이 뿜어져 나온다. 누군가 뜨거운 물을 다 쓴 것 같다. 당신은 찬물 샤워가 안 하는 것보다는 낫다고 생각하고, 그냥 씻는다.
+<<elseif Time.dayState isnot "night" and $rng % 2>>
+	샤워기에서 숨이 멎을 듯한 얼음장 같은 찬물이 뿜어져 나온다. 누군가 뜨거운 물을 다 쓴 것 같다. 당신은 찬물 샤워가 안 하는 것보다는 낫다고 생각하고, 그냥 씻는다.
 	<<larousal>>
 	<br><br>
-<<else>>아직 뜨거운 물이 남아있어 안도한다.<</if>>
+<<else>>
+	아직 뜨거운 물이 남아있어 안도한다.
+<</if>>
 
 당신은 뽀드득 소리가 날 때까지 씻는다.<<wash>><<wearProp "soap">>
 <br><br>
 
-<<skinicon "masturbate">><<link [[자위한다|Brothel Shower Masturbation]]>><<set $masturbationstart to 2>><</link>>
+<<skinicon "masturbate">><<link [[자위한다|Brothel Shower Masturbation]]>><<set $masturbationstart to 1>><</link>>
 <br>
 
 <<getouticon>><<link [[나간다|Brothel Bathroom]]>><<clotheson>><</link>>

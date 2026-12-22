@@ -5785,10 +5785,12 @@
 	망가진 가죽 조각 옆에 서 있는 <<bhim>>【을를】 발견한다. 지갑이다.
 	<<cleareventpool>>
 
-	<<addinlineevent "wallet_condom" 0.1>>
-		<<wearProp "wallet condom">>
-		안에 콘돔이 있다. 당신은 <<beasttype>>【을를】 불안하게 쳐다본다.<<gcondoms 1>>
-	<</addinlineevent>>
+	<<if $settings.condomLevel isnot 0>>
+		<<addinlineevent "wallet_condom" 0.1>>
+			<<wearProp "wallet condom">>
+			안에 콘돔이 있다. 당신은 <<beasttype>>【을를】 불안하게 쳐다본다.<<gcondoms 1>>
+		<</addinlineevent>>
+	<</if>>
 
 	<<addinlineevent "wallet_empty" 1>>
 		<<wearProp "wallet empty">>

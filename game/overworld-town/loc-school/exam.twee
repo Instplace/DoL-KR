@@ -437,6 +437,7 @@
 
 		<<if _cheating>>
 			도렌은 종종 당신에게 등을 돌리고 있지만, <<his>> 동선은 예측할 수 없다.
+			<<person1>>
 			<<if $skulduggerysuccess is 1>>
 				<<He>>【은는】 언제든 돌아설 수 있지만, <span class="green">당신은 대담한 곁눈질로 옆자리 학생의 답안지를 읽는 데 성공한다.</span>
 				<<if $temple_calligraphy gte 11>>

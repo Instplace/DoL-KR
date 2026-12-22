@@ -41,7 +41,7 @@ Feb 2019
 	당신은 책을 무작위로 펼친다. 글씨가 마치 백 년 전에 쓰인 것 같다. 어떤 단어들은 우스꽝스럽고 이해하기 힘들다. 그 시절 사람들은 정말 이런 식으로 말했을까?
 	<br><br>
 <</if>>
-	<<link [[책을 치운다|$scarletExitPassage]]>><<handheldon>><<unset $scarletExitPassage>><</link>>
+<<link [[책을 치운다|$scarletExitPassage]]>><<handheldon>><<unset $scarletExitPassage>><</link>>
 
 /*indev scarlet book event. English: 300-399*/
 :: ScarletBook2
@@ -81,7 +81,7 @@ Feb 2019
 		나이 든 외로운 사람들을 위한 로맨스 소설 같다. 흥미롭지 않다.
 		<br><br>
 	<</if>>
-		<<link [[책을 덮는다|$scarletExitPassage]]>><<handheldon>><<unset $scarletExitPassage>><</link>>
+	<<link [[책을 덮는다|$scarletExitPassage]]>><<handheldon>><<unset $scarletExitPassage>><</link>>
 <</if>>
 
 /*indev scarlet book event. English 400-499*/
@@ -410,30 +410,30 @@ Feb 2019
 <<effects>>
 
 <<if $masturbationstart is 1>>
-방금 읽은 단어들이 머릿속에 맴돈다. 눈을 감았을 때 보이는 것을 더 이상 무시할 수 없다.
-<br>
-<<if Time.schoolDay>>
-	<<set $mouth to "disabled">>
-	<<if $schoolstate is "lunch" and hasSexStat("exhibitionism", 5)>>
-		방은 붐비지만, 당신은 더 이상 신경 쓰지 않는다. 그들이 당신을 볼 수는 있지만, 당신이 보는 것을 볼 수는 없다.
-		<<exhibitionismMessage 5>>
-	<<elseif $schoolstate is "early" and hasSexStat("exhibitionism", 3)>>
-		아직 아무도 없고, 이런 곳에 혼자 있다는 사실이 당신을 더욱 흥분시킨다.
-		<<exhibitionismMessage 3>>
-	<<elseif $schoolstate is "late" and hasSexStat("exhibitionism", 3)>>
-		이제 아무도 없고, 이런 곳에 혼자 있다는 사실이 당신을 더욱 흥분시킨다.
-		<<exhibitionismMessage 3>>
-	<<elseif hasSexStat("exhibitionism", 4)>>
-		주변에 몇몇 사람들이 있다. 그들이 알아챌지 궁금해진다.
-		<<exhibitionismMessage 4>>
+	방금 읽은 단어들이 머릿속에 맴돈다. 눈을 감았을 때 보이는 것을 더 이상 무시할 수 없다.
+	<br>
+	<<if Time.schoolDay>>
+		<<set $mouth to "disabled">>
+		<<if $schoolstate is "lunch" and hasSexStat("exhibitionism", 5)>>
+			방은 붐비지만, 당신은 더 이상 신경 쓰지 않는다. 그들이 당신을 볼 수는 있지만, 당신이 보는 것을 볼 수는 없다.
+			<<exhibitionismMessage 5>>
+		<<elseif $schoolstate is "early" and hasSexStat("exhibitionism", 3)>>
+			아직 아무도 없고, 이런 곳에 혼자 있다는 사실이 당신을 더욱 흥분시킨다.
+			<<exhibitionismMessage 3>>
+		<<elseif $schoolstate is "late" and hasSexStat("exhibitionism", 3)>>
+			이제 아무도 없고, 이런 곳에 혼자 있다는 사실이 당신을 더욱 흥분시킨다.
+			<<exhibitionismMessage 3>>
+		<<elseif hasSexStat("exhibitionism", 4)>>
+			주변에 몇몇 사람들이 있다. 그들이 알아챌지 궁금해진다.
+			<<exhibitionismMessage 4>>
+		<</if>>
+	<<elseif hasSexStat("exhibitionism", 2)>>
+		도서관의 어두운 복도는 텅 비고 조용하다. 심장 박동이 빨라지는 것을 들을 수 있을 것만 같다.
+		<<exhibitionismMessage 2>>
 	<</if>>
-<<elseif hasSexStat("exhibitionism", 2)>>
-	도서관의 어두운 복도는 텅 비고 조용하다. 심장 박동이 빨라지는 것을 들을 수 있을 것만 같다.
-	<<exhibitionismMessage 2>>
-<</if>>
-<<set $masturbationstart to 0>>
-<<set $masturbationstat += 1>>
-<<masturbationstart>>
+	<<set $masturbationstart to 0>>
+	<<set $masturbationstat += 1>>
+	<<masturbationstart>>
 <</if>>
 
 <<masturbationeffects>>

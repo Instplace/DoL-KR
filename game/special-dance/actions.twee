@@ -1,3 +1,4 @@
+
 :: Widgets Dance Actions [widget]
 
 <<widget "danceactions">>
@@ -501,6 +502,7 @@
 					<</if>>
 					<<money $dance.tip _tipSource>>
 				<</if>>
+				<br><br>
 			<</if>>
 			<<if $dance.totalTip gt 0>>
 				당신은 $dance.time분 동안 춤을 춰서 이번 공연에서 <<printmoney $dance.totalTip>>【을를】 벌었다.

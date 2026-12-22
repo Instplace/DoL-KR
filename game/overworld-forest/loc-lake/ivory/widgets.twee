@@ -1201,7 +1201,7 @@
 <<widget "rescueWraith">>
 	<<if $alarm is 1>>
 		<<if $location is "forest">>
-			<<if $forest lte gwylanForestRescueRange() and (!$gwylan.rescue?.failed.includes("Wraith") or gwylanCanRescueFromWraith() and $passage is "Wraith Caught")>>
+			<<if $forest lte gwylanForestRescueRange() and (!$gwylan?.rescue?.failed.includes("Wraith") or gwylanCanRescueFromWraith() and $passage is "Wraith Caught")>>
 				<<if gwylanCanRescueFromWraith() and $passage is "Wraith Caught">>
 					<<set $rescue to 1>>
 					<span class="forest-green">근처 나무들 사이에서 바스락거리는 소리가 들린다.</span>

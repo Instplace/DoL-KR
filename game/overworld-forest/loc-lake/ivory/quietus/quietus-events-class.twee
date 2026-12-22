@@ -1,3 +1,4 @@
+
 :: Quietus Maths River Intro
 당신은 수학 교실에 들어가 학생들이 줄지어 들어오는 가운데 빈자리에 앉는다.
 <br><br>
@@ -944,6 +945,9 @@
 "고글 써라." <<quietusScienceTeacher "he">>【이가】 <<quietusScienceTeacher "his">> 머리 위에 얹은 고글을 톡톡 치며 말한다. "내가 허락하기 전에는 아무도 버너에 손대지 마."
 <br><br>
 
+<<TheStudious>>【이가】 실험대 사이를 오가며 고글을 나눠 준다. "내 조교다." 과학 교사가 말한다. "내가 바쁘면 <<nnpc_him "Sirris">>에게 물어봐라."
+<br><br>
+
 <<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
 <br>
 
@@ -1000,7 +1004,7 @@
 학생들이 분젠 버너에 불을 붙이자 실험실 곳곳에서 점화 소리가 딸깍거린다. 당신은 노란 불꽃이 푸른 원뿔로 바뀔 때까지 조절 고리를 돌린다.
 <br><br>
 
-과학 교사가 당신의 실험대 뒤를 지나가며 버너를 흘깃 보고는 짧게 고개를 끄덕이고 지나간다.
+<<theStudious>>【이가】 당신의 실험대 뒤를 지나가며 버너를 흘깃 보고는 엄지를 치켜세운 뒤 지나간다.
 <<if $quietus.company.eden>>
 	<<if $quietus.edenDissociating>>
 		<<TheStoic>>【은는】 멍하니 불꽃을 바라본다.
@@ -1163,7 +1167,7 @@
 "앞을 봐라." 과학 교사가 시연대 위 유리 수조의 물에 회색 알갱이 하나를 떨어뜨리며 말한다.
 <br><br>
 
-금속이 수면 위를 지지직 내달리며 흰 증기를 길게 끌다가 퐁 하고 사라진다. 당신은 관찰한 내용을 활동지에 적는다.
+금속이 수면 위를 지지직 내달리며 흰 증기를 길게 끌다가 퐁 하고 사라진다. 교실 한쪽에서 <<theStudious>>【이가】 박수를 치다가 이상하다는 눈초리를 받는다. 당신은 관찰한 내용을 활동지에 적는다.
 <br><br>
 
 <<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
@@ -2344,42 +2348,19 @@
 <br>
 
 
-:: Quietus History Sirris Presentation
-<<generates1>><<generates2>>
+:: Quietus History Bailey Whisper
+<<generates1>>
 
-교실 앞에서 <<theStudious>>【이가】 발표를 마치고 <<nnpc_his "Sirris">> 메모 카드를 내려놓는다.
+윈터가 분필로 칠판을 톡톡 두드린다. "조약이 맺어진 해를 말해 줄래?" <<nnpc_He "Winter">>【이가】 곧장 <<theFlinty>>【을를】 바라본다.
 <br><br>
 
-"훌륭하다." 윈터가 학급 쪽으로 돌아선다. "이 발표를 잘 봐 두고, 각자의 보고서에 참고하도록."
+<<TheFlinty>>【은는】 <<nnpc_his "Bailey">> 텅 빈 필기를 내려다보며 인상을 쓴다. <<nnpc_He "Bailey">>【은는】 허리를 곧게 펴더니 지난 세기의 아무 날짜나 불쑥 내뱉는다.
 <br><br>
 
-"감사합니다." <<theStudious>>【이가】 미소 지으며 말한다. <<nnpc_He "Sirris">>【은는】 종이를 챙겨 자리로 걸어간다.
+윈터가 한숨을 쉬며 고개를 젓는다. "아니야. 그 단원을 다시 보고 와." <<nnpc_He "Winter">>【은는】 다시 칠판 쪽으로 돌아선다.
 <br><br>
 
-당신 뒤에서 <<person1>><<person>>【이가】 <<person2>><<person>>에게 몸을 기울인다. "야, 종교 가진 부모가 억지로 신전에 끌고 가고 그러는 건 상상도 못 하겠다."
-<br><br>
-
-"뭐, 시리스는 괜찮을 수도 있지." <<person2>><<person>>【이가】 낮게 되받는다. "가고 싶어서 가는 걸 수도 있고. 나야 모르지."
-<br><br>
-
-윈터가 작은 수첩을 펴서 짧게 한 줄 적고는 탁 덮는다.
-<br><br>
-
-<<link [[다음|Quietus Lesson]]>><<endevent>><</link>>
-<br>
-
-
-:: Quietus History Bailey Sirris
-윈터가 분필로 칠판을 톡톡 두드린다. "조약이 체결된 연도를 말해 보도록." <<nnpc_He "Winter">>【은는】 <<theFlinty>>【을를】 똑바로 쳐다본다.
-<br><br>
-
-<<TheFlinty>>【은는】 텅 빈 <<nnpc_his "Bailey">> 필기를 내려다보며 인상을 쓴다. <<nnpc_He "Bailey">>【은는】 허리를 곧게 펴고 지난 세기의 아무 연도나 불쑥 내뱉는다.
-<br><br>
-
-윈터가 한숨을 쉬며 고개를 젓는다. "틀렸다. 그 장을 다시 읽어 봐." <<nnpc_He "Winter">>【은는】 다시 칠판으로 돌아선다.
-<br><br>
-
-몇 자리 건너에서 <<theStudious>>【이가】 몸을 앞으로 숙인다. <<nnpc_He "Sirris">>【은는】 올바른 연도와 군주의 이름을 숨죽여 속삭인다.
+몇 자리 건너에서 <<person1>><<person>>【이가】 몸을 앞으로 숙인다. <<He>>【은는】 숨죽인 목소리로 정확한 연도와 군주의 이름을 속삭인다.
 <br><br>
 
 <<link [[다음|Quietus Lesson]]>><<endevent>><</link>>

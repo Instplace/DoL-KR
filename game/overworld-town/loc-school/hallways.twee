@@ -1678,7 +1678,7 @@
 	<<else>>
 		세게 한 대 맞자 당신은 앞으로 쏠린다.<<gpain>><<pain 4>>
 		<br><br>
-		"좋은 생각이야." 첫 번째 사람이 웃는다. "<<him>>【을를】 도와주자!" 또 한 대, 그리고 또 한 대, 마침내 당신은 반대편으로 밀려나간다.<<gpain>><<pain 4>><<gtrauma>><<trauma 6>><<gstress>><<stress 6>>
+		"좋은 생각이야." 첫 번째 사람이 웃는다. "<<phim>>【을를】 도와주자!" 또 한 대, 그리고 또 한 대, 마침내 당신은 반대편으로 밀려나간다.<<gpain>><<pain 4>><<gtrauma>><<trauma 6>><<gstress>><<stress 6>>
 		<br><br>
 
 		<<link [[다음|School Rear Courtyard]]>><<endevent>><<set $eventskip to 1>><</link>>

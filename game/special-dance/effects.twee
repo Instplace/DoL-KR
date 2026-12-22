@@ -1,3 +1,4 @@
+
 :: Widgets Dance Effects [widget]
 
 <<widget "danceeffects">>
@@ -1751,6 +1752,7 @@
 							<</if>>
 							<<money $dance.tip _tipSource>>
 						<</if>>
+						<br><br>
 					<</if>>
 				<</if>>
 			<</if>>
