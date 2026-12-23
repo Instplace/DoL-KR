@@ -465,7 +465,7 @@
 			<<radiooutfits>>
 			<br><br>
 
-			<<link [[다음|Avery Valentines Missed Intro]]>><<unset $avery_valentines_missed>><<set $avery_valentines.missed_approach to true>><</link>>
+			<<link [[다음|Avery Valentines Missed Intro]]>><<bedclotheson "Mansion Bed">><<unset $avery_valentines_missed>><<set $avery_valentines.missed_approach to true>><</link>>
 			<br>
 
 		<<elseif _avery_interrupt is "valentines_ready">>

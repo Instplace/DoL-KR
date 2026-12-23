@@ -4502,6 +4502,8 @@
 <<run Memories.Gwylan.add("loveInterest")>>
 <<loveInterestAdd "Gwylan">>
 <br><br>
+<<loveInterestSelection>>
+<br>
 
 <<if $yearningScore gt 0>>
 	<<npcincr Gwylan dom $yearningScore>>

@@ -3317,6 +3317,8 @@ and !$robin.room.pcJustLeft and $robin.crossdressingStory.step is 2 and C.npc.Ro
 <<if $exposedRaw gte 1>>
 	<<nnpc_He "Bailey">>【이가】 당신을 잠시 훑어본다. "옷 입어." <<nnpc_he "Bailey">>【이가】 말한다. <<nnpc_He "Bailey">>【은는】 <<nnpc_his "Bailey">> 손가락을 튕긴다. "지금 당장."
 	당신은 서둘러 이전에 입고 있던 옷을 입는다. <<bedclotheson "bed">>
+<<else>>
+	<<storeon "bed" "wardrobe">><<set $wear_outfit to "none">>
 <</if>>
 <br><br>
 

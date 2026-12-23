@@ -411,7 +411,7 @@
 <<effects>>
 <<ejaculation>>
 <<if $enemyanger gte ($enemyangermax / 5) * 3>>
-	"이 일에 대해 누구에게든 말하기만 해봐." 떠나기 전, <<he>>【은는】 만약을 위해 당신에게 침을 뱉는다.
+	"이 일에 대해 누구에게든 <i>감히</i> 말하기만 해봐." 떠나기 전, <<he>>【은는】 만약을 위해 당신에게 침을 뱉는다.
 	<br><br>
 	<<faceejacstat>><<ejacstat>><<set $hygiene += 500>><<bodyliquid "face" "goo">>
 <<elseif $enemyanger gte 1>>
@@ -738,7 +738,7 @@
 <<if $enemyarousal gte $enemyarousalmax>>
 	<<ejaculation>>
 	<<if $enemyanger gte ($enemyangermax / 5) * 3>>
-		"이 일에 대해 누구에게든 말하기만 해봐." 떠나기 전, <<he>>【은는】 만약을 위해 당신에게 침을 뱉는다.
+		"이 일에 대해 누구에게든 <i>감히</i> 말하기만 해봐." 떠나기 전, <<he>>【은는】 만약을 위해 당신에게 침을 뱉는다.
 		<br><br>
 		<<faceejacstat>><<ejacstat>><<set $hygiene += 500>><<bodyliquid "face" "goo">>
 	<<elseif $enemyanger gte 1>>

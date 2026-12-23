@@ -1957,7 +1957,12 @@
 <</silently>><<print _text_output>><</widget>>
 
 <<widget "spouse">><<silently>>
-	<<if maleChance($pronoun) gte random(1,100)>>
+	<<set $_male to maleChance($pronoun)>>
+	<<if $_male is 0>>
+		<<set _text_output to "wife">>
+	<<elseif $_male is 100>>
+		<<set _text_output to "husband">>
+	<<elseif $_male gte random(1,99)>>
 		<<set _text_output to ($pronoun is "m" ? "남편" : "아내")>>
 	<<else>>
 		<<set _text_output to ($pronoun is "m" ? "아내" : "남편")>>
@@ -1965,7 +1970,12 @@
 <</silently>><<print _text_output>><</widget>>
 
 <<widget "partner">><<silently>>
-	<<if maleChance($pronoun) gte random(1,100)>>
+	<<set $_male to maleChance($pronoun)>>
+	<<if $_male is 0>>
+		<<set _text_output to "girlfriend">>
+	<<elseif $_male is 100>>
+		<<set _text_output to "boyfriend">>
+	<<elseif $_male gte random(1,100)>>
 		<<set _text_output to ($pronoun is "m" ? "남자친구" : "여자친구")>>
 	<<else>>
 		<<set _text_output to ($pronoun is "m" ? "여자친구" : "남자친구")>>

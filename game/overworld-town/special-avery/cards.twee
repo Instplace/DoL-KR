@@ -1446,6 +1446,8 @@
         <<unset $avery_li_notif>>
         <<loveInterestAdd "Avery">>
         <br><br>
+		<<loveInterestSelection>>
+		<br>
     <</if>>
 
     <<link [[다음|Orphanage]]>><<avery_cards_end>><<endevent>><</link>>

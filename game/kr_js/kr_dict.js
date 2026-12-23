@@ -1178,6 +1178,7 @@ window.KR.dict = {
   "leopard panties": "표범무늬 팬티",
   "slip shorts": "슬립 쇼츠",
   "body shirt": "바디 셔츠",
+  "body shirt bottom": "바디 셔츠 하의",
   "reverse bunny suit bottom": "리버스 바니 슈트 하의",
   "leopard bra": "표범무늬 브래지어",
   "leopard camisole": "표범무늬 캐미솔",

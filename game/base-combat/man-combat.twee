@@ -1507,7 +1507,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 <</widget>>
 
 <<widget "combat-hand-on-lube">>
-	<<if $NPCList[_n].penis is "vaginaentrance" and $player.bodyliquid.vaginaoutside.goo lt 5>>
+	<<if $NPCList[_n].penis is "vaginaentrance" and $player.bodyliquid.vaginaoutside.goo lt 5 and !playerChastity("vagina")>>
 			<<He>>【이가】 <<print _args[0] is "left" ? "왼손" : "오른손">>에 든 윤활제 병을 쥐어짜, <span class="pink">당신의 <<pussy>>【을를】 끈적한 액체로 뒤덮는다.</span>
 			<<neutral 10 _n>><<bodyliquid "vaginaoutside" "goo">>
 	<<elseif $NPCList[_n].penis is "anusentrance" and $player.bodyliquid.bottom.goo lt 5>>
@@ -1522,7 +1522,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 	<<elseif $NPCList[_n].vagina is "otheranusentrance" and $player.bodyliquid.penis.goo lt 5>>
 			<<He>>【이가】 <<print _args[0] is "left" ? "왼손" : "오른손">>에 든 윤활제 병을 쥐어짜, <span class="pink">당신의 <<penis>>【을를】 끈적한 액체로 뒤덮는다.</span>
 			<<neutral 10>><<bodyliquid "penis" "goo">>
-	<<elseif ($NPCList[_n].penis is "vaginaentrancedouble" or $NPCList[_n].penis is "vaginaimminentdouble") and $player.bodyliquid.vaginaoutside.goo lt 5>>
+	<<elseif ($NPCList[_n].penis is "vaginaentrancedouble" or $NPCList[_n].penis is "vaginaimminentdouble") and $player.bodyliquid.vaginaoutside.goo lt 5 and !playerChastity("vagina")>>
 			<<He>>【이가】 <<print _args[0] is "left" ? "왼손" : "오른손">>에 든 윤활제 병을 쥐어짜, <span class="pink">당신의 <<pussy>>【을를】 끈적한 액체로 뒤덮는다.</span>
 			<<neutral 10>><<bodyliquid "vaginaoutside" "goo">>
 	<<elseif ($NPCList[_n].penis is "anusentrancedouble" or $NPCList[_n].penis is "anusimminentdouble") and $player.bodyliquid.bottom.goo lt 5>>

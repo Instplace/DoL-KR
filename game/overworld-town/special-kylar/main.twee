@@ -1964,6 +1964,8 @@
 
 <<loveInterestAdd "Kylar" "consensual">>
 <br><br>
+<<loveInterestSelection>>
+<br>
 <<link [[다음|Kylar Orphanage Cuddle 2]]>><<set $phase to 1>><</link>>
 
 :: Kylar Orphanage Cuddle Berate

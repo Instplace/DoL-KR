@@ -65,6 +65,8 @@
 
 		<<loveInterestAdd "Whitney">>
 		<br><br>
+		<<loveInterestSelection>>
+		<br>
 
 		<<endevent>>
 		<<destinationeventend>>

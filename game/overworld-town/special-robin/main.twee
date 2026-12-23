@@ -3675,6 +3675,8 @@
 
 <<loveInterestAdd "Robin">>
 <br><br>
+<<loveInterestSelection>>
+<br>
 
 <<robinoptions>>
 

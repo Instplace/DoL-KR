@@ -948,10 +948,6 @@
 		<br>
 		지금 연인<<if $awarelevel gte 2>>들<</if>>【을를】 바꿀 수 있고, 나중에 "태도" 메뉴에서 바꿀 수도 있습니다.
 		</span>
-		<br><br>
-		<<if !_skipLoveInterestSelection>>
-			<<loveInterestSelection>>
-		<</if>>
 	<</if>>
 <</widget>>
 
@@ -959,7 +955,7 @@
 	<div class="loveInterestSelection">
 		<<run window.foldoutStates && delete window.foldoutStates._loveInterestSelection>>
 		<<foldout false "_loveInterestSelection">>
-			<div class="gold bold"><img class="loveInterestSelectionIcon" src="img/ui/sym-love.png"> 연인 관리</div>
+			<div class="gold bold"><<if $options.images is 1>><img class="loveInterestSelectionIcon" src="img/ui/sym-love.png"><</if>> 연인 관리</div>
 			<div id="loveInterest" class="loveInterestSelectionContent"></div>
 		<</foldout>>
 	</div>
@@ -994,7 +990,6 @@
 
 <<widget "debugUnlockAllLoveInterests">>
 	/* Debug widget that unlocks all love interests  */
-	<<set _skipLoveInterestSelection to true>>
 	<<for _li range setup.loveInterestNpc>>
 		<<npc _li>> /* Declares the LI */
 

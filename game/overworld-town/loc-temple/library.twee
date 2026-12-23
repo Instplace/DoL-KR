@@ -525,9 +525,9 @@
 	<<if currentSkillValue("handskill") gte random(_temple_calligraphy_difficulty_min, $temple_calligraphy_difficulty)>>
 		더 읽기 쉬운 낱말로 더 알쏭달쏭한 낱말을 풀어 가며 글을 베낀다.
 		<br><br>
-		지나가던 <<monk>>【이가】 당신의 작업을 보고 혼자만 아는 농담이라도 떠올린 듯 미소 짓는다. <<person2>>"<<His>> 글씨는 요즘 더 엉망이에요." <<he>>【이가】 말한다. "믿기지 않겠지만요. <span class="green">잘했습니다.</span>"<<gcalligraphy>>
+		지나가던 <<monk>>【이가】 당신의 작업을 보고 혼자만 아는 농담이라도 떠올린 듯 미소 짓는다. <<person2>>"<<His>> 글씨는 요즘 더 엉망이에요." <<person1>><<he>>【이가】 말한다. "믿기지 않겠지만요. <span class="green">잘했습니다.</span>"<<gcalligraphy>>
 		<br><br>
-		<<person1>><<He>>【은는】 더 말하려고 입을 열지만, 다른 <<monk>>【이가】 <<him>>【을를】 조용히 시킨다.
+		<<He>>【은는】 더 말하려고 입을 열지만, 다른 <<monk>>【이가】 <<him>>【을를】 조용히 시킨다.
 		<br><br>
 		<<link [[다음|Temple Scriptorium]]>><<set $temple_calligraphy to 5>><<unset $temple_calligraphy_difficulty>><<endevent>><</link>>
 		<br>

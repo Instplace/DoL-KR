@@ -1,3 +1,4 @@
+
 :: Widgets speech-SYDNEY [widget]
 <<widget "speech-sydney">>
 	<<set _npc_speech to true>>
@@ -642,19 +643,19 @@
 	<<switch _sydneyStatus>>
 		<<case "pure" "pureLust">>
 			<<if $enemyarousal gte ($enemyarousalmax / 5) * 4>>
-				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechChoke or $speechFaceSit>>
+				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechFaceSit>>
 					<<addSpeechLine "oral">>
 						<<He>>【은는】 간신히 말을 잇는다. "아... 뭔가 나올 것 같아..."
 					<</addSpeechLine>>
 				<</if>>
 			<<elseif $enemyarousal gte ($enemyarousalmax / 5) * 2>>
-				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechChoke or $speechFaceSit>>
+				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechFaceSit>>
 					<<addSpeechLine "oral">>
 						<<He>>【은는】 말한다. "기분이 이상해지기 시작했어..."
 					<</addSpeechLine>>
 				<</if>>
 			<<else>>
-				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechChoke or $speechFaceSit>>
+				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechFaceSit>>
 					<<addSpeechLine "oral">>
 						<<He>>【은는】 꺄르륵 웃는다. "이거 간지러워!"
 					<</addSpeechLine>>
@@ -662,19 +663,19 @@
 			<</if>>
 		<<case "corrupt" "corruptLust">>
 			<<if $enemyarousal gte ($enemyarousalmax / 5) * 4>>
-				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechChoke or $speechFaceSit>>
+				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechFaceSit>>
 					<<addSpeechLine "oral">>
 						<<He>>【은는】 신음하며 당신의 뒤통수를 붙잡는다. "거의 다 왔어! 준비됐어?"
 					<</addSpeechLine>>
 				<</if>>
 			<<elseif $enemyarousal gte ($enemyarousalmax / 5) * 2>>
-				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechChoke or $speechFaceSit>>
+				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechFaceSit>>
 					<<addSpeechLine "oral">>
 						<<He>>【은는】 말한다. "더 강하게 핥아줘."
 					<</addSpeechLine>>
 				<</if>>
 			<<else>>
-				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechChoke or $speechFaceSit>>
+				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechFaceSit>>
 					<<addSpeechLine "oral">>
 						<<He>>【은는】 말한다. "아래에서 보니까 너무 귀엽네."
 					<</addSpeechLine>>
@@ -682,7 +683,7 @@
 			<</if>>
 		<<default>>
 			<<if $enemyarousal gte ($enemyarousalmax / 5) * 4>>
-				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechChoke or $speechFaceSit>>
+				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechFaceSit>>
 					<<addSpeechLine "oral">>
 						<<He>>【은는】 간신히 말을 잇는다. "나... 갈 것 같아...!"
 					<</addSpeechLine>>
@@ -694,7 +695,7 @@
 					<</addSpeechLine>>
 				<</if>>
 			<<else>>
-				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechChoke or $speechFaceSit>>
+				<<if $speechMouthNPCVagina or $speechAnalLick or $speechAnalKiss or $speechMouthNPCAnus or $speechFaceSit>>
 					<<addSpeechLine "oral">>
 						<<He>>【은는】 말한다. "네 혀는 너무 따뜻해."
 					<</addSpeechLine>>

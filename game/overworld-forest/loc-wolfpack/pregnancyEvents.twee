@@ -508,10 +508,13 @@
 	<</if>>
 	<<if hasSexStat("deviancy", 3)>>
 		<<loveInterestAdd "Black Wolf">>
+		<br><br>
+		<<loveInterestSelection>>
+		<br>
 	<<else>>
 		<span class="blue">당신은 <<beasttype>>【이가】 좋은 연인이 될 수 있을지 확신할 수 없습니다...</span>
+		<br><br>
 	<</if>>
-	<br><br>
 	<<joinWolfPack>>
 	<<specialClothesUnlock "item" "loincloth">>
 <</if>>

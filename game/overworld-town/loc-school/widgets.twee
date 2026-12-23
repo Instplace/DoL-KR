@@ -1876,7 +1876,8 @@
 			<</if>>
 		<</if>>
 		<br><br>
-		<<integritycheck>>
+		<<integritycheck>><<exposure>>
+		<br>
 		<<link [[다음|English Lesson]]>><<towelup>><<endevent>><</link>>
 		<br>
 	<</addinlineevent>>
@@ -2634,6 +2635,8 @@
 					<<set $kylar.school.englishSeat to "willMoveNextToPc">>
 					<<loveInterestAdd "Kylar">>
 					<br><br>
+					<<loveInterestSelection>>
+					<br>
 
 					<<set $kylar.school.englishClassStatus to "absent">>
 				<</if>>

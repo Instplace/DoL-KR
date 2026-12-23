@@ -2463,13 +2463,16 @@
 	<br><br>
 	<<loveInterestAdd "Sydney">>
 	<<set $sydneyromance to 1>>
+	<br><br>
+	<<loveInterestSelection>>
+	<br>
 <<else>> /* joke */
 	<<set $sydneySeen.pushUnique("kiss joke")>>
 	<<set $sydney.heartbroken to 7>>
 	<<set $daily.sydney.punish to 1>>
 	"아..." <<He>>【이가】 상처받은 듯 자신의 입술을 만진다. "죄송해요, 가봐야겠네요." <<His>> 목소리가 떨린다. 시드니는 당신을 정원에 홀로 남겨두고 떠난다.
+	<br><br>
 <</if>>
-<br><br>
 
 <<link [[다음|Temple]]>><<endevent>><<set $eventskip to 1>><</link>>
 <br>

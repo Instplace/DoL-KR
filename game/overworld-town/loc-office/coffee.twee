@@ -1,3 +1,4 @@
+
 :: Office Coffee Start
 <<if $avery_fate is "ascended">><<location "avery_skyscraper">><<else>><<location "office">><</if>><<effects>><<wearProp "paper sheet">>
 당신은 <<checkfloor>>【으로로】 가서 고객인 <<generate1>><<person1>><<person>>【와과】 이야기한다. <<He>>【이가】 당신에게 음료 주문 목록을 건네준다.
@@ -26,13 +27,13 @@
 :: Office Coffee Pond
 <<effects>><<wearProp "travel cup">>
 당신의 엘리베이터는 <<checkfloor>>【와과】 로비 사이의 거의 모든 층에 멈춘 후 지연된다.
-<br>
+<br><br>
 마침내 도착했을 때, 당신은 커피숍으로 달려가다가 실수로 한 직원과 부딪힌다.
-<br>
+<br><br>
 
 <<if dangerEvent(1, 8000, 300*$officeFloor)>>
 	그 직원은 화를 내며 당신을 잉어 연못으로 밀어버린다!
-	<br>
+	<br><br>
 	소란에 작은 구경꾼 무리가 모였지만, 아무도 당신을 도우러 달려오지 않는다.
 	<br><br>
 
@@ -51,7 +52,7 @@
 	<</if>>
 <<else>>
 	"제가 정말 칠칠치 못했네요! 용서해 주세요." 그 직원이 힘없는 미소를 지으며 사과한다.
-	<br>
+	<br><br>
 	당신은 커피숍으로 가서 주문한다. 몇 분 후, 바리스타가 당신을 부르고, 당신은 주문한 것을 가지고 고객에게 돌아간다.
 	<br><br>
 	<<link [[다음|Office Coffee End]]>><</link>>

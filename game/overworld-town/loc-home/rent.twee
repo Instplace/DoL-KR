@@ -502,7 +502,7 @@
 
 		<<link [[다음 (0:30)|Eden Caged Intro]]>><<pass 30>><<set $phase to 2>><</link>>
 		<br>
-	<<elseif edenFreedomStatus() gte 1>>
+	<<elseif edenFreedomStatus() gte 1 or (edenFreedomStatus() is -1 and $syndromeeden)>>
 		"널 믿었어." 에덴이 당신의 결박을 끊으며 말한다. 당신은 바닥에 무더기처럼 쓰러진다.
 		내 말을 듣지 않으면 이렇게 되는 거야. 널 보호하기 위해서라고." <<He>>【은는】 당신을 일으켜 세운다. "집에 가자."
 		<br><br>

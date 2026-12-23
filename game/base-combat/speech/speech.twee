@@ -1,3 +1,4 @@
+
 :: Widgets Speech [widget]
 <<widget "cumspeech">>
 	<<rng>>
@@ -595,7 +596,7 @@
 			<<if $player.breastsize lte 0>>
 				<<He>>【은는】 막 드러난 당신의 <<breasts>>【을를】 ?admires. "납작하다고 부끄러워할 거 없어, 이거 진짜 귀여우니까."
 			<<elseif $player.breastsize lte 1>>
-				<<He>>【은는】 막 드러난 당신의 <<breasts>>【을를】 ?admires. "발육 중인 가슴만큼 끝내주는 것도 없지. 엄청 음탕하고 귀엽네."
+				<<He>>【은는】 막 드러난 당신의 <<breasts>>【을를】 ?admires. "작은 가슴만큼 끝내주는 것도 없지. 엄청 음탕하고 귀엽네."
 			<<elseif $player.breastsize lte 2>>
 				<<He>>【은는】 막 드러난 당신의 <<breasts>>【을를】 ?admires. "네 쪼그만 젖가슴은 정말 음탕하군."
 			<<elseif $player.breastsize lte 4>>

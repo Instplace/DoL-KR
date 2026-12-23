@@ -851,9 +851,9 @@
 :: Mansion Housework Pool Angry
 <<effects>>
 
-<<if $speech_disable is "meek">>
+<<if $speech_attitude is "meek">>
 	"청소하는 중이었어요." 당신이 말한다. "그냥 일하게 해주세요."
-<<elseif $speech_disable is "bratty">>
+<<elseif $speech_attitude is "bratty">>
 	"하던 일이 있었는데," 당신이 말한다. "다음에 수영장 근처에서 볼일 볼 땐 발밑 조심하는 게 좋을 거예요."
 <<else>>
 	"제가 당신을 그렇게 수영장으로 밀어버리면 기분이 어떻겠어요?" 당신이 묻는다.
@@ -879,9 +879,9 @@
 :: Mansion Housework Pool Apologise
 <<effects>>
 
-<<if $speech_disable is "meek">>
+<<if $speech_attitude is "meek">>
 	"용서해주세요." 당신이 말한다. "당신이 즐거웠으면 좋겠어요! 그냥 놀랐을 뿐이에요."
-<<elseif $speech_disable is "bratty">>
+<<elseif $speech_attitude is "bratty">>
 	"네, 네." 당신이 말한다. "저기요. 미안해요. 그냥 갑자기 놀라서 그랬어요."
 <<else>>
 	"미안해요." 당신이 말한다. "당신이 즐기는 건 당연하죠. 그냥 놀랐을 뿐이에요."
@@ -899,9 +899,9 @@
 :: Mansion Housework Pool Argue
 <<effects>>
 
-<<if $speech_disable is "meek">>
+<<if $speech_attitude is "meek">>
 	"다음엔 경고라도 해줘요." 당신이 말한다. "당신을 위해 청소하고 있잖아요!"
-<<elseif $speech_disable is "bratty">>
+<<elseif $speech_attitude is "bratty">>
 	"어쩌면 당신을 두들겨 패는 걸로 재미를 볼 수도 있겠네요." 당신이 말한다.
 <<else>>
 	"혼자서도 재미있게 놀 수 있잖아요." 당신이 말한다. "저는 빼주세요."

@@ -1539,6 +1539,8 @@
 <<loveInterestAdd "Sydney">>
 <<set $sydneyromance to 1>>
 <br><br>
+<<loveInterestSelection>>
+<br>
 <<if C.npc.Kylar.state is "active" and Weather.precipitation isnot "none" and $schoolstate is "lunch" and !$daily.kylar.attackedLeightonForPc>>
 	<span class="red">카일라가 도서관 건너편에서 공포에 질린 채 쳐다본다.</span> <<gggksuspicion>><<npcincr Kylar rage 10>>
 	<br><br>
@@ -2175,21 +2177,23 @@
 		<<default>>
 			시드니는 신음을 삼킨다. <<He>>【은는】 무언가 말하려는 듯하지만, 대신 천천히 <<himself>>【을를】 낮추고 <<his>> 다리를 벌린다.
 	<</switch>>
-	당신은 계속 몰아붙이며, <<if C.npc.Sydney.gender is "m">><<his>> 자지를 단단히 붙잡고 <<his>> 자지를 주무른다. 점점 더 세게 귀두를 문지르기 시작한다<<else>><<his>> 보지를 문지르다가, 조심스럽게 손가락 하나를 밀어 넣는다<</if>>,
-	<<switch _sydneyStatus>>
-		<<case "pure">>
-			<<him>>에게서 혼란스러운 신음이 터져 나온다. "이... 이 느낌은..."
-		<<case "pureLust">>
-			그에 <<him>>에게서 당혹스러운 신음이 새어 나온다. "그... 그 느낌이..." <<He>>【은는】 본능적으로 당신의 움직임에 맞춰 몸을 움직이기 시작하고, 더는 <<his>> 신음을 숨기려 하지 않는다. 곧 갈 것 같다.
-		<<case "neutralLust">>
-			<<him>>【이가】 신음하게 만들며, <<he>>【은는】 본능적으로 당신의 움직임에 맞춰 몸을 움직인다. <<hes>> 거의 다 온 것 같다.
-		<<case "corrupt">>
-			<<him>>【이가】 신음하게 만들며, <<he>>【은는】 당신의 움직임에 맞춰 몸을 움직인다.
-		<<case "corruptLust">>
-			<<him>>【이가】 신음하게 만들며, <<he>>【은는】 열에 들뜬 듯 당신의 움직임에 맞춰 몸을 움직인다. <<He>>【은는】 굶주린 표정으로 당신을 다시 돌아본다. <<hes>> 거의 다 온 것 같다.
-		<<default>>
-			<<him>>【이가】 신음하게 만들며, <<he>>【은는】 본능적으로 당신의 움직임에 맞춰 몸을 움직인다.
-	<</switch>>
+	<<if !_sydneyChastity>>
+		당신은 계속 몰아붙이며, <<if C.npc.Sydney.gender is "m">><<his>> 자지를 단단히 붙잡고 <<his>> 자지를 주무른다. 점점 더 세게 귀두를 문지르기 시작한다<<else>><<his>> 보지를 문지르다가, 조심스럽게 손가락 하나를 밀어 넣는다<</if>>,
+		<<switch _sydneyStatus>>
+			<<case "pure">>
+				<<him>>에게서 혼란스러운 신음이 터져 나온다. "이... 이 느낌은..."
+			<<case "pureLust">>
+				그에 <<him>>에게서 당혹스러운 신음이 새어 나온다. "그... 그 느낌이..." <<He>>【은는】 본능적으로 당신의 움직임에 맞춰 몸을 움직이기 시작하고, 더는 <<his>> 신음을 숨기려 하지 않는다. 곧 갈 것 같다.
+			<<case "neutralLust">>
+				<<him>>【이가】 신음하게 만들며, <<he>>【은는】 본능적으로 당신의 움직임에 맞춰 몸을 움직인다. <<hes>> 거의 다 온 것 같다.
+			<<case "corrupt">>
+				<<him>>【이가】 신음하게 만들며, <<he>>【은는】 당신의 움직임에 맞춰 몸을 움직인다.
+			<<case "corruptLust">>
+				<<him>>【이가】 신음하게 만들며, <<he>>【은는】 열에 들뜬 듯 당신의 움직임에 맞춰 몸을 움직인다. <<He>>【은는】 굶주린 표정으로 당신을 다시 돌아본다. <<hes>> 거의 다 온 것 같다.
+			<<default>>
+				<<him>>【이가】 신음하게 만들며, <<he>>【은는】 본능적으로 당신의 움직임에 맞춰 몸을 움직인다.
+		<</switch>>
+	<</if>>
 	<<if $isKylarPresent>>
 		<br><br>
 		<span class="blue">당신은 몸을 떤다. 누군가 당신을 지켜보고 있다.</span><<set $kylar.stalking.willAbductPc to true>><<npcincr "Kylar" "rage" 20>><<gggksuspicion>>

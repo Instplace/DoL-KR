@@ -391,10 +391,13 @@
 <<npc "Black Wolf">>/*<<beastNNPCinit>>*/
 <<if hasSexStat("deviancy", 3)>>
 	<<loveInterestAdd "Black Wolf">>
+	<br><br>
+	<<loveInterestSelection>>
+	<br>
 <<else>>
 	<span class="blue"><<beasttype>>【이가】 좋은 연인이 될 수 있을지 확신이 서지 않습니다...</span>
+	<br><br>
 <</if>>
-<br><br>
 <<link [[다음|Wolf Cave]]>><<endevent>><</link>>
 <br>
 
@@ -444,9 +447,12 @@
 <<npc "Black Wolf">>/*<<beastNNPCinit>>*/
 <<if hasSexStat("deviancy", 3)>>
 	<<loveInterestAdd "Black Wolf">>
+	<br><br>
+	<<loveInterestSelection>>
+	<br>
 <<else>>
 	<span class="blue"><<beasttype>>【이가】 좋은 연인이 될 수 있을지 확신이 서지 않습니다...</span>
+	<br><br>
 <</if>>
-<br><br>
 <<link [[다음|Wolf Cave]]>><<endevent>><</link>>
 <br>

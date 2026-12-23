@@ -2299,6 +2299,9 @@ function initLegs() {
 			name: "patterned leggings",
 			name_cap: "Patterned leggings",
 			variable: "patterned leggings",
+			combat: {
+				reference: "tights",
+			},
 			description: "디테일을 더해줍니다.",
 			cost: 2500,
 			shop: ["clothing"],
@@ -2321,6 +2324,10 @@ function initLegs() {
 			name: "lace stockings",
 			name_cap: "Lace stockings",
 			variable: "lace stockings",
+			combat: {
+				reference: "stockings",
+				accessory: false,
+			},
 			description: "섬세하고 여성스럽습니다.",
 			cost: 1000,
 			shop: ["clothing"],
@@ -2381,6 +2388,10 @@ function initLegs() {
 			name: "leopard stockings",
 			name_cap: "Leopard stockings",
 			variable: "leopard stockings",
+			combat: {
+				reference: "stockings",
+				accessory: false,
+			},
 			description: "야성적인 면모를 드러냅니다.",
 			cost: 1500,
 			shop: ["clothing"],
@@ -2405,6 +2416,9 @@ function initLegs() {
 			name: "tights with leg warmers",
 			name_cap: "Tights with leg warmers",
 			variable: "tights with leg warmers",
+			combat: {
+				reference: "tights",
+			},
 			description: "추운 겨울날에 따뜻하고 포근합니다.",
 			cost: 2000,
 			shop: ["clothing"],
@@ -2450,7 +2464,7 @@ function initLegs() {
 			variable: "striped tights",
 			description: "줄무늬가 날씬해 보이게 해 줍니다.",
 			combat: {
-				renderType: "waisthighs",
+				reference: "tights",
 			},
 			cost: 2000,
 			shop: ["clothing"],

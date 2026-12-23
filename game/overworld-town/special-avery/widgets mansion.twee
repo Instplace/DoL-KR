@@ -3481,7 +3481,7 @@
 				<<if $nextPassageCheck is "Mansion Bed">>
 					<span class="nextLink"><<icon "avery-bedroom.png">><<link [[에이버리.|Mansion Bed]]>><</link>></span>
 					<br>
-					<<listsleepoutfits>>
+					<<listsleepoutfits "Mansion Bed">>
 				<<else>>
 					<<icon "avery-bedroom.png">><<link [[옷을 벗고 침대에 눕는다|Mansion Bed]]>><<undressSleep "Mansion Bed">><</link>>
 					<br>
@@ -3556,6 +3556,7 @@
 						<</if>>
 
 					<<elseif $daily.avery.morning_bath is "drying">>
+						<<npc "Avery">><<person1>>
 						<<if C.npc.Avery.rage gte 80>>
 							에이버리는 드라이기를 흔들어대면 더 빨리 마르기라도 할 것처럼 머리를 말린다.
 						<<elseif C.npc.Avery.rage gte 60>>

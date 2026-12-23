@@ -2625,6 +2625,8 @@
 
 <<loveInterestAdd "Alex">>
 <br><br>
+<<loveInterestSelection>>
+<br>
 
 <<link [[다음|Farm Work]]>><<endevent>><</link>>
 <br>

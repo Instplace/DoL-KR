@@ -114,7 +114,6 @@
 	"다른 어떤 노동자보다 많은 금액이야." <<he>>【이가】 덧붙인다.
 	<br><br>
 <</if>>
-<br><br>
 
 /* The player can increase their raise by negotiating using English skill or by seducing a manager */
 <<if $docks.wage lt 2500>>

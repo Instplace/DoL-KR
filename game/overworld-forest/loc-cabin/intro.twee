@@ -123,6 +123,8 @@
 		<<specialClothesUnlock "item" "loincloth">>
 		<<loveInterestAdd "Eden">>
 		<br><br>
+		<<loveInterestSelection>>
+		<br>
 	<</if>>
 
 	<<link [[다음|Eden Cabin]]>><<endevent>><</link>>
@@ -347,11 +349,11 @@
 
 <<if C.npc.Eden.trust gte 100>>
 	"이제 더는 널 묶어둘 필요가 없을 것 같군. 오두막과 바로 바깥 공터에만 있어."
+	<br><br>
 
 	<<if $syndromeeden is undefined>>
 		<<badEndTrackingEnd "Eden" { reason: "edenAccepted" }>>
 		<<set $syndromeeden to 1>><<set C.npc.Eden.lust to 0>><<set $edenshrooms to 0>><<set $edengarden to 0>><<set $edenspring to 0>><<set $wardrobes.edensCabin.unlocked to true>>
-		<br><br>
 
 		<span class="red"><i>숲속은 외롭다. 에덴은 그저 곁에 있어 줄 사람을 원할 뿐이다.</i>
 		<br>
@@ -359,9 +361,11 @@
 		<br><br>
 
 		<<loveInterestAdd "Eden">>
+		<br><br>
+		<<loveInterestSelection>>
+		<br>
 	<</if>>
 <</if>>
-<br><br>
 
 <<if C.npc.Eden.trust gte 100>>
 	<<link [[다음|Eden Cabin]]>><<endevent>><</link>>
